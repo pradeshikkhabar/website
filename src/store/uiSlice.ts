@@ -6,12 +6,14 @@ interface UiState {
   isMobileMenuOpen: boolean;
   isSearchOpen: boolean;
   articleFontScale: ArticleFontScale;
+  globalError: string | null;
 }
 
 const initialState: UiState = {
   isMobileMenuOpen: false,
   isSearchOpen: false,
   articleFontScale: 'base',
+  globalError: null,
 };
 
 const uiSlice = createSlice({
@@ -37,6 +39,12 @@ const uiSlice = createSlice({
       state.isMobileMenuOpen = false;
       state.isSearchOpen = false;
     },
+    setGlobalError(state, action: PayloadAction<string | null>) {
+      state.globalError = action.payload;
+    },
+    clearGlobalError(state) {
+      state.globalError = null;
+    },
   },
 });
 
@@ -45,6 +53,8 @@ export const {
   toggleSearchOpen,
   setArticleFontScale,
   closeAllOverlays,
+  setGlobalError,
+  clearGlobalError,
 } = uiSlice.actions;
 
 export default uiSlice.reducer;

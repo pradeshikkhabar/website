@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { GlobalErrorToast } from './components/common/GlobalErrorToast';
 import { Layout } from './components/layout/Layout';
 import { AuthProvider } from './context/AuthContext';
 import { AboutPage } from './pages/AboutPage';
@@ -59,11 +61,19 @@ function ApiBootstrapListener() {
 
   useEffect(() => {
     Promise.all([publicApi.getSettings(), publicApi.getCategories()])
-      .then(([settings, categoriesRes]) => {
+      .then(([rawSettings, categoriesRes]) => {
+        const unwrappedSettings =
+          rawSettings &&
+          typeof rawSettings === 'object' &&
+          'settings' in rawSettings &&
+          (rawSettings as { settings?: unknown }).settings
+            ? ((rawSettings as { settings: typeof rawSettings }).settings)
+            : rawSettings;
+
         dispatch(
           hydratePublicCmsData({
-            settings,
-            categories: categoriesRes.items,
+            settings: unwrappedSettings,
+            categories: Array.isArray(categoriesRes?.items) ? categoriesRes.items : undefined,
           })
         );
       })
@@ -97,9 +107,11 @@ const routerBasename =
 
 export default function App() {
   return (
-    <Provider store={store}>
-      <ApiBootstrapListener />
-      <AuthProvider>
+    <ErrorBoundary>
+      <Provider store={store}>
+        <ApiBootstrapListener />
+        <GlobalErrorToast />
+        <AuthProvider>
         <BrowserRouter basename={routerBasename}>
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes>
@@ -140,6 +152,7 @@ export default function App() {
           </Suspense>
         </BrowserRouter>
       </AuthProvider>
-    </Provider>
+      </Provider>
+    </ErrorBoundary>
   );
 }

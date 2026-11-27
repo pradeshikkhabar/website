@@ -12,7 +12,7 @@ import type {
   NewsArticle,
   PaginatedNewsResponse,
 } from "../types/news";
-import { getAuthToken } from "../utils/authUtils";
+import { clearAuthSession, getAuthToken } from "../utils/authUtils";
 
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8787"
@@ -46,16 +46,50 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    headers,
-    credentials: "include",
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      headers,
+      credentials: "include",
+    });
+  } catch {
+    throw new ApiClientError(
+      0,
+      "NETWORK_ERROR",
+      "सर्भरसँग जडान हुन सकेन। कृपया इन्टरनेट वा API जडान जाँच गर्नुहोस्।",
+    );
+  }
 
   const text = await response.text();
-  const data = text ? (JSON.parse(text) as unknown) : {};
+  let data: unknown = {};
+  if (text) {
+    try {
+      data = JSON.parse(text) as unknown;
+    } catch {
+      if (!response.ok) {
+        throw new ApiClientError(
+          response.status,
+          "INVALID_RESPONSE",
+          `सर्भरबाट त्रुटि प्रतिक्रिया प्राप्त भयो (${response.status})।`,
+        );
+      }
+      throw new ApiClientError(
+        response.status,
+        "INVALID_JSON_RESPONSE",
+        "सर्भरबाट अमान्य JSON प्रतिक्रिया प्राप्त भयो।",
+      );
+    }
+  }
 
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith("/api/auth/login")) {
+      clearAuthSession();
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("pk:auth-expired"));
+      }
+    }
+
     const errObj = (data && typeof data === "object" ? data : {}) as {
       message?: string;
       code?: string;

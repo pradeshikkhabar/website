@@ -1,0 +1,85 @@
+import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { AlertTriangle, Home, RefreshCw } from 'lucide-react';
+
+interface ErrorBoundaryProps {
+  children: ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  errorMessage: string;
+}
+
+export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
+    this.state = { hasError: false, errorMessage: '' };
+  }
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return {
+      hasError: true,
+      errorMessage: error.message || 'अप्रत्याशित प्राविधिक त्रुटि देखियो।',
+    };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+    console.error('[ErrorBoundary] Uncaught render error:', error, errorInfo);
+  }
+
+  private handleReload = () => {
+    window.location.reload();
+  };
+
+  private handleGoHome = () => {
+    window.location.href = '/';
+  };
+
+  render(): ReactNode {
+    if (!this.state.hasError) {
+      return this.props.children;
+    }
+
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F5F6F7] px-4 py-12">
+        <div
+          role="alert"
+          className="w-full max-w-lg border border-[#E5E5E5] bg-white p-8 text-center shadow-sm"
+        >
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-[#FEF2F2] text-[#C8102E]">
+            <AlertTriangle className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h1 className="text-xl font-bold text-[#202124]">
+            केही प्राविधिक समस्या देखियो
+          </h1>
+          <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+            पृष्ठ लोड गर्दा अप्रत्याशित त्रुटि भयो। कृपया पृष्ठ पुनः लोड गर्नुहोस् वा गृहपृष्ठमा फर्कनुहोस्।
+          </p>
+          {this.state.errorMessage && (
+            <p className="mt-3 border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 font-[family-name:var(--font-english)] text-xs text-[#777777] break-words">
+              {this.state.errorMessage}
+            </p>
+          )}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={this.handleReload}
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#C8102E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A30D25] cursor-pointer"
+            >
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              <span>पुनः लोड गर्नुहोस्</span>
+            </button>
+            <button
+              type="button"
+              onClick={this.handleGoHome}
+              className="inline-flex min-h-[40px] items-center gap-2 border border-[#E5E5E5] bg-white px-5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#F5F6F7] cursor-pointer"
+            >
+              <Home className="h-4 w-4" aria-hidden="true" />
+              <span>गृहपृष्ठ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+}

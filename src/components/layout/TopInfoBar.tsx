@@ -11,7 +11,7 @@ export function TopInfoBar() {
   const englishDate = formatEnglishFullDate(now);
   const settings = useAppSelector((state) => state.cms.settings);
   const { data: breakingData } = useGetBreakingNewsQuery();
-  const topBreaking = settings.homepage.showBreakingNews
+  const topBreaking = settings?.homepage?.showBreakingNews
     ? breakingData?.items?.[0]
     : undefined;
 

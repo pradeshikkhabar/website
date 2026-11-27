@@ -20,7 +20,8 @@ const cmsSyncMiddleware: Middleware = (storeApi) => (next) => (action) => {
   ) {
     syncCmsActionToBackend(
       action as { type: string; payload?: unknown },
-      storeApi.getState() as RootState
+      storeApi.getState() as RootState,
+      storeApi.dispatch as AppDispatch
     );
     storeApi.dispatch(
       newsApi.util.invalidateTags(['News', 'Category', 'Article', 'Videos'])

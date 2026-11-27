@@ -1,5 +1,7 @@
 import { adminApi } from "./apiClient";
-import type { RootState } from "../store/store";
+import { setGlobalError } from "../store/uiSlice";
+import type { AppDispatch, RootState } from "../store/store";
+import { extractErrorMessage } from "../utils/errorUtils";
 
 const SKIP_SYNC_ACTIONS = new Set([
   "cms/incrementArticleViews",
@@ -14,6 +16,7 @@ const SKIP_SYNC_ACTIONS = new Set([
 export function syncCmsActionToBackend(
   action: { type: string; payload?: unknown },
   state: RootState,
+  dispatch?: AppDispatch,
 ): void {
   if (SKIP_SYNC_ACTIONS.has(action.type)) {
     return;
@@ -149,5 +152,8 @@ export function syncCmsActionToBackend(
 
   run().catch((err) => {
     console.error(`[CMS API Sync] Failed for ${action.type}:`, err);
+    if (dispatch) {
+      dispatch(setGlobalError(extractErrorMessage(err, 'सर्भरमा डाटा सुरक्षित गर्न सकिएन।')));
+    }
   });
 }

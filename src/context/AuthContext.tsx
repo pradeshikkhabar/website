@@ -35,15 +35,23 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(() => readAuthSession());
 
-  // Sync login/logout across browser tabs
+  // Sync login/logout across browser tabs and handle 401 session expiration
   useEffect(() => {
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === null || event.key === AUTH_SESSION_STORAGE_KEY) {
         setSession(readAuthSession());
       }
     };
+    const handleAuthExpired = () => {
+      clearAuthSession();
+      setSession(null);
+    };
     window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+    window.addEventListener('pk:auth-expired', handleAuthExpired);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('pk:auth-expired', handleAuthExpired);
+    };
   }, []);
 
   // Verify live backend session on mount

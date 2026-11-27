@@ -68,6 +68,21 @@ const DEFAULT_PROFILE: AdminProfileSettings = {
   },
 };
 
+function mergeWebsiteSettings(
+  incoming?: Partial<WebsiteSettings> | null
+): WebsiteSettings {
+  if (!incoming || typeof incoming !== 'object') {
+    return DEFAULT_SETTINGS;
+  }
+  return {
+    general: { ...DEFAULT_SETTINGS.general, ...(incoming.general ?? {}) },
+    homepage: { ...DEFAULT_SETTINGS.homepage, ...(incoming.homepage ?? {}) },
+    seo: { ...DEFAULT_SETTINGS.seo, ...(incoming.seo ?? {}) },
+    social: { ...DEFAULT_SETTINGS.social, ...(incoming.social ?? {}) },
+    footer: { ...DEFAULT_SETTINGS.footer, ...(incoming.footer ?? {}) },
+  };
+}
+
 const initialState: CmsState = {
   articles: [],
   categories: CATEGORIES.map((cat) => ({
@@ -283,8 +298,9 @@ const cmsSlice = createSlice({
 
     // ======================== SETTINGS & PROFILE ========================
     updateSettings(state, action: PayloadAction<WebsiteSettings>) {
-      state.settings = action.payload;
-      const featuredSet = new Set(action.payload.homepage.featuredArticleIds);
+      const merged = mergeWebsiteSettings(action.payload);
+      state.settings = merged;
+      const featuredSet = new Set(merged.homepage.featuredArticleIds);
       state.articles = state.articles.map((article) => ({
         ...article,
         isFeatured: featuredSet.has(article.id),
@@ -292,30 +308,44 @@ const cmsSlice = createSlice({
     },
 
     updateProfile(state, action: PayloadAction<AdminProfileSettings>) {
-      state.profile = action.payload;
+      state.profile = {
+        ...DEFAULT_PROFILE,
+        ...action.payload,
+        appearance: {
+          ...DEFAULT_PROFILE.appearance,
+          ...(action.payload?.appearance ?? {}),
+        },
+      };
     },
 
     // ======================== IMPORT / HYDRATION ========================
     importBackupBundle(state, action: PayloadAction<PortalBackupBundle>) {
-      state.articles = action.payload.articles;
-      state.categories = action.payload.categories;
-      state.videos = action.payload.videos;
-      state.authors = action.payload.authors;
-      state.settings = action.payload.settings;
-      state.profile = action.payload.profile;
+      state.articles = Array.isArray(action.payload.articles) ? action.payload.articles : [];
+      state.categories = Array.isArray(action.payload.categories) ? action.payload.categories : state.categories;
+      state.videos = Array.isArray(action.payload.videos) ? action.payload.videos : [];
+      state.authors = Array.isArray(action.payload.authors) ? action.payload.authors : [];
+      state.settings = mergeWebsiteSettings(action.payload.settings);
+      state.profile = {
+        ...DEFAULT_PROFILE,
+        ...(action.payload.profile ?? {}),
+        appearance: {
+          ...DEFAULT_PROFILE.appearance,
+          ...(action.payload.profile?.appearance ?? {}),
+        },
+      };
     },
 
     hydratePublicCmsData(
       state,
       action: PayloadAction<{
-        settings?: WebsiteSettings;
+        settings?: Partial<WebsiteSettings> | null;
         categories?: CategoryRecord[];
       }>
     ) {
       if (action.payload.settings) {
-        state.settings = action.payload.settings;
+        state.settings = mergeWebsiteSettings(action.payload.settings);
       }
-      if (action.payload.categories) {
+      if (Array.isArray(action.payload.categories) && action.payload.categories.length > 0) {
         state.categories = action.payload.categories;
       }
     },

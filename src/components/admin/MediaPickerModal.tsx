@@ -3,8 +3,8 @@ import { Check, Image as ImageIcon, Upload, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { addMediaMeta } from '../../store/cmsSlice';
-import { saveMediaBlob, useResolvedMediaUrl } from '../../services/mediaIndexedDb';
-import { BUILTIN_EDITORIAL_ASSETS } from '../../config/assets';
+import { adminApi } from '../../services/apiClient';
+import { BUILTIN_EDITORIAL_ASSETS, useResolvedMediaUrl } from '../../config/assets';
 import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
 
 function MediaTile({
@@ -90,21 +90,11 @@ export function MediaPickerModal({
     setError('');
     setUploading(true);
     try {
-      const id = `media-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-      const reference = await saveMediaBlob(id, file);
-      dispatch(
-        addMediaMeta({
-          id,
-          name: file.name,
-          mimeType: file.type,
-          size: file.size,
-          altText: file.name.replace(/\.[^.]+$/, ''),
-          createdAt: new Date().toISOString(),
-          reference,
-        })
-      );
-      setSelectedRef(reference);
-      setSelectedAlt(file.name.replace(/\.[^.]+$/, ''));
+      const altText = file.name.replace(/\.[^.]+$/, '');
+      const { media } = await adminApi.uploadMedia(file, altText);
+      dispatch(addMediaMeta(media));
+      setSelectedRef(media.reference);
+      setSelectedAlt(media.altText || altText);
     } catch {
       setError('Could not save the selected image. Please try again.');
     } finally {

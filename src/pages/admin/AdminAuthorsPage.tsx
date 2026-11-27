@@ -17,7 +17,7 @@ import {
 } from '../../store/cmsSlice';
 import type { AuthorRecord } from '../../types/cms';
 import { isSafeUrl } from '../../utils/htmlSanitizer';
-import { useResolvedMediaUrl } from '../../services/mediaIndexedDb';
+import { useResolvedMediaUrl } from '../../config/assets';
 import {
   ActionDropdown,
   type ActionDropdownItem,

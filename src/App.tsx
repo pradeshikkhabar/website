@@ -14,8 +14,8 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { SearchPage } from './pages/SearchPage';
 import { TermsPage } from './pages/TermsPage';
 import { VideosPage } from './pages/VideosPage';
-import { STORAGE_KEYS } from './services/localStorageService';
-import { syncAllFromStorage } from './store/cmsSlice';
+import { publicApi } from './services/apiClient';
+import { hydratePublicCmsData } from './store/cmsSlice';
 import { useAppDispatch } from './store/hooks';
 import { store } from './store/store';
 
@@ -54,19 +54,22 @@ const AdminProfilePage = lazy(() =>
   import('./pages/admin/AdminProfilePage').then((m) => ({ default: m.AdminProfilePage }))
 );
 
-const CMS_STORAGE_KEY_SET = new Set<string>(Object.values(STORAGE_KEYS));
-
-function StorageSyncListener() {
+function ApiBootstrapListener() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    const handleStorage = (event: StorageEvent) => {
-      if (!event.key || CMS_STORAGE_KEY_SET.has(event.key)) {
-        dispatch(syncAllFromStorage());
-      }
-    };
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    Promise.all([publicApi.getSettings(), publicApi.getCategories()])
+      .then(([settings, categoriesRes]) => {
+        dispatch(
+          hydratePublicCmsData({
+            settings,
+            categories: categoriesRes.items,
+          })
+        );
+      })
+      .catch((err) => {
+        console.error('[Public API] Failed to load initial settings/categories:', err);
+      });
   }, [dispatch]);
 
   return null;
@@ -95,7 +98,7 @@ const routerBasename =
 export default function App() {
   return (
     <Provider store={store}>
-      <StorageSyncListener />
+      <ApiBootstrapListener />
       <AuthProvider>
         <BrowserRouter basename={routerBasename}>
           <Suspense fallback={<RouteLoadingFallback />}>

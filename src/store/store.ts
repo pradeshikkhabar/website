@@ -1,11 +1,12 @@
 import { configureStore, type Middleware } from '@reduxjs/toolkit';
+import { syncCmsActionToBackend } from '../services/cmsApiSync';
 import { newsApi } from '../services/newsApi';
 import cmsReducer from './cmsSlice';
 import uiReducer from './uiSlice';
 
 /**
- * Automatically invalidates RTK Query public caches whenever local CMS state
- * mutates so the public news portal reflects admin edits immediately.
+ * Automatically invalidates RTK Query public caches whenever CMS state mutates
+ * and persists CMS mutations to the live backend API when configured.
  */
 const cmsSyncMiddleware: Middleware = (storeApi) => (next) => (action) => {
   const result = next(action);
@@ -17,6 +18,10 @@ const cmsSyncMiddleware: Middleware = (storeApi) => (next) => (action) => {
     action.type.startsWith('cms/') &&
     action.type !== 'cms/incrementArticleViews'
   ) {
+    syncCmsActionToBackend(
+      action as { type: string; payload?: unknown },
+      storeApi.getState() as RootState
+    );
     storeApi.dispatch(
       newsApi.util.invalidateTags(['News', 'Category', 'Article', 'Videos'])
     );

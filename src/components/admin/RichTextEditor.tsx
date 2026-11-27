@@ -14,7 +14,7 @@ import {
   ListOrdered,
   Pilcrow,
 } from 'lucide-react';
-import { getMediaBlobUrl } from '../../services/mediaIndexedDb';
+import { resolveAssetUrl } from '../../config/assets';
 import { isSafeUrl, sanitizeEditorialHtml } from '../../utils/htmlSanitizer';
 import { MediaPickerModal } from './MediaPickerModal';
 
@@ -103,39 +103,23 @@ export function RichTextEditor({
     emitChange();
   };
 
-  const handleInsertImage = async (reference: string, altText?: string) => {
+  const handleInsertImage = (reference: string, altText?: string) => {
     restoreSelection();
-    const displaySrc = (await getMediaBlobUrl(reference)) || reference;
+    const displaySrc = resolveAssetUrl(reference) || reference;
     const safeAlt = (altText || 'Article image').replace(/"/g, '&quot;');
     const safeSrc = displaySrc.replace(/"/g, '&quot;');
-    // Note: Keep standard URL/path or resolved preview; emit sanitized HTML
     document.execCommand(
       'insertHTML',
       false,
-      `<p><img src="${reference.startsWith('idb://') ? reference : safeSrc}" alt="${safeAlt}" /></p>`
+      `<p><img src="${safeSrc}" alt="${safeAlt}" /></p>`
     );
-    // Replace any idb:// src in live DOM preview with resolved blob URL so the editor shows it immediately
-    if (editorRef.current && reference.startsWith('idb://') && displaySrc) {
-      const imgs = editorRef.current.querySelectorAll(`img[src="${reference}"]`);
-      imgs.forEach((img) => {
-        img.setAttribute('data-idb-ref', reference);
-        img.setAttribute('src', displaySrc);
-      });
-    }
     emitChange();
   };
 
   const handleInput = () => {
     const el = editorRef.current;
     if (!el) return;
-    // Preserve idb:// references when serializing
-    const clone = el.cloneNode(true) as HTMLElement;
-    clone.querySelectorAll('img[data-idb-ref]').forEach((img) => {
-      const ref = img.getAttribute('data-idb-ref');
-      if (ref) img.setAttribute('src', ref);
-      img.removeAttribute('data-idb-ref');
-    });
-    const sanitized = sanitizeEditorialHtml(clone.innerHTML);
+    const sanitized = sanitizeEditorialHtml(el.innerHTML);
     lastHtmlRef.current = sanitized;
     onChange(sanitized);
   };

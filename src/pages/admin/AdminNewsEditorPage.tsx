@@ -11,7 +11,6 @@ import {
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { createArticle, updateArticle } from '../../store/cmsSlice';
-import { getMediaBlobUrl, IDB_MEDIA_PREFIX } from '../../services/mediaIndexedDb';
 import type { ArticleStatus, NewsArticle } from '../../types/news';
 import {
   ensureUniqueSlug,
@@ -148,27 +147,6 @@ export function AdminNewsEditorPage() {
     () => (previewOpen ? sanitizeEditorialHtml(form.contentHtml) : ''),
     [previewOpen, form.contentHtml]
   );
-
-  // Resolve any IndexedDB image references (`idb://...`) inside the live preview modal
-  useEffect(() => {
-    const container = previewBodyRef.current;
-    if (!previewOpen || !container || !previewHtml) return;
-    let active = true;
-    const imgs = Array.from(container.querySelectorAll('img'));
-    imgs.forEach((img) => {
-      const raw = img.getAttribute('src') ?? '';
-      if (raw.startsWith(IDB_MEDIA_PREFIX)) {
-        getMediaBlobUrl(raw).then((resolved) => {
-          if (active && resolved) {
-            img.setAttribute('src', resolved);
-          }
-        });
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [previewOpen, previewHtml]);
 
   useDocumentSeo({
     title: isEditMode

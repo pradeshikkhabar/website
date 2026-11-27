@@ -85,7 +85,7 @@ Before deploying to your production domain, update the placeholder domain (`http
 - `public/sitemap.xml` (`<loc>` URLs and `<lastmod>` dates)
 
 ### 3.2 Backend & Authentication Hardening
-- Point `VITE_API_BASE_URL` to your production API and set `VITE_USE_DEMO_DATA="false"`.
+- Point `VITE_API_BASE_URL` to your production API.
 - Replace client-side mock credentials (`src/config/mockCredentials.ts` and `src/utils/authUtils.ts`) with real server-side authentication (hashed passwords + `HttpOnly` secure cookies or short-lived JWTs) before granting multi-editor production access.
 - Enforce HTTPS (TLS) with HTTP-to-HTTPS redirect and HSTS headers at your CDN or reverse proxy.
 

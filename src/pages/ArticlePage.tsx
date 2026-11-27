@@ -12,15 +12,10 @@ import {
   User,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { resolveAssetUrl, toAbsoluteAssetUrl } from '../config/assets';
+import { resolveAssetUrl, toAbsoluteAssetUrl, useResolvedMediaUrl } from '../config/assets';
 import { BRAND } from '../config/brand';
 import { CATEGORY_MAP } from '../config/categories';
 import { useGetArticleBySlugQuery } from '../services/newsApi';
-import {
-  getMediaBlobUrl,
-  IDB_MEDIA_PREFIX,
-  useResolvedMediaUrl,
-} from '../services/mediaIndexedDb';
 import { incrementArticleViews } from '../store/cmsSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { setArticleFontScale, type ArticleFontScale } from '../store/uiSlice';
@@ -167,30 +162,20 @@ export function ArticlePage() {
     return sanitizeEditorialHtml(article.contentHtml);
   }, [article?.contentHtml]);
 
-  // Resolve any IndexedDB image references (`idb://...`) embedded inside rich HTML
+  // Normalize image references embedded inside rich HTML
   useEffect(() => {
     const container = richBodyRef.current;
     if (!container || !sanitizedHtml) return;
-    let active = true;
     const images = Array.from(container.querySelectorAll('img'));
     images.forEach((img) => {
       const rawSrc = img.getAttribute('src') ?? '';
-      if (rawSrc.startsWith(IDB_MEDIA_PREFIX)) {
-        getMediaBlobUrl(rawSrc).then((resolved) => {
-          if (active && resolved) {
-            img.setAttribute('src', resolved);
-          }
-        });
-      } else if (rawSrc) {
+      if (rawSrc) {
         const normalized = resolveAssetUrl(rawSrc);
         if (normalized && normalized !== rawSrc) {
           img.setAttribute('src', normalized);
         }
       }
     });
-    return () => {
-      active = false;
-    };
   }, [sanitizedHtml]);
 
   const resolvedOgImage = useMemo(() => {

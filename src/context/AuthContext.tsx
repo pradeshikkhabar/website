@@ -7,14 +7,14 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { ApiClientError, authApi } from '../services/apiClient';
 import {
   AUTH_SESSION_STORAGE_KEY,
-  clearMockAuthSession,
-  readMockAuthSession,
-  saveMockAuthSession,
-  validateMockCredentials,
-  type MockAuthSession,
-  type MockAuthUser,
+  clearAuthSession,
+  readAuthSession,
+  saveAuthSession,
+  type AuthSession,
+  type AuthUser,
 } from '../utils/authUtils';
 
 interface LoginResult {
@@ -23,8 +23,8 @@ interface LoginResult {
 }
 
 interface AuthContextValue {
-  session: MockAuthSession | null;
-  user: MockAuthUser | null;
+  session: AuthSession | null;
+  user: AuthUser | null;
   isAuthenticated: boolean;
   login: (identifier: string, password: string, rememberMe: boolean) => Promise<LoginResult>;
   logout: () => void;
@@ -33,42 +33,68 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // Synchronously hydrate from sessionStorage/localStorage so direct URL visits
-  // to /admin/* never flicker or flash protected content before redirecting.
-  const [session, setSession] = useState<MockAuthSession | null>(() => readMockAuthSession());
+  const [session, setSession] = useState<AuthSession | null>(() => readAuthSession());
 
-  // Sync persistent login/logout across browser tabs
+  // Sync login/logout across browser tabs
   useEffect(() => {
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === null || event.key === AUTH_SESSION_STORAGE_KEY) {
-        setSession(readMockAuthSession());
+        setSession(readAuthSession());
       }
     };
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
+  // Verify live backend session on mount
+  useEffect(() => {
+    if (!session?.isAuthenticated) {
+      return;
+    }
+
+    let cancelled = false;
+    authApi
+      .me()
+      .then(({ user }) => {
+        if (cancelled) return;
+        const updated = saveAuthSession(session.rememberMe, user, session.token);
+        setSession(updated);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err instanceof ApiClientError && err.status === 401) {
+          clearAuthSession();
+          setSession(null);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [session?.isAuthenticated]);
+
   const login = useCallback(
     async (identifier: string, password: string, rememberMe: boolean): Promise<LoginResult> => {
-      // Short simulated delay for clear loading feedback in the login form
-      await new Promise((resolve) => window.setTimeout(resolve, 320));
-
-      if (!validateMockCredentials(identifier, password)) {
+      try {
+        const { user, token } = await authApi.login(identifier, password, rememberMe);
+        const nextSession = saveAuthSession(rememberMe, user, token);
+        setSession(nextSession);
+        return { ok: true };
+      } catch (err) {
         return {
           ok: false,
-          error: 'Invalid username or password.',
+          error: err instanceof Error ? err.message : 'Invalid username or password.',
         };
       }
-
-      const nextSession = saveMockAuthSession(rememberMe);
-      setSession(nextSession);
-      return { ok: true };
     },
     []
   );
 
   const logout = useCallback(() => {
-    clearMockAuthSession();
+    authApi.logout().catch(() => {
+      // Ignore network errors during logout
+    });
+    clearAuthSession();
     setSession(null);
   }, []);
 

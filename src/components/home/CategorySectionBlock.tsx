@@ -1,30 +1,33 @@
-import { useGetCategoryNewsQuery } from '../../services/newsApi';
-import { useAppSelector } from '../../store/hooks';
-import type { CategorySlug } from '../../types/news';
-import { NewsCard } from '../common/NewsCard';
-import { SectionHeader } from '../common/SectionHeader';
-import { ErrorNotice } from '../common/StateFeedback';
+import { useGetCategoryNewsQuery } from "../../services/newsApi";
+import { useAppSelector } from "../../store/hooks";
+import type { CategorySlug } from "../../types/news";
+import { NewsCard } from "../common/NewsCard";
+import { SectionHeader } from "../common/SectionHeader";
+import { ErrorNotice } from "../common/StateFeedback";
 
 interface CategorySectionBlockProps {
   slug: CategorySlug;
-  layout?: 'wide' | 'column' | 'feature';
+  layout?: "wide" | "column" | "feature";
   excludeIds?: string[];
   limit?: number;
 }
 
 export function CategorySectionBlock({
   slug,
-  layout = 'wide',
+  layout = "wide",
   excludeIds = [],
   limit,
 }: CategorySectionBlockProps) {
   const categories = useAppSelector((state) => state.cms.categories);
   const configuredLimit = useAppSelector(
-    (state) => state.cms.settings.homepage.articlesPerSection
+    (state) => state.cms.settings.homepage.articlesPerSection,
   );
   const category = categories.find((c) => c.slug === slug && c.isActive);
   const effectiveLimit =
-    limit ?? (layout === 'feature' ? Math.max(4, configuredLimit ?? 4) : configuredLimit ?? 3);
+    limit ??
+    (layout === "feature"
+      ? Math.max(4, configuredLimit ?? 4)
+      : (configuredLimit ?? 3));
 
   const { data, isLoading, isError, refetch } = useGetCategoryNewsQuery(
     {
@@ -32,7 +35,7 @@ export function CategorySectionBlock({
       page: 1,
       limit: Math.max(6, effectiveLimit + 3),
     },
-    { skip: !category }
+    { skip: !category },
   );
 
   if (!category) return null;
@@ -41,7 +44,7 @@ export function CategorySectionBlock({
   const filtered = allItems.filter((item) => !excludeIds.includes(item.id));
   const displayItems = (filtered.length >= 2 ? filtered : allItems).slice(
     0,
-    effectiveLimit
+    effectiveLimit,
   );
 
   return (
@@ -57,14 +60,14 @@ export function CategorySectionBlock({
       {isLoading ? (
         <div
           className={
-            layout === 'wide'
-              ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse'
-              : layout === 'feature'
-                ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 animate-pulse'
-                : 'space-y-4 animate-pulse'
+            layout === "wide"
+              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse"
+              : layout === "feature"
+                ? "grid grid-cols-1 lg:grid-cols-12 gap-8 animate-pulse"
+                : "space-y-4 animate-pulse"
           }
         >
-          {layout === 'feature' ? (
+          {layout === "feature" ? (
             <>
               <div className="lg:col-span-7 space-y-3">
                 <div className="aspect-[16/10] w-full bg-[#EAECEF]" />
@@ -86,7 +89,7 @@ export function CategorySectionBlock({
           ) : (
             Array.from({ length: 3 }).map((_, i) => (
               <div key={i}>
-                {(layout === 'wide' || i === 0) && (
+                {(layout === "wide" || i === 0) && (
                   <div className="aspect-[16/10] w-full bg-[#F5F6F7]" />
                 )}
                 <div className="mt-3 h-4 w-full bg-[#E5E5E5]" />
@@ -97,7 +100,7 @@ export function CategorySectionBlock({
         </div>
       ) : isError ? (
         <ErrorNotice onRetry={refetch} />
-      ) : displayItems.length === 0 ? null : layout === 'feature' ? (
+      ) : displayItems.length === 0 ? null : layout === "feature" ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7">
             <NewsCard
@@ -121,7 +124,7 @@ export function CategorySectionBlock({
             </div>
           )}
         </div>
-      ) : layout === 'wide' ? (
+      ) : layout === "wide" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {displayItems.map((article) => (
             <NewsCard

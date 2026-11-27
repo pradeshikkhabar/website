@@ -10,12 +10,10 @@ Configure `.env` (or your hosting provider's build environment variables):
 
 ```bash
 VITE_API_BASE_URL="https://api.pradeshikkhabar.com"
-VITE_USE_DEMO_DATA="false"
 ```
 
 ### Runtime Resolution Behavior
-- When `VITE_API_BASE_URL` is set **and** `VITE_USE_DEMO_DATA` is `"false"`, `newsApi` sends HTTP `GET` requests with `Accept: application/json` to `${VITE_API_BASE_URL}/api/...`.
-- When `VITE_API_BASE_URL` is empty (or `VITE_USE_DEMO_DATA="true"`), requests are resolved transparently by the client-side data provider (`src/data/demoApiService.ts`) backed by the CMS store.
+- `newsApi` sends HTTP `GET` requests with `Accept: application/json` to `${VITE_API_BASE_URL}/api/...` (defaulting to `http://localhost:8787` when `VITE_API_BASE_URL` is unset).
 
 ---
 

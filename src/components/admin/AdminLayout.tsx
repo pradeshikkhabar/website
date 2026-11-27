@@ -22,8 +22,9 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { updateProfile } from '../../store/cmsSlice';
-import { useResolvedMediaUrl } from '../../services/mediaIndexedDb';
+import { adminApi } from '../../services/apiClient';
+import { hydrateAdminCmsData, updateProfile } from '../../store/cmsSlice';
+import { useResolvedMediaUrl } from '../../config/assets';
 import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
 import { formatEnglishFullDate, formatNepaliFullDate } from '../../utils/nepaliDate';
 import { useDocumentSeo } from '../../utils/seo';
@@ -161,6 +162,37 @@ export function AdminLayout() {
   const dateLabel = profile.appearance.showNepaliDates
     ? formatNepaliFullDate(now)
     : formatEnglishFullDate(now);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      adminApi.listArticles(1, 100),
+      adminApi.listCategories(),
+      adminApi.listVideos(),
+      adminApi.listAuthors(),
+      adminApi.listMedia(),
+      adminApi.getProfile(),
+    ])
+      .then(([articlesRes, categoriesRes, videosRes, authorsRes, mediaRes, profileRes]) => {
+        if (cancelled) return;
+        dispatch(
+          hydrateAdminCmsData({
+            articles: articlesRes.items,
+            categories: categoriesRes.items,
+            videos: videosRes.items,
+            authors: authorsRes.items,
+            mediaMeta: mediaRes.items,
+            profile: profileRes.profile,
+          })
+        );
+      })
+      .catch((err) => {
+        console.error('[Admin CMS] Failed to hydrate data from backend:', err);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [dispatch]);
 
   useEffect(() => {
     setMobileOpen(false);

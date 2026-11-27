@@ -1,4 +1,4 @@
-import { AlertCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle, RefreshCw } from "lucide-react";
 
 export function NewsGridSkeleton({ count = 6 }: { count?: number }) {
   return (
@@ -51,7 +51,7 @@ export function HeroSkeleton() {
 }
 
 export function ErrorNotice({
-  message = 'समाचार लोड गर्न सकिएन। कृपया पुनः प्रयास गर्नुहोस्।',
+  message = "समाचार लोड गर्न सकिएन। कृपया पुनः प्रयास गर्नुहोस्।",
   onRetry,
 }: {
   message?: string;
@@ -65,7 +65,9 @@ export function ErrorNotice({
       <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center text-[#C62828]">
         <AlertCircle className="h-6 w-6" aria-hidden="true" />
       </div>
-      <p className="text-sm sm:text-base font-medium text-[#202124]">{message}</p>
+      <p className="text-sm sm:text-base font-medium text-[#202124]">
+        {message}
+      </p>
       {onRetry && (
         <button
           type="button"

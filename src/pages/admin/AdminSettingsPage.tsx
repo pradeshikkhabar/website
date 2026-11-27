@@ -6,7 +6,6 @@ import {
   Globe,
   Image as ImageIcon,
   LayoutGrid,
-  RotateCcw,
   Search,
   Share2,
   Upload,
@@ -15,11 +14,10 @@ import { useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
   importBackupBundle,
-  resetDemoState,
   updateSettings,
 } from '../../store/cmsSlice';
-import { localStorageService } from '../../services/localStorageService';
-import { clearAllMediaBlobs, useResolvedMediaUrl } from '../../services/mediaIndexedDb';
+import { adminApi } from '../../services/apiClient';
+import { useResolvedMediaUrl } from '../../config/assets';
 import type { PortalBackupBundle, WebsiteSettings } from '../../types/cms';
 import { isSafeUrl } from '../../utils/htmlSanitizer';
 import { useDocumentSeo } from '../../utils/seo';
@@ -73,10 +71,9 @@ export function AdminSettingsPage() {
     noIndex: true,
   });
 
-  // Import & Reset states
+  // Import state
   const importInputRef = useRef<HTMLInputElement>(null);
   const [pendingImport, setPendingImport] = useState<PortalBackupBundle | null>(null);
-  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
   useEffect(() => {
     setDraft(storedSettings);
@@ -159,23 +156,30 @@ export function AdminSettingsPage() {
     });
   };
 
-  const handleExportJson = () => {
-    const bundle = localStorageService.exportBackupBundle();
-    const json = JSON.stringify(bundle, null, 2);
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const today = new Date().toISOString().slice(0, 10);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `pradeshik-khabar-backup-${today}.json`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    setNotice({
-      type: 'success',
-      message: `Exported backup file pradeshik-khabar-backup-${today}.json (${bundle.articles.length} articles, ${bundle.categories.length} categories).`,
-    });
+  const handleExportJson = async () => {
+    try {
+      const bundle = await adminApi.exportBackup();
+      const json = JSON.stringify(bundle, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const today = new Date().toISOString().slice(0, 10);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `pradeshik-khabar-backup-${today}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      setNotice({
+        type: 'success',
+        message: `Exported backup file pradeshik-khabar-backup-${today}.json (${bundle.articles.length} articles, ${bundle.categories.length} categories).`,
+      });
+    } catch (err) {
+      setNotice({
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Failed to export backup bundle.',
+      });
+    }
   };
 
   const handleImportFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -184,15 +188,23 @@ export function AdminSettingsPage() {
 
     const reader = new FileReader();
     reader.onload = () => {
-      const content = typeof reader.result === 'string' ? reader.result : '';
-      const result = localStorageService.validateImportBundle(content);
-      if (result.error || !result.bundle) {
-        setNotice({
-          type: 'error',
-          message: result.error ?? 'Invalid backup JSON file.',
-        });
-      } else {
-        setPendingImport(result.bundle);
+      try {
+        const content = typeof reader.result === 'string' ? reader.result : '';
+        const parsed = JSON.parse(content) as Partial<PortalBackupBundle>;
+        if (
+          !parsed ||
+          typeof parsed.version !== 'number' ||
+          !Array.isArray(parsed.articles) ||
+          !Array.isArray(parsed.categories) ||
+          !Array.isArray(parsed.videos) ||
+          !Array.isArray(parsed.authors)
+        ) {
+          setNotice({ type: 'error', message: 'Invalid backup JSON file structure.' });
+        } else {
+          setPendingImport(parsed as PortalBackupBundle);
+        }
+      } catch {
+        setNotice({ type: 'error', message: 'Invalid backup JSON file.' });
       }
     };
     reader.onerror = () => {
@@ -213,16 +225,6 @@ export function AdminSettingsPage() {
       message: `Imported ${pendingImport.articles.length} articles, ${pendingImport.categories.length} categories, ${pendingImport.videos.length} videos, and ${pendingImport.authors.length} authors.`,
     });
     setPendingImport(null);
-  };
-
-  const handleConfirmReset = async () => {
-    await clearAllMediaBlobs();
-    dispatch(resetDemoState());
-    setResetConfirmOpen(false);
-    setNotice({
-      type: 'info',
-      message: 'All portal content, settings, and uploaded media have been reset to defaults.',
-    });
   };
 
   const tabs: { id: SettingsTab; label: string; icon: typeof Globe }[] = [
@@ -975,25 +977,6 @@ export function AdminSettingsPage() {
               <span>Select Backup JSON File</span>
             </button>
           </div>
-
-          <div className="border border-[#C62828]/40 bg-[#FEF2F2]/40 p-6 space-y-4">
-            <div>
-              <h2 className="text-base font-bold text-[#C62828]">
-                Reset Portal Data
-              </h2>
-              <p className="mt-1 text-sm text-[#555555]">
-                Clear custom articles, categories, videos, authors, settings, and uploaded media, and restore the default portal configuration.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setResetConfirmOpen(true)}
-              className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F]"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Reset to Defaults</span>
-            </button>
-          </div>
         </section>
       )}
 
@@ -1025,15 +1008,6 @@ export function AdminSettingsPage() {
         confirmLabel="Confirm & Import"
         onConfirm={handleConfirmImport}
         onCancel={() => setPendingImport(null)}
-      />
-
-      <ConfirmDialog
-        open={resetConfirmOpen}
-        title="Reset All Data to Defaults?"
-        description="This permanently removes custom articles, categories, settings, and uploaded media. Export a JSON backup first if you want to keep your changes."
-        confirmLabel="Reset to Defaults"
-        onConfirm={handleConfirmReset}
-        onCancel={() => setResetConfirmOpen(false)}
       />
     </div>
   );

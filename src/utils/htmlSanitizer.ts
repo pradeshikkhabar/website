@@ -21,11 +21,10 @@ const ALLOWED_TAGS = new Set([
 
 const ALLOWED_ALIGNMENTS = new Set(['left', 'center', 'right', 'justify']);
 
-export function isSafeUrl(url: string, allowIdb = false): boolean {
+export function isSafeUrl(url: string, _unused = false): boolean {
   const trimmed = url.trim();
   if (!trimmed) return false;
   if (trimmed.startsWith('/')) return true;
-  if (allowIdb && trimmed.startsWith('idb://')) return true;
   try {
     const parsed = new URL(trimmed, 'https://pradeshikkhabar.local');
     return (

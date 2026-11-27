@@ -14,11 +14,8 @@ import {
   updateMediaAlt,
 } from '../../store/cmsSlice';
 import type { MediaMetaRecord } from '../../types/cms';
-import {
-  deleteMediaBlob,
-  saveMediaBlob,
-  useResolvedMediaUrl,
-} from '../../services/mediaIndexedDb';
+import { adminApi } from '../../services/apiClient';
+import { useResolvedMediaUrl } from '../../config/assets';
 import { formatEnglishShortDate, formatNepaliShortDate } from '../../utils/nepaliDate';
 import {
   ActionDropdown,
@@ -239,19 +236,9 @@ export function AdminMediaPage() {
         continue;
       }
       try {
-        const id = `media-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-        const reference = await saveMediaBlob(id, file);
-        dispatch(
-          addMediaMeta({
-            id,
-            name: file.name,
-            mimeType: file.type,
-            size: file.size,
-            altText: file.name.replace(/\.[^.]+$/, ''),
-            createdAt: new Date().toISOString(),
-            reference,
-          })
-        );
+        const altText = file.name.replace(/\.[^.]+$/, '');
+        const { media } = await adminApi.uploadMedia(file, altText);
+        dispatch(addMediaMeta(media));
         savedCount += 1;
       } catch {
         skippedCount += 1;
@@ -296,7 +283,6 @@ export function AdminMediaPage() {
   const handleConfirmDelete = async () => {
     if (bulkDeleteTargets) {
       for (const row of bulkDeleteTargets.rows) {
-        await deleteMediaBlob(row.id);
         dispatch(deleteMediaMeta(row.id));
       }
       setNotice({
@@ -309,7 +295,6 @@ export function AdminMediaPage() {
     }
 
     if (!deleteTarget) return;
-    await deleteMediaBlob(deleteTarget.id);
     dispatch(deleteMediaMeta(deleteTarget.id));
     setNotice({
       type: 'info',

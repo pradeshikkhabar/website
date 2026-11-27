@@ -1,22 +1,22 @@
-import { Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { CATEGORY_MAP } from '../../config/categories';
-import { useAppSelector } from '../../store/hooks';
-import type { NewsArticle } from '../../types/news';
+import { Play } from "lucide-react";
+import { Link } from "react-router-dom";
+import { CATEGORY_MAP } from "../../config/categories";
+import { useAppSelector } from "../../store/hooks";
+import type { NewsArticle } from "../../types/news";
 import {
   formatNepaliDateTime,
   formatNepaliRelativeTime,
   formatNepaliShortDate,
-} from '../../utils/nepaliDate';
-import { EditorialImage } from './EditorialImage';
+} from "../../utils/nepaliDate";
+import { EditorialImage } from "./EditorialImage";
 
 type NewsCardVariant =
-  | 'lead'
-  | 'secondary'
-  | 'horizontal'
-  | 'grid'
-  | 'compact'
-  | 'video';
+  | "lead"
+  | "secondary"
+  | "horizontal"
+  | "grid"
+  | "compact"
+  | "video";
 
 interface NewsCardProps {
   article: NewsArticle;
@@ -30,7 +30,7 @@ interface NewsCardProps {
 
 export function NewsCard({
   article,
-  variant = 'grid',
+  variant = "grid",
   priority = false,
   showCategory = true,
   showSummary = true,
@@ -38,8 +38,7 @@ export function NewsCard({
   dark = false,
 }: NewsCardProps) {
   const categories = useAppSelector((state) => state.cms.categories);
-  const categoryConfig =
-    categories.find((c) => c.slug === article.category) ??
+  const categoryConfig = categories.find((c) => c.slug === article.category) ??
     CATEGORY_MAP[article.category] ?? {
       slug: article.category,
       nepaliName: article.category,
@@ -49,13 +48,13 @@ export function NewsCard({
   const categoryHref = `/category/${article.category}`;
   const exactDateText = formatNepaliDateTime(article.publishedAt);
   const dateText =
-    variant === 'lead'
+    variant === "lead"
       ? formatNepaliRelativeTime(article.publishedAt)
-      : variant === 'horizontal' || variant === 'secondary'
+      : variant === "horizontal" || variant === "secondary"
         ? formatNepaliRelativeTime(article.publishedAt)
         : formatNepaliShortDate(article.publishedAt);
 
-  if (variant === 'lead') {
+  if (variant === "lead") {
     return (
       <article className="group flex flex-col transition-transform duration-200 ease-out">
         <Link to={articleHref} className="block overflow-hidden">
@@ -127,7 +126,7 @@ export function NewsCard({
     );
   }
 
-  if (variant === 'secondary') {
+  if (variant === "secondary") {
     return (
       <article className="group flex gap-4 py-4 first:pt-0 last:pb-0 border-b border-[#E5E5E5] last:border-b-0 transition-colors duration-200">
         <div className="flex-1 min-w-0">
@@ -145,7 +144,10 @@ export function NewsCard({
                 </span>
               </>
             )}
-            <time dateTime={article.publishedAt} className="text-[#777777] tabular-nums">
+            <time
+              dateTime={article.publishedAt}
+              className="text-[#777777] tabular-nums"
+            >
               {dateText}
             </time>
           </div>
@@ -174,7 +176,7 @@ export function NewsCard({
     );
   }
 
-  if (variant === 'horizontal') {
+  if (variant === "horizontal") {
     return (
       <article className="group grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 py-5 first:pt-0 border-b border-[#E5E5E5] transition-colors duration-200">
         <Link to={articleHref} className="sm:col-span-4 block overflow-hidden">
@@ -199,7 +201,10 @@ export function NewsCard({
                 </span>
               </>
             )}
-            <time dateTime={article.publishedAt} className="text-[#777777] tabular-nums">
+            <time
+              dateTime={article.publishedAt}
+              className="text-[#777777] tabular-nums"
+            >
               {dateText}
             </time>
             {showAuthor && article.author && (
@@ -229,7 +234,7 @@ export function NewsCard({
     );
   }
 
-  if (variant === 'compact') {
+  if (variant === "compact") {
     return (
       <article className="group py-3.5 first:pt-0 last:pb-0 border-b border-[#E5E5E5] last:border-b-0">
         <div className="mb-1 flex items-center gap-2 text-xs text-[#777777]">
@@ -260,7 +265,7 @@ export function NewsCard({
     );
   }
 
-  if (variant === 'video') {
+  if (variant === "video") {
     const hasPlayableSource = Boolean(article.videoUrl?.trim());
     return (
       <article className="group flex flex-col transform-gpu transition-transform duration-200 ease-out hover:-translate-y-0.5">
@@ -272,12 +277,15 @@ export function NewsCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end justify-between p-4">
             <span className="inline-flex h-11 w-11 items-center justify-center bg-[#C62828] text-white transform-gpu transition-transform duration-200 ease-out group-hover:scale-105">
-              <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+              <Play
+                className="h-5 w-5 fill-current ml-0.5"
+                aria-hidden="true"
+              />
             </span>
             <span className="text-xs font-medium text-white/95 tabular-nums bg-black/65 px-2 py-1">
               {hasPlayableSource
-                ? article.videoDuration || 'भिडियो'
-                : 'भिडियो पूर्वावलोकन'}
+                ? article.videoDuration || "भिडियो"
+                : "भिडियो पूर्वावलोकन"}
             </span>
           </div>
         </Link>
@@ -285,13 +293,13 @@ export function NewsCard({
         <div className="pt-3.5">
           <div
             className={`mb-1.5 flex items-center gap-2 text-xs ${
-              dark ? 'text-neutral-400' : 'text-[#777777]'
+              dark ? "text-neutral-400" : "text-[#777777]"
             }`}
           >
             <Link
               to={categoryHref}
               className={`font-semibold transition-colors duration-150 hover:underline ${
-                dark ? 'text-red-400' : 'text-[#C62828]'
+                dark ? "text-red-400" : "text-[#C62828]"
               }`}
             >
               {categoryConfig.nepaliName}
@@ -303,13 +311,13 @@ export function NewsCard({
           </div>
           <h3
             className={`text-base sm:text-[1.0625rem] font-bold leading-[1.42] ${
-              dark ? 'text-white' : 'text-[#202124]'
+              dark ? "text-white" : "text-[#202124]"
             }`}
           >
             <Link
               to={articleHref}
               className={`transition-colors duration-200 ${
-                dark ? 'group-hover:text-red-300' : 'group-hover:text-[#C62828]'
+                dark ? "group-hover:text-red-300" : "group-hover:text-[#C62828]"
               }`}
             >
               {article.title}
@@ -346,7 +354,10 @@ export function NewsCard({
               </span>
             </>
           )}
-          <time dateTime={article.publishedAt} className="text-[#777777] tabular-nums">
+          <time
+            dateTime={article.publishedAt}
+            className="text-[#777777] tabular-nums"
+          >
             {dateText}
           </time>
         </div>

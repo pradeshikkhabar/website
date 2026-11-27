@@ -17,7 +17,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { updateArticleSeo } from '../../store/cmsSlice';
 import { BRAND } from '../../config/brand';
 import { resolveAssetUrl } from '../../config/assets';
-import { IDB_MEDIA_PREFIX, useResolvedMediaUrl } from '../../services/mediaIndexedDb';
+import { useResolvedMediaUrl } from '../../config/assets';
 import type { NewsArticle } from '../../types/news';
 import { isSafeUrl } from '../../utils/htmlSanitizer';
 import { buildAbsoluteRouteUrl } from '../../utils/seo';
@@ -144,7 +144,6 @@ function truncateText(text: string, maxChars: number): string {
 function isValidImageInput(value: string): boolean {
   const trimmed = value.trim();
   if (!trimmed) return true;
-  if (trimmed.startsWith(IDB_MEDIA_PREFIX)) return true;
   if (trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('data:image/')) {
     return true;
   }
@@ -1034,11 +1033,6 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     placeholder="https://example.com/og-cover.jpg (leave empty for featured image)"
                     className="w-full min-h-[38px] border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs text-[#202124] focus:border-[#202124] focus:outline-none"
                   />
-                  {draft.ogImage.trim().startsWith(IDB_MEDIA_PREFIX) && (
-                    <p className="mt-1.5 text-[11px] text-[#B45309] leading-relaxed">
-                      Local media uploads preview here immediately. For external Facebook/X crawlers on a live domain, use a publicly hosted HTTPS URL or a bundled editorial image.
-                    </p>
-                  )}
                 </div>
 
                 <div>

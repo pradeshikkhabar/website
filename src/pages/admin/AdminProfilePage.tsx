@@ -3,7 +3,7 @@ import { Check, Image as ImageIcon, User } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { updateProfile } from '../../store/cmsSlice';
 import type { AdminProfileSettings } from '../../types/cms';
-import { useResolvedMediaUrl } from '../../services/mediaIndexedDb';
+import { useResolvedMediaUrl } from '../../config/assets';
 import { BrandLogo } from '../../components/BrandLogo';
 import { MediaPickerModal } from '../../components/admin/MediaPickerModal';
 import { ToastMessage, type FeedbackNotice } from '../../components/admin/ToastMessage';

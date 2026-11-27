@@ -7,9 +7,9 @@ import {
   useState,
   type KeyboardEvent,
   type MouseEvent,
-} from 'react';
-import { createPortal } from 'react-dom';
-import { Check, ChevronDown, Search, X } from 'lucide-react';
+} from "react";
+import { createPortal } from "react-dom";
+import { Check, ChevronDown, Search, X } from "lucide-react";
 
 export interface SearchSelectOption {
   value: string;
@@ -35,9 +35,9 @@ interface SearchSelectProps {
   invalid?: boolean;
   id?: string;
   ariaLabel?: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
-  menuPlacement?: 'auto' | 'bottom' | 'top';
-  menuAlign?: 'left' | 'right';
+  size?: "xs" | "sm" | "md" | "lg";
+  menuPlacement?: "auto" | "bottom" | "top";
+  menuAlign?: "left" | "right";
   minMenuWidth?: number;
   className?: string;
   triggerClassName?: string;
@@ -49,36 +49,36 @@ interface MenuPosition {
   top?: number;
   bottom?: number;
   maxHeight: number;
-  placement: 'bottom' | 'top';
+  placement: "bottom" | "top";
 }
 
-const SIZE_CLASSES: Record<NonNullable<SearchSelectProps['size']>, string> = {
-  xs: 'h-8 px-2.5 text-xs',
-  sm: 'h-9 px-3 text-xs sm:text-sm',
-  md: 'h-10 px-3 text-sm',
-  lg: 'h-12 px-3.5 text-sm sm:text-base',
+const SIZE_CLASSES: Record<NonNullable<SearchSelectProps["size"]>, string> = {
+  xs: "h-8 px-2.5 text-xs",
+  sm: "h-9 px-3 text-xs sm:text-sm",
+  md: "h-10 px-3 text-sm",
+  lg: "h-12 px-3.5 text-sm sm:text-base",
 };
 
 export function SearchSelect({
   options,
   value,
   onChange,
-  placeholder = 'Select an option...',
-  searchPlaceholder = 'Search options...',
-  emptyText = 'No matching options',
+  placeholder = "Select an option...",
+  searchPlaceholder = "Search options...",
+  emptyText = "No matching options",
   searchable = true,
   clearable = false,
-  clearValue = '',
+  clearValue = "",
   disabled = false,
   invalid = false,
   id,
   ariaLabel,
-  size = 'md',
-  menuPlacement = 'auto',
-  menuAlign = 'left',
+  size = "md",
+  menuPlacement = "auto",
+  menuAlign = "left",
   minMenuWidth = 220,
-  className = '',
-  triggerClassName = '',
+  className = "",
+  triggerClassName = "",
 }: SearchSelectProps) {
   const generatedId = useId();
   const listboxId = `${generatedId}-listbox`;
@@ -88,13 +88,13 @@ export function SearchSelect({
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [menuPos, setMenuPos] = useState<MenuPosition | null>(null);
 
   const selectedOption = useMemo(
     () => options.find((opt) => opt.value === value) ?? null,
-    [options, value]
+    [options, value],
   );
 
   const filteredOptions = useMemo(() => {
@@ -103,12 +103,12 @@ export function SearchSelect({
     return options.filter((opt) => {
       const haystack = [
         opt.label,
-        opt.description ?? '',
-        opt.keywords ?? '',
-        opt.group ?? '',
+        opt.description ?? "",
+        opt.keywords ?? "",
+        opt.group ?? "",
         opt.value,
       ]
-        .join(' ')
+        .join(" ")
         .toLowerCase();
       return haystack.includes(trimmed);
     });
@@ -125,11 +125,14 @@ export function SearchSelect({
     const gap = 4;
 
     const desiredWidth = Math.min(
-      Math.max(rect.width, searchable ? minMenuWidth : Math.max(rect.width, 96)),
-      viewportW - margin * 2
+      Math.max(
+        rect.width,
+        searchable ? minMenuWidth : Math.max(rect.width, 96),
+      ),
+      viewportW - margin * 2,
     );
 
-    let left = menuAlign === 'right' ? rect.right - desiredWidth : rect.left;
+    let left = menuAlign === "right" ? rect.right - desiredWidth : rect.left;
     if (left + desiredWidth > viewportW - margin) {
       left = Math.max(margin, viewportW - margin - desiredWidth);
     }
@@ -140,19 +143,22 @@ export function SearchSelect({
     const spaceBelow = viewportH - rect.bottom - margin - gap;
     const spaceAbove = rect.top - margin - gap;
 
-    let placement: 'bottom' | 'top' = 'bottom';
-    if (menuPlacement === 'top') {
-      placement = 'top';
-    } else if (menuPlacement === 'bottom') {
-      placement = 'bottom';
+    let placement: "bottom" | "top" = "bottom";
+    if (menuPlacement === "top") {
+      placement = "top";
+    } else if (menuPlacement === "bottom") {
+      placement = "bottom";
     } else if (spaceBelow < 240 && spaceAbove > spaceBelow) {
-      placement = 'top';
+      placement = "top";
     }
 
-    const availableSpace = placement === 'top' ? spaceAbove : spaceBelow;
-    const maxHeight = Math.max(140, Math.min(280, availableSpace - (searchable ? 46 : 8)));
+    const availableSpace = placement === "top" ? spaceAbove : spaceBelow;
+    const maxHeight = Math.max(
+      140,
+      Math.min(280, availableSpace - (searchable ? 46 : 8)),
+    );
 
-    if (placement === 'top') {
+    if (placement === "top") {
       return {
         left,
         width: desiredWidth,
@@ -174,17 +180,19 @@ export function SearchSelect({
   const findFirstEnabledIndex = useCallback(
     (list: SearchSelectOption[], preferredValue?: string) => {
       if (preferredValue !== undefined) {
-        const idx = list.findIndex((o) => o.value === preferredValue && !o.disabled);
+        const idx = list.findIndex(
+          (o) => o.value === preferredValue && !o.disabled,
+        );
         if (idx >= 0) return idx;
       }
       return list.findIndex((o) => !o.disabled);
     },
-    []
+    [],
   );
 
   const openMenu = useCallback(() => {
     if (disabled) return;
-    setQuery('');
+    setQuery("");
     const pos = computeMenuPosition();
     setMenuPos(pos);
     setHighlightedIndex(findFirstEnabledIndex(options, value));
@@ -193,7 +201,7 @@ export function SearchSelect({
 
   const closeMenu = useCallback((returnFocus = false) => {
     setOpen(false);
-    setQuery('');
+    setQuery("");
     setHighlightedIndex(-1);
     if (returnFocus) {
       requestAnimationFrame(() => {
@@ -208,13 +216,15 @@ export function SearchSelect({
       onChange(option.value);
       closeMenu(true);
     },
-    [closeMenu, onChange]
+    [closeMenu, onChange],
   );
 
   // Sync highlighted index when search query filters options
   useEffect(() => {
     if (!open) return;
-    setHighlightedIndex(findFirstEnabledIndex(filteredOptions, query ? undefined : value));
+    setHighlightedIndex(
+      findFirstEnabledIndex(filteredOptions, query ? undefined : value),
+    );
   }, [filteredOptions, findFirstEnabledIndex, open, query, value]);
 
   // Focus search input when opening
@@ -230,7 +240,7 @@ export function SearchSelect({
   useEffect(() => {
     if (!open || highlightedIndex < 0) return;
     const el = optionRefs.current[highlightedIndex];
-    el?.scrollIntoView({ block: 'nearest' });
+    el?.scrollIntoView({ block: "nearest" });
   }, [highlightedIndex, open]);
 
   // Keep menu positioned on scroll/resize and close on outside clicks
@@ -258,16 +268,16 @@ export function SearchSelect({
       closeMenu(false);
     };
 
-    window.addEventListener('resize', handleReposition);
-    window.addEventListener('scroll', handleReposition, true);
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('touchstart', handlePointerDown);
+    window.addEventListener("resize", handleReposition);
+    window.addEventListener("scroll", handleReposition, true);
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
 
     return () => {
-      window.removeEventListener('resize', handleReposition);
-      window.removeEventListener('scroll', handleReposition, true);
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('touchstart', handlePointerDown);
+      window.removeEventListener("resize", handleReposition);
+      window.removeEventListener("scroll", handleReposition, true);
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
     };
   }, [closeMenu, computeMenuPosition, open]);
 
@@ -289,18 +299,18 @@ export function SearchSelect({
   };
 
   const handleKeyNavigation = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
+    if (event.key === "Escape") {
       event.preventDefault();
       closeMenu(true);
       return;
     }
 
-    if (event.key === 'Tab') {
+    if (event.key === "Tab") {
       closeMenu(false);
       return;
     }
 
-    if (event.key === 'ArrowDown') {
+    if (event.key === "ArrowDown") {
       event.preventDefault();
       if (!open) {
         openMenu();
@@ -310,7 +320,7 @@ export function SearchSelect({
       return;
     }
 
-    if (event.key === 'ArrowUp') {
+    if (event.key === "ArrowUp") {
       event.preventDefault();
       if (!open) {
         openMenu();
@@ -320,14 +330,14 @@ export function SearchSelect({
       return;
     }
 
-    if (event.key === 'Home' && open) {
+    if (event.key === "Home" && open) {
       event.preventDefault();
       const first = filteredOptions.findIndex((o) => !o.disabled);
       if (first >= 0) setHighlightedIndex(first);
       return;
     }
 
-    if (event.key === 'End' && open) {
+    if (event.key === "End" && open) {
       event.preventDefault();
       for (let i = filteredOptions.length - 1; i >= 0; i -= 1) {
         if (!filteredOptions[i].disabled) {
@@ -338,7 +348,7 @@ export function SearchSelect({
       return;
     }
 
-    if (event.key === 'Enter') {
+    if (event.key === "Enter") {
       if (!open) {
         event.preventDefault();
         openMenu();
@@ -350,7 +360,7 @@ export function SearchSelect({
   };
 
   const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === ' ' && !open) {
+    if (event.key === " " && !open) {
       event.preventDefault();
       openMenu();
       return;
@@ -370,17 +380,17 @@ export function SearchSelect({
   // Build grouped render rows while preserving flat option indices
   const renderedRows = useMemo(() => {
     const rows: Array<
-      | { type: 'group'; label: string }
-      | { type: 'option'; option: SearchSelectOption; flatIndex: number }
+      | { type: "group"; label: string }
+      | { type: "option"; option: SearchSelectOption; flatIndex: number }
     > = [];
     let lastGroup: string | undefined;
 
     filteredOptions.forEach((option, index) => {
       if (option.group && option.group !== lastGroup) {
-        rows.push({ type: 'group', label: option.group });
+        rows.push({ type: "group", label: option.group });
         lastGroup = option.group;
       }
-      rows.push({ type: 'option', option, flatIndex: index });
+      rows.push({ type: "option", option, flatIndex: index });
     });
 
     return rows;
@@ -412,22 +422,22 @@ export function SearchSelect({
             SIZE_CLASSES[size]
           } ${
             invalid
-              ? 'border-[#C62828] text-[#202124]'
+              ? "border-[#C62828] text-[#202124]"
               : open
-                ? 'border-[#C62828] text-[#202124]'
-                : 'border-[#CCCCCC] text-[#202124] hover:border-[#888888] focus-visible:border-[#C62828]'
-          } ${showClearButton ? 'pr-12' : ''} ${triggerClassName}`}
+                ? "border-[#C62828] text-[#202124]"
+                : "border-[#CCCCCC] text-[#202124] hover:border-[#888888] focus-visible:border-[#C62828]"
+          } ${showClearButton ? "pr-12" : ""} ${triggerClassName}`}
         >
           <span
             className={`truncate ${
-              selectedOption ? 'text-[#202124]' : 'text-[#777777]'
+              selectedOption ? "text-[#202124]" : "text-[#777777]"
             }`}
           >
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <ChevronDown
             className={`h-4 w-4 shrink-0 text-[#666666] transition-transform duration-150 ${
-              open ? 'rotate-180 text-[#C62828]' : ''
+              open ? "rotate-180 text-[#C62828]" : ""
             }`}
             aria-hidden="true"
           />
@@ -447,17 +457,19 @@ export function SearchSelect({
 
       {open &&
         menuPos &&
-        typeof document !== 'undefined' &&
+        typeof document !== "undefined" &&
         createPortal(
           <div
             ref={menuRef}
             style={{
-              position: 'fixed',
+              position: "fixed",
               left: `${menuPos.left}px`,
               width: `${menuPos.width}px`,
               top: menuPos.top !== undefined ? `${menuPos.top}px` : undefined,
               bottom:
-                menuPos.bottom !== undefined ? `${menuPos.bottom}px` : undefined,
+                menuPos.bottom !== undefined
+                  ? `${menuPos.bottom}px`
+                  : undefined,
               zIndex: 80,
             }}
             className="border border-[#CCCCCC] bg-white shadow-lg"
@@ -485,7 +497,7 @@ export function SearchSelect({
                     <button
                       type="button"
                       onClick={() => {
-                        setQuery('');
+                        setQuery("");
                         searchInputRef.current?.focus();
                       }}
                       aria-label="Clear search"
@@ -511,7 +523,7 @@ export function SearchSelect({
                 </div>
               ) : (
                 renderedRows.map((row, rowIndex) => {
-                  if (row.type === 'group') {
+                  if (row.type === "group") {
                     return (
                       <div
                         key={`group-${row.label}-${rowIndex}`}
@@ -544,16 +556,18 @@ export function SearchSelect({
                       onClick={() => selectOption(option)}
                       className={`flex w-full items-center justify-between gap-2.5 px-3 py-2 text-left text-xs sm:text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#FEF2F2] text-[#202124]'
+                          ? "bg-[#FEF2F2] text-[#202124]"
                           : isHighlighted
-                            ? 'bg-[#F5F6F7] text-[#202124]'
-                            : 'bg-white text-[#202124] hover:bg-[#F5F6F7]'
+                            ? "bg-[#F5F6F7] text-[#202124]"
+                            : "bg-white text-[#202124] hover:bg-[#F5F6F7]"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div
                           className={`truncate ${
-                            isSelected ? 'font-semibold text-[#C62828]' : 'font-medium'
+                            isSelected
+                              ? "font-semibold text-[#C62828]"
+                              : "font-medium"
                           }`}
                         >
                           {option.label}
@@ -584,7 +598,7 @@ export function SearchSelect({
               )}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </div>
   );

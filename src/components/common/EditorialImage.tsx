@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Newspaper } from 'lucide-react';
-import { BRAND } from '../../config/brand';
-import { useResolvedMediaUrl } from '../../services/mediaIndexedDb';
+import { useEffect, useState } from "react";
+import { Newspaper } from "lucide-react";
+import { BRAND } from "../../config/brand";
+import { useResolvedMediaUrl } from "../../config/assets";
 
 interface EditorialImageProps {
   src: string;
@@ -14,9 +14,9 @@ interface EditorialImageProps {
 export function EditorialImage({
   src,
   alt,
-  aspectClass = 'aspect-[16/10]',
+  aspectClass = "aspect-[16/10]",
   priority = false,
-  className = '',
+  className = "",
 }: EditorialImageProps) {
   const resolvedSrc = useResolvedMediaUrl(src);
   const [hasError, setHasError] = useState(false);
@@ -43,13 +43,13 @@ export function EditorialImage({
         <img
           src={resolvedSrc}
           alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding={priority ? 'sync' : 'async'}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
           referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}
           onError={() => setHasError(true)}
           className={`h-full w-full object-cover transform-gpu transition-[opacity,transform] duration-300 ease-out group-hover:scale-[1.03] ${
-            loaded ? 'opacity-100' : 'opacity-0'
+            loaded ? "opacity-100" : "opacity-0"
           }`}
         />
       ) : (

@@ -43,7 +43,7 @@ export interface MediaMetaRecord {
   size: number;
   altText: string;
   createdAt: string;
-  reference: string; // e.g., "idb://media-12345"
+  reference: string; // e.g., "https://api.pradeshikkhabar.com/media/..."
 }
 
 export interface WebsiteSettings {

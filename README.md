@@ -75,7 +75,7 @@ cp .env.example .env
 | Variable | Default | Description |
 | --- | --- | --- |
 | `VITE_API_BASE_URL` | `""` | Base URL of your live backend REST API (e.g. `https://api.pradeshikkhabar.com`). |
-| `VITE_USE_DEMO_DATA` | `"true"` | Set to `"false"` when connected to a live backend API. |
+| `VITE_API_BASE_URL` | `http://localhost:8787` | Base URL for the backend REST API. |
 | `VITE_BASE_PATH` | `"/"` | Public base path for deployment (`"/"` for root domain or `"/subpath/"` for subfolder hosting). |
 
 ### 3. Available Scripts

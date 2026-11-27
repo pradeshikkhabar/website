@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BRAND } from '../config/brand';
 import { useAppSelector } from '../store/hooks';
-import { useResolvedMediaUrl } from '../services/mediaIndexedDb';
+import { useResolvedMediaUrl } from '../config/assets';
 
 export type BrandLogoVariant =
   | 'primary'

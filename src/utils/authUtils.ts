@@ -1,53 +1,36 @@
-import { MOCK_ADMIN_CREDENTIALS, MOCK_ADMIN_USER } from '../config/mockCredentials';
-
 /**
- * Storage key for the frontend-only mock admin session.
+ * Storage key for the authenticated admin session metadata + bearer token.
  * Passwords are NEVER stored in localStorage or sessionStorage.
  */
-export const AUTH_SESSION_STORAGE_KEY = 'pk_admin_mock_session_v1';
+export const AUTH_SESSION_STORAGE_KEY = 'pk_admin_session_v1';
 
 type AuthStorageMode = 'localStorage' | 'sessionStorage';
 
-export interface MockAuthUser {
+export interface AuthUser {
+  id?: string;
   username: string;
   email: string;
   displayName: string;
+  role?: string;
   roleLabel: string;
 }
 
-export interface MockAuthSession {
+export interface AuthSession {
   isAuthenticated: true;
-  user: MockAuthUser;
+  user: AuthUser;
+  token: string;
   rememberMe: boolean;
   loggedInAt: string;
   storageMode: AuthStorageMode;
 }
 
-/**
- * Validates username/email and password against frontend demo credentials.
- * Accepts either the mock username or mock email (case-insensitive) paired
- * with the exact mock password.
- */
-export function validateMockCredentials(identifier: string, password: string): boolean {
-  const normalizedIdentifier = identifier.trim().toLowerCase();
-  if (!normalizedIdentifier || !password) {
-    return false;
-  }
-
-  const matchesIdentifier =
-    normalizedIdentifier === MOCK_ADMIN_CREDENTIALS.username.toLowerCase() ||
-    normalizedIdentifier === MOCK_ADMIN_CREDENTIALS.email.toLowerCase();
-
-  const matchesPassword = password === MOCK_ADMIN_CREDENTIALS.password;
-
-  return matchesIdentifier && matchesPassword;
-}
-
-function isValidSessionShape(value: unknown): value is MockAuthSession {
+function isValidSessionShape(value: unknown): value is AuthSession {
   if (!value || typeof value !== 'object') return false;
-  const candidate = value as Partial<MockAuthSession>;
+  const candidate = value as Partial<AuthSession>;
   return (
     candidate.isAuthenticated === true &&
+    typeof candidate.token === 'string' &&
+    candidate.token.length > 0 &&
     typeof candidate.loggedInAt === 'string' &&
     typeof candidate.rememberMe === 'boolean' &&
     (candidate.storageMode === 'localStorage' || candidate.storageMode === 'sessionStorage') &&
@@ -58,7 +41,7 @@ function isValidSessionShape(value: unknown): value is MockAuthSession {
   );
 }
 
-function readFromStorage(storage: Storage): MockAuthSession | null {
+function readFromStorage(storage: Storage): AuthSession | null {
   try {
     const raw = storage.getItem(AUTH_SESSION_STORAGE_KEY);
     if (!raw) return null;
@@ -73,10 +56,7 @@ function readFromStorage(storage: Storage): MockAuthSession | null {
   }
 }
 
-/**
- * Reads an active mock session from sessionStorage or localStorage.
- */
-export function readMockAuthSession(): MockAuthSession | null {
+export function readAuthSession(): AuthSession | null {
   if (typeof window === 'undefined') return null;
 
   const sessionScoped = readFromStorage(window.sessionStorage);
@@ -88,45 +68,41 @@ export function readMockAuthSession(): MockAuthSession | null {
   return null;
 }
 
-/**
- * Clears any mock authentication session from both localStorage and sessionStorage.
- */
-export function clearMockAuthSession(): void {
+export function getAuthToken(): string | null {
+  return readAuthSession()?.token ?? null;
+}
+
+export function clearAuthSession(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
   } catch {
-    // Ignore storage access errors in restricted modes
+    // Ignore storage access errors
   }
   try {
     window.sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
   } catch {
-    // Ignore storage access errors in restricted modes
+    // Ignore storage access errors
   }
 }
 
-/**
- * Saves a mock authentication session without storing any password.
- * - rememberMe === true  -> localStorage (persists across browser restarts)
- * - rememberMe === false -> sessionStorage (cleared when browser session closes)
- */
-export function saveMockAuthSession(rememberMe: boolean): MockAuthSession {
+export function saveAuthSession(
+  rememberMe: boolean,
+  user: AuthUser,
+  token: string
+): AuthSession {
   const storageMode: AuthStorageMode = rememberMe ? 'localStorage' : 'sessionStorage';
-  const session: MockAuthSession = {
+  const session: AuthSession = {
     isAuthenticated: true,
-    user: {
-      username: MOCK_ADMIN_USER.username,
-      email: MOCK_ADMIN_USER.email,
-      displayName: MOCK_ADMIN_USER.displayName,
-      roleLabel: MOCK_ADMIN_USER.roleLabel,
-    },
+    user,
+    token,
     rememberMe,
     loggedInAt: new Date().toISOString(),
     storageMode,
   };
 
   if (typeof window !== 'undefined') {
-    clearMockAuthSession();
+    clearAuthSession();
     try {
       const targetStorage = rememberMe ? window.localStorage : window.sessionStorage;
       targetStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(session));
@@ -138,10 +114,6 @@ export function saveMockAuthSession(rememberMe: boolean): MockAuthSession {
   return session;
 }
 
-/**
- * Ensures post-login redirect stays strictly within internal /admin routes
- * and never loops back to /admin/login or redirects to an external URL.
- */
 export function sanitizeAdminRedirectPath(candidate?: string | null): string {
   if (!candidate || typeof candidate !== 'string') {
     return '/admin';

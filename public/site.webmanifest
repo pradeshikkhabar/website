@@ -1,0 +1,24 @@
+{
+  "name": "प्रदेशिक खबर | PRADESHIK KHABAR",
+  "short_name": "प्रदेशिक खबर",
+  "description": "सत्य, तथ्य र निष्पक्षताको आवाज। वीरगञ्ज, पर्सा, नेपालबाट प्रकाशित नेपाली डिजिटल समाचार पोर्टल।",
+  "lang": "ne",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C8102E",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "logo-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 76" width="430" height="76" role="img" aria-label="प्रदेशिक खबर — PRADESHIK KHABAR Horizontal Logo">
+  <title>प्रदेशिक खबर | PRADESHIK KHABAR</title>
+  <!-- Left Broadsheet Seal Emblem -->
+  <g transform="translate(4, 6)">
+    <path d="M0 0H48L64 16V64H0V0Z" fill="#C8102E"/>
+    <path d="M48 0L64 16H48V0Z" fill="#202124"/>
+    <rect x="9" y="11" width="32" height="2.8" fill="#FFFFFF" opacity="0.92"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 19H22.5C27 19 29.8 21.5 29.8 26.1C29.8 30.7 27 33.2 22.5 33.2H14.8V47H9V19ZM14.8 23.8V28.4H21.8C23.5 28.4 24.4 27.5 24.4 26.1C24.4 24.7 23.5 23.8 21.8 23.8H14.8Z" fill="#FFFFFF"/>
+    <path d="M34 19H39.8V31.4L48.2 19H54.8L45.4 32.3L55.4 47H48.6L41.2 35.8L39.8 37.8V47H34V19Z" fill="#FFFFFF"/>
+    <rect x="9" y="52.5" width="46" height="2.8" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+  <!-- Editorial Hairline Separator -->
+  <rect x="82" y="10" width="1.5" height="56" fill="#E5E5E5"/>
+  <!-- Typography Lockup -->
+  <text x="96" y="42" fill="#202124" font-family="'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif" font-size="31" font-weight="800" letter-spacing="-0.4">प्रदेशिक खबर</text>
+  <text x="96" y="61" fill="#C8102E" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2">PRADESHIK KHABAR</text>
+  <text x="255" y="61" fill="#6B7280" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.4">• NEWS • MEDIA • INFORMATION</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "Pradeshik Khabar – प्रदेशिक खबर",
+  "description": "प्रदेशिक खबर (Pradeshik Khabar) – सत्य, तथ्य र निष्पक्षताको आवाज। Birgunj, Parsa, Nepal based digital news portal delivering public-interest journalism.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

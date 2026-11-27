@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /search
+
+# Update the domain below to your live production domain before submitting to Google Search Console
+Sitemap: /sitemap.xml

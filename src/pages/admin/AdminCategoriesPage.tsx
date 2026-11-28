@@ -235,27 +235,6 @@ export function AdminCategoriesPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E5E5] pb-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#202124]">
-            Category Management
-          </h1>
-          <p className="mt-1 text-sm text-[#555555]">
-            Organize dynamic portal categories served at /category/:type and
-            public navigation.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={openCreateDialog}
-          className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Add Category</span>
-        </button>
-      </div>
-
       <ToastMessage notice={notice} onDismiss={() => setNotice(null)} />
 
       {/* Full-Width Categories DataTable */}

@@ -333,38 +333,6 @@ export function AdminMediaPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E5E5] pb-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#202124]">
-            Media Library
-          </h1>
-          <p className="mt-1 text-sm text-[#555555]">
-            Upload and reuse images across articles, authors, videos, and site
-            settings.
-          </p>
-        </div>
-        <div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleUploadFiles}
-            className="hidden"
-          />
-          <button
-            type="button"
-            disabled={uploading}
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] disabled:opacity-50 cursor-pointer"
-          >
-            <Upload className="h-4 w-4" aria-hidden="true" />
-            <span>{uploading ? "Uploading..." : "Upload Images"}</span>
-          </button>
-        </div>
-      </div>
-
       <ToastMessage notice={notice} onDismiss={() => setNotice(null)} />
 
       {/* Shared Media DataTable (Grid & Table Views) */}

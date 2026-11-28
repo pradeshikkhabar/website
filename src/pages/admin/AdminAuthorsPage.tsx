@@ -245,27 +245,6 @@ export function AdminAuthorsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E5E5] pb-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#202124]">
-            Authors & Reporters
-          </h1>
-          <p className="mt-1 text-sm text-[#555555]">
-            Manage editorial desks, correspondents, and bylines used across news
-            articles.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={handleOpenCreate}
-          className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Add Author</span>
-        </button>
-      </div>
-
       <ToastMessage notice={notice} onDismiss={() => setNotice(null)} />
 
       {/* Author Editor Dialog */}

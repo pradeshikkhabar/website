@@ -43,7 +43,6 @@ export interface NewsArticle {
   seoDescription: string;
   ogImage?: string;
   ogImageAlt?: string;
-  isDemoContent?: boolean;
 }
 
 export interface PaginatedNewsResponse {
@@ -53,7 +52,6 @@ export interface PaginatedNewsResponse {
   total: number;
   totalPages: number;
   hasMore: boolean;
-  isDemoMode: boolean;
 }
 
 export interface ArticleDetailResponse {
@@ -61,7 +59,6 @@ export interface ArticleDetailResponse {
   related: NewsArticle[];
   previous: Pick<NewsArticle, 'id' | 'title' | 'slug' | 'category'> | null;
   next: Pick<NewsArticle, 'id' | 'title' | 'slug' | 'category'> | null;
-  isDemoMode: boolean;
 }
 
 export interface CategoryNewsQueryArgs {

@@ -277,7 +277,6 @@ export function AdminNewsEditorPage() {
       seoDescription: form.seoDescription.trim() || form.summary.trim(),
       ogImage: form.ogImage.trim() || undefined,
       ogImageAlt: form.ogImageAlt.trim() || undefined,
-      isDemoContent: false,
     };
 
     if (existing) {

@@ -130,10 +130,10 @@ export default function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
 
-              {/* Unprotected Admin Login Route (Frontend-Only Mock Demo Auth) */}
+              {/* Unprotected Admin Login Route */}
               <Route path="/admin/login" element={<AdminLoginPage />} />
 
-              {/* Protected Admin Dashboard Routes (Requires active frontend mock session) */}
+              {/* Protected Admin Dashboard Routes (Requires active authenticated session) */}
               <Route element={<ProtectedRoute />}>
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboardPage />} />

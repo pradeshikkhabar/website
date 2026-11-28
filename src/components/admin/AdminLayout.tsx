@@ -30,6 +30,7 @@ import { formatEnglishFullDate, formatNepaliFullDate } from '../../utils/nepaliD
 import { useDocumentSeo } from '../../utils/seo';
 import { BrandLogo } from '../BrandLogo';
 import { ActionDropdown } from '../common/ActionDropdown';
+import { AdminToastContainer } from './AdminToastContainer';
 
 interface AdminNavItem {
   label: string;
@@ -612,6 +613,7 @@ export function AdminLayout() {
           </main>
         </div>
       </div>
+      <AdminToastContainer />
     </MotionConfig>
   );
 }

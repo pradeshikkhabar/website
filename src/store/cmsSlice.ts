@@ -368,6 +368,34 @@ const cmsSlice = createSlice({
       if (action.payload.mediaMeta) state.mediaMeta = action.payload.mediaMeta;
       if (action.payload.profile) state.profile = action.payload.profile;
     },
+
+    reconcileEntityId(
+      state,
+      action: PayloadAction<
+        | { kind: 'article'; tempId: string; record: NewsArticle }
+        | { kind: 'category'; tempId: string; record: CategoryRecord }
+        | { kind: 'video'; tempId: string; record: VideoRecord }
+        | { kind: 'author'; tempId: string; record: AuthorRecord }
+      >
+    ) {
+      const { kind, tempId, record } = action.payload;
+      if (kind === 'article') {
+        state.articles = state.articles.map((a) => (a.id === tempId ? record : a));
+        state.settings.homepage.featuredArticleIds =
+          state.settings.homepage.featuredArticleIds.map((id) =>
+            id === tempId ? record.id : id
+          );
+      } else if (kind === 'category') {
+        state.categories = state.categories.map((c) => (c.id === tempId ? record : c));
+      } else if (kind === 'video') {
+        state.videos = state.videos.map((v) => (v.id === tempId ? record : v));
+      } else if (kind === 'author') {
+        state.authors = state.authors.map((a) => (a.id === tempId ? record : a));
+        state.articles = state.articles.map((art) =>
+          art.authorId === tempId ? { ...art, authorId: record.id } : art
+        );
+      }
+    },
   },
 });
 
@@ -397,6 +425,7 @@ export const {
   importBackupBundle,
   hydratePublicCmsData,
   hydrateAdminCmsData,
+  reconcileEntityId,
 } = cmsSlice.actions;
 
 export default cmsSlice.reducer;

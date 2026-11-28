@@ -1,5 +1,6 @@
 import { adminApi } from "./apiClient";
-import { setGlobalError } from "../store/uiSlice";
+import { reconcileEntityId } from "../store/cmsSlice";
+import { pushToast } from "../store/uiSlice";
 import type { AppDispatch, RootState } from "../store/store";
 import { extractErrorMessage } from "../utils/errorUtils";
 
@@ -7,6 +8,7 @@ const SKIP_SYNC_ACTIONS = new Set([
   "cms/incrementArticleViews",
   "cms/hydratePublicCmsData",
   "cms/hydrateAdminCmsData",
+  "cms/reconcileEntityId",
   "cms/addMediaMeta",
 ]);
 
@@ -25,7 +27,11 @@ export function syncCmsActionToBackend(
   const run = async () => {
     switch (action.type) {
       case "cms/createArticle": {
-        await adminApi.createArticle(action.payload as never);
+        const temp = action.payload as { id: string };
+        const { article } = await adminApi.createArticle(action.payload as never);
+        if (dispatch && article.id !== temp.id) {
+          dispatch(reconcileEntityId({ kind: "article", tempId: temp.id, record: article }));
+        }
         break;
       }
       case "cms/updateArticle": {
@@ -63,7 +69,11 @@ export function syncCmsActionToBackend(
         break;
       }
       case "cms/createCategory": {
-        await adminApi.createCategory(action.payload as never);
+        const temp = action.payload as { id: string };
+        const { category } = await adminApi.createCategory(action.payload as never);
+        if (dispatch && category.id !== temp.id) {
+          dispatch(reconcileEntityId({ kind: "category", tempId: temp.id, record: category }));
+        }
         break;
       }
       case "cms/updateCategory": {
@@ -88,7 +98,11 @@ export function syncCmsActionToBackend(
         break;
       }
       case "cms/createVideo": {
-        await adminApi.createVideo(action.payload as never);
+        const temp = action.payload as { id: string };
+        const { video } = await adminApi.createVideo(action.payload as never);
+        if (dispatch && video.id !== temp.id) {
+          dispatch(reconcileEntityId({ kind: "video", tempId: temp.id, record: video }));
+        }
         break;
       }
       case "cms/updateVideo": {
@@ -109,7 +123,11 @@ export function syncCmsActionToBackend(
         break;
       }
       case "cms/createAuthor": {
-        await adminApi.createAuthor(action.payload as never);
+        const temp = action.payload as { id: string };
+        const { author } = await adminApi.createAuthor(action.payload as never);
+        if (dispatch && author.id !== temp.id) {
+          dispatch(reconcileEntityId({ kind: "author", tempId: temp.id, record: author }));
+        }
         break;
       }
       case "cms/updateAuthor": {
@@ -153,7 +171,12 @@ export function syncCmsActionToBackend(
   run().catch((err) => {
     console.error(`[CMS API Sync] Failed for ${action.type}:`, err);
     if (dispatch) {
-      dispatch(setGlobalError(extractErrorMessage(err, 'सर्भरमा डाटा सुरक्षित गर्न सकिएन।')));
+      dispatch(
+        pushToast({
+          type: 'error',
+          message: extractErrorMessage(err, 'सर्भरमा डाटा सुरक्षित गर्न सकिएन।'),
+        })
+      );
     }
   });
 }

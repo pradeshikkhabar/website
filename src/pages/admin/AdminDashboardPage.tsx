@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,25 +12,28 @@ import {
   Image as ImageIcon,
   PenSquare,
   Users,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { setArticleStatus } from '../../store/cmsSlice';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { useDocumentSeo } from '../../utils/seo';
-import { formatEnglishShortDate, formatNepaliShortDate } from '../../utils/nepaliDate';
-import { ActionDropdown } from '../../components/common/ActionDropdown';
-import { EditorialImage } from '../../components/common/EditorialImage';
-import { DataTable } from '../../components/admin/DataTable';
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { setArticleStatus } from "../../store/cmsSlice";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useDocumentSeo } from "../../utils/seo";
+import {
+  formatEnglishShortDate,
+  formatNepaliShortDate,
+} from "../../utils/nepaliDate";
+import { ActionDropdown } from "../../components/common/ActionDropdown";
+import { EditorialImage } from "../../components/common/EditorialImage";
+import { DataTable } from "../../components/admin/DataTable";
 
 export function AdminDashboardPage() {
   const dispatch = useAppDispatch();
   const { articles, categories, videos, authors, profile } = useAppSelector(
-    (state) => state.cms
+    (state) => state.cms,
   );
 
   useDocumentSeo({
-    title: 'Admin Dashboard | Pradeshik Khabar',
-    description: 'Editorial management dashboard for Pradeshik Khabar.',
+    title: "Admin Dashboard | Pradeshik Khabar",
+    description: "Editorial management dashboard for Pradeshik Khabar.",
     noIndex: true,
   });
 
@@ -51,7 +54,7 @@ export function AdminDashboardPage() {
 
   const categoryNameMap = useMemo(
     () => new Map(categories.map((c) => [c.slug, c.nepaliName])),
-    [categories]
+    [categories],
   );
 
   const recentArticles = useMemo(
@@ -60,15 +63,16 @@ export function AdminDashboardPage() {
         .sort(
           (a, b) =>
             new Date(b.updatedAt || b.publishedAt).getTime() -
-            new Date(a.updatedAt || a.publishedAt).getTime()
+            new Date(a.updatedAt || a.publishedAt).getTime(),
         )
         .slice(0, 6),
-    [articles]
+    [articles],
   );
 
   const popularArticles = useMemo(
-    () => [...articles].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5),
-    [articles]
+    () =>
+      [...articles].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5),
+    [articles],
   );
 
   const formatDate = (iso: string) =>
@@ -78,69 +82,84 @@ export function AdminDashboardPage() {
 
   const primaryKpis = [
     {
-      label: 'Total Articles',
-      sublabel: 'All stored news stories',
+      label: "Total Articles",
+      sublabel: "All stored news stories",
       value: stats.totalArticles,
       icon: FileText,
-      to: '/admin/news',
+      to: "/admin/news",
     },
     {
-      label: 'Published Live',
-      sublabel: 'Visible on public portal',
+      label: "Published Live",
+      sublabel: "Visible on public portal",
       value: stats.published,
       icon: FileText,
-      accent: 'text-[#16A34A]',
-      to: '/admin/news?status=published',
+      accent: "text-[#16A34A]",
+      to: "/admin/news?status=published",
     },
     {
-      label: 'Draft / Unpublished',
-      sublabel: 'Hidden from public readers',
+      label: "Draft / Unpublished",
+      sublabel: "Hidden from public readers",
       value: stats.drafts,
       icon: FileEdit,
-      accent: 'text-[#D97706]',
-      to: '/admin/news?status=draft',
+      accent: "text-[#D97706]",
+      to: "/admin/news?status=draft",
     },
     {
-      label: 'Total Views',
-      sublabel: 'Cumulative article reads',
-      value: stats.totalViews.toLocaleString('en-US'),
+      label: "Total Views",
+      sublabel: "Cumulative article reads",
+      value: stats.totalViews.toLocaleString("en-US"),
       icon: Eye,
-      accent: 'text-[#C62828]',
-      to: '/admin/news',
+      accent: "text-[#C62828]",
+      to: "/admin/news",
     },
   ];
 
   const secondaryInventory = [
-    { label: 'Active & Inactive Categories', value: stats.totalCategories, icon: FolderTree, to: '/admin/categories' },
-    { label: 'Video Reports', value: stats.totalVideos, icon: Film, to: '/admin/videos' },
-    { label: 'Authors & Editorial Desks', value: stats.totalAuthors, icon: Users, to: '/admin/authors' },
+    {
+      label: "Active & Inactive Categories",
+      value: stats.totalCategories,
+      icon: FolderTree,
+      to: "/admin/categories",
+    },
+    {
+      label: "Video Reports",
+      value: stats.totalVideos,
+      icon: Film,
+      to: "/admin/videos",
+    },
+    {
+      label: "Authors & Editorial Desks",
+      value: stats.totalAuthors,
+      icon: Users,
+      to: "/admin/authors",
+    },
   ];
 
   const quickActions = [
     {
-      title: 'Write New Article',
-      subtitle: 'Create and publish Nepali or English news',
+      title: "Write New Article",
+      subtitle: "Create and publish Nepali or English news",
       icon: PenSquare,
-      to: '/admin/news/create',
+      to: "/admin/news/create",
       primary: true,
     },
     {
-      title: 'Manage News',
-      subtitle: 'Search, filter, publish or edit articles',
+      title: "Manage News",
+      subtitle: "Search, filter, publish or edit articles",
       icon: FileText,
-      to: '/admin/news',
+      to: "/admin/news",
     },
     {
-      title: 'Upload Media',
-      subtitle: 'Upload and manage images in Media Library',
+      title: "Upload Media",
+      subtitle: "Upload and manage images in Media Library",
       icon: ImageIcon,
-      to: '/admin/media',
+      to: "/admin/media",
     },
     {
-      title: 'Manage Categories',
-      subtitle: 'Configure dynamic portal categories',
+      title: "Manage Categories",
+      subtitle: "Configure dynamic portal categories",
       icon: FolderTree,
-      to: '/admin/categories',
+      to: "/admin/categories",
     },
   ];
 
@@ -162,18 +181,20 @@ export function AdminDashboardPage() {
                     {card.label}
                   </span>
                   <Icon
-                    className={`h-4 w-4 shrink-0 ${card.accent ?? 'text-[#777777]'}`}
+                    className={`h-4 w-4 shrink-0 ${card.accent ?? "text-[#777777]"}`}
                     aria-hidden="true"
                   />
                 </div>
                 <p
                   className={`mt-3 font-[family-name:var(--font-english)] text-3xl font-bold tabular-nums ${
-                    card.accent ?? 'text-[#202124]'
+                    card.accent ?? "text-[#202124]"
                   }`}
                 >
                   {card.value}
                 </p>
-                <p className="mt-1 text-[11px] text-[#777777]">{card.sublabel}</p>
+                <p className="mt-1 text-[11px] text-[#777777]">
+                  {card.sublabel}
+                </p>
               </Link>
             );
           })}
@@ -189,7 +210,10 @@ export function AdminDashboardPage() {
                 className="group flex items-center justify-between gap-3 border border-[#E5E5E5] bg-white px-5 py-3.5 transition-colors hover:border-[#202124]"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Icon className="h-4 w-4 text-[#777777] group-hover:text-[#C62828] shrink-0" aria-hidden="true" />
+                  <Icon
+                    className="h-4 w-4 text-[#777777] group-hover:text-[#C62828] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] truncate">
                     {item.label}
                   </span>
@@ -214,8 +238,8 @@ export function AdminDashboardPage() {
                 to={action.to}
                 className={`group flex items-center justify-between gap-3 border p-4 transition-colors ${
                   action.primary
-                    ? 'border-[#C62828] bg-[#C62828] text-white hover:bg-[#A31F1F]'
-                    : 'border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124]'
+                    ? "border-[#C62828] bg-[#C62828] text-white hover:bg-[#A31F1F]"
+                    : "border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124]"
                 }`}
               >
                 <div className="min-w-0">
@@ -227,13 +251,16 @@ export function AdminDashboardPage() {
                   </div>
                   <p
                     className={`mt-1 text-xs truncate ${
-                      action.primary ? 'text-white/85' : 'text-[#777777]'
+                      action.primary ? "text-white/85" : "text-[#777777]"
                     }`}
                   >
                     {action.subtitle}
                   </p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             );
           })}
@@ -265,8 +292,8 @@ export function AdminDashboardPage() {
             emptyDescription='Click "Write New Article" to begin publishing.'
             columns={[
               {
-                id: 'headline',
-                header: 'Article',
+                id: "headline",
+                header: "Article",
                 sortValue: (a) => a.title,
                 cell: (article) => (
                   <div className="flex items-center gap-3 min-w-0">
@@ -292,36 +319,45 @@ export function AdminDashboardPage() {
                 ),
               },
               {
-                id: 'category',
-                header: 'Category',
+                id: "category",
+                header: "Category",
                 sortValue: (a) => categoryNameMap.get(a.category) ?? a.category,
-                cellClassName: 'whitespace-nowrap text-xs font-semibold text-[#C62828]',
-                cell: (article) => categoryNameMap.get(article.category) ?? article.category,
+                cellClassName:
+                  "whitespace-nowrap text-xs font-semibold text-[#C62828]",
+                cell: (article) =>
+                  categoryNameMap.get(article.category) ?? article.category,
               },
               {
-                id: 'updated',
-                header: 'Updated',
-                sortValue: (a) => new Date(a.updatedAt || a.publishedAt).getTime(),
-                cellClassName: 'whitespace-nowrap text-xs text-[#555555] tabular-nums',
-                cell: (article) => formatDate(article.updatedAt || article.publishedAt),
-              },
-              {
-                id: 'status',
-                header: 'Status',
+                id: "updated",
+                header: "Updated",
                 sortValue: (a) =>
-                  a.isPublished ? 'published' : a.status === 'unpublished' ? 'unpublished' : 'draft',
-                cellClassName: 'whitespace-nowrap',
+                  new Date(a.updatedAt || a.publishedAt).getTime(),
+                cellClassName:
+                  "whitespace-nowrap text-xs text-[#555555] tabular-nums",
+                cell: (article) =>
+                  formatDate(article.updatedAt || article.publishedAt),
+              },
+              {
+                id: "status",
+                header: "Status",
+                sortValue: (a) =>
+                  a.isPublished
+                    ? "published"
+                    : a.status === "unpublished"
+                      ? "unpublished"
+                      : "draft",
+                cellClassName: "whitespace-nowrap",
                 cell: (article) => (
                   <span
                     className={`font-[family-name:var(--font-english)] text-xs font-semibold ${
-                      article.isPublished ? 'text-[#16A34A]' : 'text-[#D97706]'
+                      article.isPublished ? "text-[#16A34A]" : "text-[#D97706]"
                     }`}
                   >
                     {article.isPublished
-                      ? 'Published'
-                      : article.status === 'unpublished'
-                        ? 'Unpublished'
-                        : 'Draft'}
+                      ? "Published"
+                      : article.status === "unpublished"
+                        ? "Unpublished"
+                        : "Draft"}
                   </span>
                 ),
               },
@@ -332,39 +368,49 @@ export function AdminDashboardPage() {
                 minWidth={196}
                 items={[
                   {
-                    id: 'edit',
-                    label: 'Edit Article',
+                    id: "edit",
+                    label: "Edit Article",
                     icon: PenSquare,
-                    color: 'default',
+                    color: "default",
                     to: `/admin/news/edit/${article.id}`,
                   },
                   {
-                    id: 'view-live',
-                    label: 'View on Website',
+                    id: "view-live",
+                    label: "View on Website",
                     icon: ExternalLink,
-                    color: 'info',
+                    color: "info",
                     to: `/news/${article.slug}`,
                     hidden: !article.isPublished,
                   },
                   {
-                    id: 'publish',
-                    label: 'Publish Live',
+                    id: "publish",
+                    label: "Publish Live",
                     icon: CheckCircle2,
-                    color: 'success',
+                    color: "success",
                     dividerBefore: true,
                     hidden: article.isPublished,
                     onClick: () =>
-                      dispatch(setArticleStatus({ id: article.id, status: 'published' })),
+                      dispatch(
+                        setArticleStatus({
+                          id: article.id,
+                          status: "published",
+                        }),
+                      ),
                   },
                   {
-                    id: 'unpublish',
-                    label: 'Unpublish',
+                    id: "unpublish",
+                    label: "Unpublish",
                     icon: EyeOff,
-                    color: 'warning',
+                    color: "warning",
                     dividerBefore: true,
                     hidden: !article.isPublished,
                     onClick: () =>
-                      dispatch(setArticleStatus({ id: article.id, status: 'unpublished' })),
+                      dispatch(
+                        setArticleStatus({
+                          id: article.id,
+                          status: "unpublished",
+                        }),
+                      ),
                   },
                 ]}
               />
@@ -378,7 +424,9 @@ export function AdminDashboardPage() {
             <h2 className="font-[family-name:var(--font-english)] text-base font-bold text-[#202124]">
               Popular News
             </h2>
-            <p className="text-xs text-[#777777]">Top articles sorted by views</p>
+            <p className="text-xs text-[#777777]">
+              Top articles sorted by views
+            </p>
           </div>
 
           {popularArticles.length === 0 ? (
@@ -394,7 +442,7 @@ export function AdminDashboardPage() {
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <span className="font-[family-name:var(--font-english)] text-base font-bold text-[#C62828] tabular-nums w-5 shrink-0">
-                      {String(idx + 1).padStart(2, '0')}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0">
                       <Link
@@ -404,12 +452,13 @@ export function AdminDashboardPage() {
                         {article.title}
                       </Link>
                       <p className="mt-1 text-xs text-[#777777]">
-                        {categoryNameMap.get(article.category) ?? article.category}
+                        {categoryNameMap.get(article.category) ??
+                          article.category}
                       </p>
                     </div>
                   </div>
                   <span className="shrink-0 font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] tabular-nums">
-                    {(article.views || 0).toLocaleString('en-US')}
+                    {(article.views || 0).toLocaleString("en-US")}
                   </span>
                 </li>
               ))}

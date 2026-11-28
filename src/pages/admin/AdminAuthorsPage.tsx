@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from "react";
 import {
   Check,
   FileText,
@@ -8,25 +8,24 @@ import {
   Plus,
   Trash2,
   User,
-} from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import {
-  createAuthor,
-  deleteAuthor,
-  updateAuthor,
-} from '../../store/cmsSlice';
-import type { AuthorRecord } from '../../types/cms';
-import { isSafeUrl } from '../../utils/htmlSanitizer';
-import { useResolvedMediaUrl } from '../../config/assets';
+} from "lucide-react";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { createAuthor, deleteAuthor, updateAuthor } from "../../store/cmsSlice";
+import type { AuthorRecord } from "../../types/cms";
+import { isSafeUrl } from "../../utils/htmlSanitizer";
+import { useResolvedMediaUrl } from "../../config/assets";
 import {
   ActionDropdown,
   type ActionDropdownItem,
-} from '../../components/common/ActionDropdown';
-import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
-import { DataTable } from '../../components/admin/DataTable';
-import { FormDialog } from '../../components/admin/FormDialog';
-import { MediaPickerModal } from '../../components/admin/MediaPickerModal';
-import { ToastMessage, type FeedbackNotice } from '../../components/admin/ToastMessage';
+} from "../../components/common/ActionDropdown";
+import { ConfirmDialog } from "../../components/admin/ConfirmDialog";
+import { DataTable } from "../../components/admin/DataTable";
+import { FormDialog } from "../../components/admin/FormDialog";
+import { MediaPickerModal } from "../../components/admin/MediaPickerModal";
+import {
+  ToastMessage,
+  type FeedbackNotice,
+} from "../../components/admin/ToastMessage";
 
 interface AuthorFormState {
   id: string | null;
@@ -42,27 +41,27 @@ interface AuthorFormState {
 
 const EMPTY_FORM: AuthorFormState = {
   id: null,
-  name: '',
-  designation: '',
-  biography: '',
-  profileImage: '',
-  facebook: '',
-  twitter: '',
-  instagram: '',
-  website: '',
+  name: "",
+  designation: "",
+  biography: "",
+  profileImage: "",
+  facebook: "",
+  twitter: "",
+  instagram: "",
+  website: "",
 };
 
 function AuthorAvatar({
   src,
   name,
-  size = 'md',
+  size = "md",
 }: {
   src: string;
   name: string;
-  size?: 'md' | 'lg';
+  size?: "md" | "lg";
 }) {
   const resolved = useResolvedMediaUrl(src);
-  const dims = size === 'lg' ? 'h-16 w-16' : 'h-12 w-12';
+  const dims = size === "lg" ? "h-16 w-16" : "h-12 w-12";
   if (resolved) {
     return (
       <img
@@ -89,7 +88,7 @@ export function AdminAuthorsPage() {
 
   const [form, setForm] = useState<AuthorFormState>(EMPTY_FORM);
   const [showForm, setShowForm] = useState(false);
-  const [formError, setFormError] = useState('');
+  const [formError, setFormError] = useState("");
   const [mediaOpen, setMediaOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<AuthorRecord | null>(null);
   const [notice, setNotice] = useState<FeedbackNotice | null>(null);
@@ -98,7 +97,7 @@ export function AdminAuthorsPage() {
     const counts = new Map<string, number>();
     for (const author of authors) {
       const total = articles.filter(
-        (a) => a.authorId === author.id || a.author === author.name
+        (a) => a.authorId === author.id || a.author === author.name,
       ).length;
       counts.set(author.id, total);
     }
@@ -107,7 +106,7 @@ export function AdminAuthorsPage() {
 
   const handleOpenCreate = () => {
     setForm(EMPTY_FORM);
-    setFormError('');
+    setFormError("");
     setShowForm(true);
     setNotice(null);
   };
@@ -124,29 +123,34 @@ export function AdminAuthorsPage() {
       instagram: author.socialLinks.instagram,
       website: author.socialLinks.website,
     });
-    setFormError('');
+    setFormError("");
     setShowForm(true);
     setNotice(null);
   };
 
   const handleCloseForm = () => {
     setShowForm(false);
-    setFormError('');
+    setFormError("");
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmedName = form.name.trim();
     if (!trimmedName) {
-      setFormError('कृपया लेखक वा डेस्कको नाम लेख्नुहोस्।');
+      setFormError("कृपया लेखक वा डेस्कको नाम लेख्नुहोस्।");
       return;
     }
 
-    const socialUrls = [form.facebook, form.twitter, form.instagram, form.website];
+    const socialUrls = [
+      form.facebook,
+      form.twitter,
+      form.instagram,
+      form.website,
+    ];
     for (const url of socialUrls) {
       if (url.trim() && !isSafeUrl(url, false)) {
         setFormError(
-          'सामाजिक सञ्जाल वा वेबसाइट लिङ्क मान्य http:// वा https:// URL हुनुपर्छ।'
+          "सामाजिक सञ्जाल वा वेबसाइट लिङ्क मान्य http:// वा https:// URL हुनुपर्छ।",
         );
         return;
       }
@@ -157,7 +161,7 @@ export function AdminAuthorsPage() {
       const updated: AuthorRecord = {
         id: form.id,
         name: trimmedName,
-        designation: form.designation.trim() || 'संवाददाता',
+        designation: form.designation.trim() || "संवाददाता",
         biography: form.biography.trim(),
         profileImage: form.profileImage,
         socialLinks: {
@@ -170,14 +174,14 @@ export function AdminAuthorsPage() {
       };
       dispatch(updateAuthor(updated));
       setNotice({
-        type: 'success',
+        type: "success",
         message: `लेखक "${trimmedName}" अद्यावधिक गरियो (सम्बन्धित समाचारको नाम पनि स्वतः अद्यावधिक भयो)।`,
       });
     } else {
       const created: AuthorRecord = {
         id: `author-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
         name: trimmedName,
-        designation: form.designation.trim() || 'संवाददाता',
+        designation: form.designation.trim() || "संवाददाता",
         biography: form.biography.trim(),
         profileImage: form.profileImage,
         socialLinks: {
@@ -190,7 +194,7 @@ export function AdminAuthorsPage() {
       };
       dispatch(createAuthor(created));
       setNotice({
-        type: 'success',
+        type: "success",
         message: `नयाँ लेखक "${trimmedName}" थपियो।`,
       });
     }
@@ -203,7 +207,7 @@ export function AdminAuthorsPage() {
     if (!deleteTarget) return;
     dispatch(deleteAuthor(deleteTarget.id));
     setNotice({
-      type: 'info',
+      type: "info",
       message: `लेखक "${deleteTarget.name}" हटाइयो।`,
     });
     setDeleteTarget(null);
@@ -213,26 +217,26 @@ export function AdminAuthorsPage() {
     const count = articleCounts.get(author.id) ?? 0;
     return [
       {
-        id: 'edit',
-        label: 'Edit Author Profile',
+        id: "edit",
+        label: "Edit Author Profile",
         icon: Pencil,
-        color: 'default',
+        color: "default",
         onClick: () => handleOpenEdit(author),
       },
       {
-        id: 'view-articles',
-        label: 'View Articles',
+        id: "view-articles",
+        label: "View Articles",
         badge: String(count),
         icon: FileText,
-        color: 'info',
+        color: "info",
         to: `/admin/news?q=${encodeURIComponent(author.name)}`,
         hidden: count === 0,
       },
       {
-        id: 'delete',
-        label: 'Delete Author',
+        id: "delete",
+        label: "Delete Author",
         icon: Trash2,
-        color: 'danger',
+        color: "danger",
         dividerBefore: true,
         onClick: () => setDeleteTarget(author),
       },
@@ -248,7 +252,8 @@ export function AdminAuthorsPage() {
             Authors & Reporters
           </h1>
           <p className="mt-1 text-sm text-[#555555]">
-            Manage editorial desks, correspondents, and bylines used across news articles.
+            Manage editorial desks, correspondents, and bylines used across news
+            articles.
           </p>
         </div>
         <button
@@ -266,7 +271,7 @@ export function AdminAuthorsPage() {
       {/* Author Editor Dialog */}
       <FormDialog
         open={showForm}
-        title={form.id ? 'Edit Author Profile' : 'Add New Author'}
+        title={form.id ? "Edit Author Profile" : "Add New Author"}
         subtitle="Manage reporter bylines, desk biographies, and optional social links."
         size="xl"
         onClose={handleCloseForm}
@@ -287,12 +292,16 @@ export function AdminAuthorsPage() {
               className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
-              <span>{form.id ? 'Update Author' : 'Save Author'}</span>
+              <span>{form.id ? "Update Author" : "Save Author"}</span>
             </button>
           </>
         }
       >
-        <form id="author-editor-form" onSubmit={handleSubmit} className="space-y-5">
+        <form
+          id="author-editor-form"
+          onSubmit={handleSubmit}
+          className="space-y-5"
+        >
           {formError && (
             <div
               role="alert"
@@ -303,7 +312,11 @@ export function AdminAuthorsPage() {
           )}
 
           <div className="flex flex-wrap items-center gap-4 border border-[#E5E5E5] bg-[#F5F6F7] p-4">
-            <AuthorAvatar src={form.profileImage} name={form.name || 'Author'} size="lg" />
+            <AuthorAvatar
+              src={form.profileImage}
+              name={form.name || "Author"}
+              size="lg"
+            />
             <div className="space-y-2">
               <p className="text-xs font-bold uppercase tracking-wider text-[#555555]">
                 Profile Photograph
@@ -320,7 +333,7 @@ export function AdminAuthorsPage() {
                 {form.profileImage && (
                   <button
                     type="button"
-                    onClick={() => setForm((f) => ({ ...f, profileImage: '' }))}
+                    onClick={() => setForm((f) => ({ ...f, profileImage: "" }))}
                     className="min-h-[34px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#202124] hover:text-[#202124] cursor-pointer"
                   >
                     Remove
@@ -345,7 +358,7 @@ export function AdminAuthorsPage() {
                 value={form.name}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, name: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="उदा: रमेश अधिकारी वा प्रदेशिक खबर डेस्क"
                 className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -383,7 +396,9 @@ export function AdminAuthorsPage() {
               id="author-bio"
               rows={3}
               value={form.biography}
-              onChange={(e) => setForm((f) => ({ ...f, biography: e.target.value }))}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, biography: e.target.value }))
+              }
               placeholder="संवाददाता वा सम्पादकीय डेस्कको संक्षिप्त परिचय..."
               className="w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
             />
@@ -403,7 +418,7 @@ export function AdminAuthorsPage() {
                 value={form.facebook}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, facebook: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="https://facebook.com/..."
                 className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -423,7 +438,7 @@ export function AdminAuthorsPage() {
                 value={form.twitter}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, twitter: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="https://x.com/..."
                 className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -443,7 +458,7 @@ export function AdminAuthorsPage() {
                 value={form.instagram}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, instagram: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="https://instagram.com/..."
                 className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -463,7 +478,7 @@ export function AdminAuthorsPage() {
                 value={form.website}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, website: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="https://..."
                 className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -482,20 +497,30 @@ export function AdminAuthorsPage() {
         searchable
         searchPlaceholder="Search authors by name, designation, or biography..."
         searchAccessor={(a) => `${a.name} ${a.designation} ${a.biography}`}
+        headerAction={
+          <button
+            type="button"
+            onClick={handleOpenCreate}
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Add Author</span>
+          </button>
+        }
         tabs={[
-          { id: 'all', label: 'All' },
+          { id: "all", label: "All" },
           {
-            id: 'active-writers',
-            label: 'With Articles',
+            id: "active-writers",
+            label: "With Articles",
             predicate: (a) => (articleCounts.get(a.id) ?? 0) > 0,
           },
           {
-            id: 'no-articles',
-            label: 'No Articles',
+            id: "no-articles",
+            label: "No Articles",
             predicate: (a) => (articleCounts.get(a.id) ?? 0) === 0,
           },
         ]}
-        defaultSort={{ columnId: 'articles', direction: 'desc' }}
+        defaultSort={{ columnId: "articles", direction: "desc" }}
         compact={profile.appearance.compactTables}
         minTableWidthClass="min-w-[740px]"
         defaultPageSize={10}
@@ -514,14 +539,16 @@ export function AdminAuthorsPage() {
         }
         columns={[
           {
-            id: 'name',
-            header: 'Author / Desk',
+            id: "name",
+            header: "Author / Desk",
             sortValue: (a) => a.name,
             cell: (author) => (
               <div className="flex items-center gap-3 min-w-0">
                 <AuthorAvatar src={author.profileImage} name={author.name} />
                 <div className="min-w-0">
-                  <p className="font-bold text-[#202124] truncate">{author.name}</p>
+                  <p className="font-bold text-[#202124] truncate">
+                    {author.name}
+                  </p>
                   {author.biography && (
                     <p className="mt-0.5 text-xs text-[#666666] line-clamp-1 max-w-xs">
                       {author.biography}
@@ -532,31 +559,44 @@ export function AdminAuthorsPage() {
             ),
           },
           {
-            id: 'designation',
-            header: 'Designation',
+            id: "designation",
+            header: "Designation",
             sortValue: (a) => a.designation,
-            cellClassName: 'whitespace-nowrap text-xs font-semibold text-[#C62828]',
+            cellClassName:
+              "whitespace-nowrap text-xs font-semibold text-[#C62828]",
             cell: (author) => author.designation,
           },
           {
-            id: 'articles',
-            header: 'Articles',
-            align: 'right',
+            id: "articles",
+            header: "Articles",
+            align: "right",
             sortValue: (a) => articleCounts.get(a.id) ?? 0,
             cellClassName:
-              'font-[family-name:var(--font-english)] text-xs font-bold text-[#202124] tabular-nums whitespace-nowrap',
+              "font-[family-name:var(--font-english)] text-xs font-bold text-[#202124] tabular-nums whitespace-nowrap",
             cell: (author) => articleCounts.get(author.id) ?? 0,
           },
           {
-            id: 'links',
-            header: 'Social Links',
-            cellClassName: 'text-xs text-[#555555] whitespace-nowrap',
+            id: "links",
+            header: "Social Links",
+            cellClassName: "text-xs text-[#555555] whitespace-nowrap",
             cell: (author) => {
               const links = [
-                author.socialLinks.facebook && { label: 'FB', href: author.socialLinks.facebook },
-                author.socialLinks.twitter && { label: 'X', href: author.socialLinks.twitter },
-                author.socialLinks.instagram && { label: 'IG', href: author.socialLinks.instagram },
-                author.socialLinks.website && { label: 'Web', href: author.socialLinks.website },
+                author.socialLinks.facebook && {
+                  label: "FB",
+                  href: author.socialLinks.facebook,
+                },
+                author.socialLinks.twitter && {
+                  label: "X",
+                  href: author.socialLinks.twitter,
+                },
+                author.socialLinks.instagram && {
+                  label: "IG",
+                  href: author.socialLinks.instagram,
+                },
+                author.socialLinks.website && {
+                  label: "Web",
+                  href: author.socialLinks.website,
+                },
               ].filter(Boolean) as { label: string; href: string }[];
 
               if (links.length === 0) {
@@ -607,7 +647,10 @@ export function AdminAuthorsPage() {
                       </p>
                     </div>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555] tabular-nums shrink-0">
-                      <FileText className="h-3.5 w-3.5 text-[#777777]" aria-hidden="true" />
+                      <FileText
+                        className="h-3.5 w-3.5 text-[#777777]"
+                        aria-hidden="true"
+                      />
                       <span>{count}</span>
                     </span>
                   </div>
@@ -690,7 +733,7 @@ export function AdminAuthorsPage() {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete Author?"
-        description={`Remove "${deleteTarget?.name ?? ''}" from the authors directory? Existing articles will retain their saved author name text.`}
+        description={`Remove "${deleteTarget?.name ?? ""}" from the authors directory? Existing articles will retain their saved author name text.`}
         confirmLabel="Delete Author"
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}

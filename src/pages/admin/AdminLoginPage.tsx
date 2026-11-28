@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -10,15 +10,15 @@ import {
   Lock,
   LogIn,
   User,
-} from 'lucide-react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { BrandLogo } from '../../components/BrandLogo';
-import { BRAND } from '../../config/brand';
-import { useAuth } from '../../context/AuthContext';
-import { sanitizeAdminRedirectPath } from '../../utils/authUtils';
-import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
-import { useDocumentSeo } from '../../utils/seo';
+} from "lucide-react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { BrandLogo } from "../../components/BrandLogo";
+import { BRAND } from "../../config/brand";
+import { useAuth } from "../../context/AuthContext";
+import { sanitizeAdminRedirectPath } from "../../utils/authUtils";
+import { EDITORIAL_EASE, MOTION_TIMING } from "../../utils/motionConfig";
+import { useDocumentSeo } from "../../utils/seo";
 
 interface LocationState {
   from?: string;
@@ -32,14 +32,14 @@ export function AdminLoginPage() {
   const locationState = (location.state as LocationState | null) ?? null;
   const redirectTarget = sanitizeAdminRedirectPath(locationState?.from);
 
-  const [identifier, setIdentifier] = useState('');
-  const [password, setPassword] = useState('');
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
 
-  const [identifierError, setIdentifierError] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-  const [formError, setFormError] = useState('');
+  const [identifierError, setIdentifierError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loginSuccess, setLoginSuccess] = useState(false);
   const [showForgotNotice, setShowForgotNotice] = useState(false);
@@ -55,13 +55,15 @@ export function AdminLoginPage() {
 
   useDocumentSeo({
     title: `Admin Login | ${BRAND.nepaliName} (${BRAND.englishName})`,
-    description: 'Sign in to the Pradeshik Khabar editorial administration dashboard.',
+    description:
+      "Sign in to the Pradeshik Khabar editorial administration dashboard.",
     noIndex: true,
   });
 
   useEffect(() => {
     return () => {
-      if (redirectTimerRef.current) window.clearTimeout(redirectTimerRef.current);
+      if (redirectTimerRef.current)
+        window.clearTimeout(redirectTimerRef.current);
     };
   }, []);
 
@@ -72,21 +74,21 @@ export function AdminLoginPage() {
     const trimmedIdentifier = identifier.trim();
     let hasValidationError = false;
 
-    setFormError('');
+    setFormError("");
     setShowForgotNotice(false);
 
     if (!trimmedIdentifier) {
-      setIdentifierError('Please enter your username or email.');
+      setIdentifierError("Please enter your username or email.");
       hasValidationError = true;
     } else {
-      setIdentifierError('');
+      setIdentifierError("");
     }
 
     if (!password) {
-      setPasswordError('Please enter your password.');
+      setPasswordError("Please enter your password.");
       hasValidationError = true;
     } else {
-      setPasswordError('');
+      setPasswordError("");
     }
 
     if (hasValidationError) return;
@@ -95,7 +97,7 @@ export function AdminLoginPage() {
     try {
       const result = await login(trimmedIdentifier, password, rememberMe);
       if (!result.ok) {
-        setFormError(result.error ?? 'Invalid username or password.');
+        setFormError(result.error ?? "Invalid username or password.");
         setIsSubmitting(false);
         return;
       }
@@ -106,7 +108,7 @@ export function AdminLoginPage() {
         navigate(redirectTarget, { replace: true });
       }, 650);
     } catch {
-      setFormError('Unable to complete login. Please try again.');
+      setFormError("Unable to complete login. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -128,7 +130,9 @@ export function AdminLoginPage() {
               <span className="font-[family-name:var(--font-english)] font-semibold">
                 Back to News Portal
               </span>
-              <span className="hidden sm:inline text-[#777777]">· मुख्य पृष्ठ</span>
+              <span className="hidden sm:inline text-[#777777]">
+                · मुख्य पृष्ठ
+              </span>
             </Link>
 
             <span className="font-[family-name:var(--font-english)] text-xs text-[#777777] whitespace-nowrap truncate">
@@ -142,7 +146,10 @@ export function AdminLoginPage() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_TIMING.pageEnter, ease: EDITORIAL_EASE }}
+            transition={{
+              duration: MOTION_TIMING.pageEnter,
+              ease: EDITORIAL_EASE,
+            }}
             className="w-full max-w-[460px]"
           >
             {/* Brand Identity Masthead */}
@@ -171,9 +178,9 @@ export function AdminLoginPage() {
                 <p className="mt-1 text-xs sm:text-sm text-[#666666] font-[family-name:var(--font-english)]">
                   Sign in to access the Pradeshik Khabar editorial dashboard.
                 </p>
-                {redirectTarget !== '/admin' && (
+                {redirectTarget !== "/admin" && (
                   <p className="mt-2 text-xs text-[#555555] font-[family-name:var(--font-english)]">
-                    Destination after login:{' '}
+                    Destination after login:{" "}
                     <span className="font-mono font-semibold text-[#202124]">
                       {redirectTarget}
                     </span>
@@ -182,7 +189,11 @@ export function AdminLoginPage() {
               </div>
 
               {/* Login Form */}
-              <form onSubmit={handleSubmit} noValidate className="px-6 py-6 sm:px-8 space-y-5">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="px-6 py-6 sm:px-8 space-y-5"
+              >
                 {/* Status Banners (Error / Success / Forgot Password Notice) */}
                 <AnimatePresence mode="wait">
                   {formError && (
@@ -195,7 +206,10 @@ export function AdminLoginPage() {
                       transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
                       className="flex items-start gap-2.5 border border-red-200 bg-red-50 px-3.5 py-3 text-xs sm:text-sm text-[#A31F1F]"
                     >
-                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <AlertCircle
+                        className="h-4 w-4 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
                       <span className="font-[family-name:var(--font-english)] font-medium">
                         {formError}
                       </span>
@@ -212,7 +226,10 @@ export function AdminLoginPage() {
                       transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
                       className="flex items-start gap-2.5 border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs sm:text-sm text-emerald-800"
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
                       <span className="font-[family-name:var(--font-english)] font-medium">
                         Login successful. Redirecting to the admin dashboard...
                       </span>
@@ -244,14 +261,18 @@ export function AdminLoginPage() {
                       value={identifier}
                       onChange={(e) => {
                         setIdentifier(e.target.value);
-                        if (identifierError) setIdentifierError('');
-                        if (formError) setFormError('');
+                        if (identifierError) setIdentifierError("");
+                        if (formError) setFormError("");
                       }}
                       placeholder="admin or admin@pradeshikkhabar.com"
                       aria-invalid={Boolean(identifierError)}
-                      aria-describedby={identifierError ? 'admin-identifier-error' : undefined}
+                      aria-describedby={
+                        identifierError ? "admin-identifier-error" : undefined
+                      }
                       className={`h-11 w-full border bg-white pl-10 pr-3.5 font-[family-name:var(--font-english)] text-sm text-[#202124] placeholder:text-[#888888] transition-colors focus:outline-none focus:border-[#C62828] disabled:bg-[#F5F6F7] disabled:text-[#777777] ${
-                        identifierError ? 'border-[#C62828]' : 'border-[#D4D4D4]'
+                        identifierError
+                          ? "border-[#C62828]"
+                          : "border-[#D4D4D4]"
                       }`}
                     />
                   </div>
@@ -282,28 +303,32 @@ export function AdminLoginPage() {
                     <input
                       id="admin-password"
                       name="password"
-                      type={showPassword ? 'text' : 'password'}
+                      type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
                       required
                       disabled={isSubmitting || loginSuccess}
                       value={password}
                       onChange={(e) => {
                         setPassword(e.target.value);
-                        if (passwordError) setPasswordError('');
-                        if (formError) setFormError('');
+                        if (passwordError) setPasswordError("");
+                        if (formError) setFormError("");
                       }}
                       placeholder="Enter your password"
                       aria-invalid={Boolean(passwordError)}
-                      aria-describedby={passwordError ? 'admin-password-error' : undefined}
+                      aria-describedby={
+                        passwordError ? "admin-password-error" : undefined
+                      }
                       className={`h-11 w-full border bg-white pl-10 pr-11 font-[family-name:var(--font-english)] text-sm text-[#202124] placeholder:text-[#888888] transition-colors focus:outline-none focus:border-[#C62828] disabled:bg-[#F5F6F7] disabled:text-[#777777] ${
-                        passwordError ? 'border-[#C62828]' : 'border-[#D4D4D4]'
+                        passwordError ? "border-[#C62828]" : "border-[#D4D4D4]"
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       disabled={isSubmitting || loginSuccess}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
                       aria-pressed={showPassword}
                       className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#666666] transition-colors hover:text-[#202124] disabled:opacity-50"
                     >
@@ -369,8 +394,11 @@ export function AdminLoginPage() {
                           Need help resetting your password?
                         </p>
                         <p className="mt-0.5">
-                          Please contact the Pradeshik Khabar system administrator at{' '}
-                          <span className="font-semibold text-[#202124]">{BRAND.email}</span>{' '}
+                          Please contact the Pradeshik Khabar system
+                          administrator at{" "}
+                          <span className="font-semibold text-[#202124]">
+                            {BRAND.email}
+                          </span>{" "}
                           to reset your editorial credentials.
                         </p>
                       </div>
@@ -386,7 +414,10 @@ export function AdminLoginPage() {
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
                       <span>Signing in...</span>
                     </>
                   ) : loginSuccess ? (

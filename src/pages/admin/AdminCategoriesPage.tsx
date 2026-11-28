@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from "react";
 import {
   Check,
   ExternalLink,
@@ -7,22 +7,25 @@ import {
   PenSquare,
   Plus,
   Trash2,
-} from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
+} from "lucide-react";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   createCategory,
   deleteCategory,
   toggleCategoryActive,
   updateCategory,
-} from '../../store/cmsSlice';
-import type { CategoryRecord } from '../../types/cms';
-import { generateSlug } from '../../utils/htmlSanitizer';
-import { useDocumentSeo } from '../../utils/seo';
-import { ActionDropdown } from '../../components/common/ActionDropdown';
-import { SearchSelect } from '../../components/common/SearchSelect';
-import { DataTable } from '../../components/admin/DataTable';
-import { FormDialog } from '../../components/admin/FormDialog';
-import { ToastMessage, type FeedbackNotice } from '../../components/admin/ToastMessage';
+} from "../../store/cmsSlice";
+import type { CategoryRecord } from "../../types/cms";
+import { generateSlug } from "../../utils/htmlSanitizer";
+import { useDocumentSeo } from "../../utils/seo";
+import { ActionDropdown } from "../../components/common/ActionDropdown";
+import { SearchSelect } from "../../components/common/SearchSelect";
+import { DataTable } from "../../components/admin/DataTable";
+import { FormDialog } from "../../components/admin/FormDialog";
+import {
+  ToastMessage,
+  type FeedbackNotice,
+} from "../../components/admin/ToastMessage";
 
 interface CategoryFormState {
   nepaliName: string;
@@ -35,31 +38,33 @@ interface CategoryFormState {
 }
 
 const EMPTY_FORM: CategoryFormState = {
-  nepaliName: '',
-  englishName: '',
-  slug: '',
-  description: '',
-  seoTitle: '',
-  seoDescription: '',
+  nepaliName: "",
+  englishName: "",
+  slug: "",
+  description: "",
+  seoTitle: "",
+  seoDescription: "",
   isActive: true,
 };
 
 export function AdminCategoriesPage() {
   const dispatch = useAppDispatch();
-  const { categories, articles, profile } = useAppSelector((state) => state.cms);
+  const { categories, articles, profile } = useAppSelector(
+    (state) => state.cms,
+  );
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CategoryRecord | null>(null);
   const [form, setForm] = useState<CategoryFormState>(EMPTY_FORM);
-  const [formError, setFormError] = useState('');
+  const [formError, setFormError] = useState("");
   const [notice, setNotice] = useState<FeedbackNotice | null>(null);
 
   const [deleteTarget, setDeleteTarget] = useState<CategoryRecord | null>(null);
-  const [reassignSlug, setReassignSlug] = useState('');
+  const [reassignSlug, setReassignSlug] = useState("");
 
   useDocumentSeo({
-    title: 'Category Management | Admin – Pradeshik Khabar',
-    description: 'Manage dynamic public portal categories.',
+    title: "Category Management | Admin – Pradeshik Khabar",
+    description: "Manage dynamic public portal categories.",
     noIndex: true,
   });
 
@@ -74,7 +79,7 @@ export function AdminCategoriesPage() {
   const openCreateDialog = () => {
     setEditing(null);
     setForm(EMPTY_FORM);
-    setFormError('');
+    setFormError("");
     setFormOpen(true);
   };
 
@@ -89,7 +94,7 @@ export function AdminCategoriesPage() {
       seoDescription: cat.seoDescription,
       isActive: cat.isActive,
     });
-    setFormError('');
+    setFormError("");
     setFormOpen(true);
   };
 
@@ -97,28 +102,31 @@ export function AdminCategoriesPage() {
     setFormOpen(false);
     setEditing(null);
     setForm(EMPTY_FORM);
-    setFormError('');
+    setFormError("");
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nepaliName = form.nepaliName.trim();
     const englishName = form.englishName.trim();
-    const normalizedSlug = generateSlug(form.slug.trim() || englishName, 'category');
+    const normalizedSlug = generateSlug(
+      form.slug.trim() || englishName,
+      "category",
+    );
 
     if (!nepaliName || !englishName) {
-      setFormError('Both Nepali name and English name are required.');
+      setFormError("Both Nepali name and English name are required.");
       return;
     }
 
     const duplicate = categories.find(
       (c) =>
         c.slug.toLowerCase() === normalizedSlug.toLowerCase() &&
-        c.id !== editing?.id
+        c.id !== editing?.id,
     );
     if (duplicate) {
       setFormError(
-        `Slug "${normalizedSlug}" is already in use by "${duplicate.nepaliName}". Please choose a unique slug.`
+        `Slug "${normalizedSlug}" is already in use by "${duplicate.nepaliName}". Please choose a unique slug.`,
       );
       return;
     }
@@ -137,14 +145,15 @@ export function AdminCategoriesPage() {
             seoTitle:
               form.seoTitle.trim() ||
               `${nepaliName} समाचार | प्रदेशिक खबर – Pradeshik Khabar`,
-            seoDescription: form.seoDescription.trim() || form.description.trim(),
+            seoDescription:
+              form.seoDescription.trim() || form.description.trim(),
             isActive: form.isActive,
             updatedAt: now,
           },
-        })
+        }),
       );
       setNotice({
-        type: 'success',
+        type: "success",
         message: `Updated category "${nepaliName}" (/category/${normalizedSlug}). Public navigation updated.`,
       });
     } else {
@@ -162,10 +171,10 @@ export function AdminCategoriesPage() {
           isActive: form.isActive,
           createdAt: now,
           updatedAt: now,
-        })
+        }),
       );
       setNotice({
-        type: 'success',
+        type: "success",
         message: `Added category "${nepaliName}" at /category/${normalizedSlug}.`,
       });
     }
@@ -176,7 +185,7 @@ export function AdminCategoriesPage() {
   const openDeleteModal = (cat: CategoryRecord) => {
     setDeleteTarget(cat);
     const other = categories.find((c) => c.id !== cat.id);
-    setReassignSlug(other?.slug ?? '');
+    setReassignSlug(other?.slug ?? "");
   };
 
   const confirmDelete = () => {
@@ -185,8 +194,8 @@ export function AdminCategoriesPage() {
 
     if (categories.length <= 1) {
       setNotice({
-        type: 'error',
-        message: 'At least one category must remain in the portal.',
+        type: "error",
+        message: "At least one category must remain in the portal.",
       });
       setDeleteTarget(null);
       return;
@@ -194,8 +203,9 @@ export function AdminCategoriesPage() {
 
     if (assignedCount > 0 && !reassignSlug) {
       setNotice({
-        type: 'error',
-        message: 'Select a destination category to reassign existing articles before deleting.',
+        type: "error",
+        message:
+          "Select a destination category to reassign existing articles before deleting.",
       });
       return;
     }
@@ -204,10 +214,10 @@ export function AdminCategoriesPage() {
       deleteCategory({
         id: deleteTarget.id,
         reassignToSlug: assignedCount > 0 ? reassignSlug : undefined,
-      })
+      }),
     );
     setNotice({
-      type: 'success',
+      type: "success",
       message:
         assignedCount > 0
           ? `Reassigned ${assignedCount} article(s) and deleted category "${deleteTarget.nepaliName}".`
@@ -220,7 +230,7 @@ export function AdminCategoriesPage() {
   };
 
   const deleteTargetAssignedCount = deleteTarget
-    ? articleCounts.get(deleteTarget.slug) ?? 0
+    ? (articleCounts.get(deleteTarget.slug) ?? 0)
     : 0;
 
   return (
@@ -232,7 +242,8 @@ export function AdminCategoriesPage() {
             Category Management
           </h1>
           <p className="mt-1 text-sm text-[#555555]">
-            Organize dynamic portal categories served at /category/:type and public navigation.
+            Organize dynamic portal categories served at /category/:type and
+            public navigation.
           </p>
         </div>
         <button
@@ -253,15 +264,25 @@ export function AdminCategoriesPage() {
         getRowId={(cat) => cat.id}
         title="Portal Categories"
         subtitle="Click any status to toggle public navigation visibility, or edit metadata in a dialog."
+        headerAction={
+          <button
+            type="button"
+            onClick={openCreateDialog}
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Add Category</span>
+          </button>
+        }
         searchable
         searchPlaceholder="Search categories by name, slug, or description..."
         searchAccessor={(cat) =>
           `${cat.nepaliName} ${cat.englishName} ${cat.slug} ${cat.description}`
         }
         tabs={[
-          { id: 'all', label: 'All' },
-          { id: 'active', label: 'Active', predicate: (c) => c.isActive },
-          { id: 'inactive', label: 'Inactive', predicate: (c) => !c.isActive },
+          { id: "all", label: "All" },
+          { id: "active", label: "Active", predicate: (c) => c.isActive },
+          { id: "inactive", label: "Inactive", predicate: (c) => !c.isActive },
         ]}
         compact={profile.appearance.compactTables}
         minTableWidthClass="min-w-[680px]"
@@ -281,8 +302,8 @@ export function AdminCategoriesPage() {
         }
         columns={[
           {
-            id: 'name',
-            header: 'Category',
+            id: "name",
+            header: "Category",
             sortValue: (cat) => cat.englishName,
             cell: (cat) => (
               <div>
@@ -294,47 +315,49 @@ export function AdminCategoriesPage() {
             ),
           },
           {
-            id: 'slug',
-            header: 'Slug',
+            id: "slug",
+            header: "Slug",
             sortValue: (cat) => cat.slug,
             cellClassName:
-              'font-[family-name:var(--font-english)] text-xs text-[#555555] whitespace-nowrap',
+              "font-[family-name:var(--font-english)] text-xs text-[#555555] whitespace-nowrap",
             cell: (cat) => `/category/${cat.slug}`,
           },
           {
-            id: 'description',
-            header: 'Description',
-            cellClassName: 'max-w-xs',
+            id: "description",
+            header: "Description",
+            cellClassName: "max-w-xs",
             cell: (cat) =>
               cat.description ? (
-                <p className="text-xs text-[#555555] line-clamp-2">{cat.description}</p>
+                <p className="text-xs text-[#555555] line-clamp-2">
+                  {cat.description}
+                </p>
               ) : (
                 <span className="text-xs text-[#999999]">—</span>
               ),
           },
           {
-            id: 'articles',
-            header: 'Articles',
-            align: 'right',
+            id: "articles",
+            header: "Articles",
+            align: "right",
             sortValue: (cat) => articleCounts.get(cat.slug) ?? 0,
             cellClassName:
-              'font-[family-name:var(--font-english)] text-xs font-bold text-[#202124] tabular-nums whitespace-nowrap',
+              "font-[family-name:var(--font-english)] text-xs font-bold text-[#202124] tabular-nums whitespace-nowrap",
             cell: (cat) => articleCounts.get(cat.slug) ?? 0,
           },
           {
-            id: 'status',
-            header: 'Status',
-            sortValue: (cat) => (cat.isActive ? 'active' : 'inactive'),
-            cellClassName: 'whitespace-nowrap',
+            id: "status",
+            header: "Status",
+            sortValue: (cat) => (cat.isActive ? "active" : "inactive"),
+            cellClassName: "whitespace-nowrap",
             cell: (cat) => (
               <button
                 type="button"
                 onClick={() => dispatch(toggleCategoryActive(cat.id))}
                 className={`font-[family-name:var(--font-english)] text-xs font-semibold underline-offset-2 hover:underline cursor-pointer ${
-                  cat.isActive ? 'text-[#16A34A]' : 'text-[#777777]'
+                  cat.isActive ? "text-[#16A34A]" : "text-[#777777]"
                 }`}
               >
-                {cat.isActive ? 'Active' : 'Inactive'}
+                {cat.isActive ? "Active" : "Inactive"}
               </button>
             ),
           },
@@ -345,32 +368,32 @@ export function AdminCategoriesPage() {
             minWidth={210}
             items={[
               {
-                id: 'edit',
-                label: 'Edit Category',
+                id: "edit",
+                label: "Edit Category",
                 icon: PenSquare,
-                color: 'default',
+                color: "default",
                 onClick: () => startEdit(cat),
               },
               {
-                id: 'view-category',
-                label: 'View Public Section',
+                id: "view-category",
+                label: "View Public Section",
                 icon: ExternalLink,
-                color: 'info',
+                color: "info",
                 to: `/category/${cat.slug}`,
               },
               {
-                id: 'toggle-active',
-                label: cat.isActive ? 'Deactivate in Nav' : 'Activate in Nav',
+                id: "toggle-active",
+                label: cat.isActive ? "Deactivate in Nav" : "Activate in Nav",
                 icon: cat.isActive ? EyeOff : Eye,
-                color: cat.isActive ? 'warning' : 'success',
+                color: cat.isActive ? "warning" : "success",
                 dividerBefore: true,
                 onClick: () => dispatch(toggleCategoryActive(cat.id)),
               },
               {
-                id: 'delete',
-                label: 'Delete Category',
+                id: "delete",
+                label: "Delete Category",
                 icon: Trash2,
-                color: 'danger',
+                color: "danger",
                 dividerBefore: true,
                 onClick: () => openDeleteModal(cat),
               },
@@ -382,11 +405,11 @@ export function AdminCategoriesPage() {
       {/* Create / Edit Category Dialog */}
       <FormDialog
         open={formOpen}
-        title={editing ? 'Edit Category' : 'Add New Category'}
+        title={editing ? "Edit Category" : "Add New Category"}
         subtitle={
           editing
             ? `Updating "/category/${editing.slug}" syncs public navigation and linked articles.`
-            : 'Create a new section that immediately becomes available at /category/:slug.'
+            : "Create a new section that immediately becomes available at /category/:slug."
         }
         size="lg"
         onClose={closeFormDialog}
@@ -405,12 +428,16 @@ export function AdminCategoriesPage() {
               className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
-              <span>{editing ? 'Save Category Changes' : 'Add Category'}</span>
+              <span>{editing ? "Save Category Changes" : "Add Category"}</span>
             </button>
           </>
         }
       >
-        <form id="category-editor-form" onSubmit={handleSubmit} className="space-y-4">
+        <form
+          id="category-editor-form"
+          onSubmit={handleSubmit}
+          className="space-y-4"
+        >
           {formError && (
             <div
               role="alert"
@@ -434,7 +461,7 @@ export function AdminCategoriesPage() {
                 value={form.nepaliName}
                 onChange={(e) => {
                   setForm((p) => ({ ...p, nepaliName: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="जस्तै: प्रविधि"
                 className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -457,9 +484,9 @@ export function AdminCategoriesPage() {
                   setForm((p) => ({
                     ...p,
                     englishName: val,
-                    slug: editing ? p.slug : generateSlug(val, 'category'),
+                    slug: editing ? p.slug : generateSlug(val, "category"),
                   }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="e.g. Technology"
                 className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -472,7 +499,8 @@ export function AdminCategoriesPage() {
               htmlFor="cat-slug"
               className="block text-xs font-semibold text-[#555555]"
             >
-              URL Slug (/category/:type) <span className="text-[#C62828]">*</span>
+              URL Slug (/category/:type){" "}
+              <span className="text-[#C62828]">*</span>
             </label>
             <input
               id="cat-slug"
@@ -480,7 +508,7 @@ export function AdminCategoriesPage() {
               value={form.slug}
               onChange={(e) => {
                 setForm((p) => ({ ...p, slug: e.target.value }));
-                if (formError) setFormError('');
+                if (formError) setFormError("");
               }}
               placeholder="technology"
               className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -498,7 +526,9 @@ export function AdminCategoriesPage() {
               id="cat-desc"
               rows={3}
               value={form.description}
-              onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, description: e.target.value }))
+              }
               placeholder="वर्गको संक्षिप्त परिचय..."
               className="mt-1 w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
             />
@@ -516,7 +546,9 @@ export function AdminCategoriesPage() {
                 id="cat-seo-title"
                 type="text"
                 value={form.seoTitle}
-                onChange={(e) => setForm((p) => ({ ...p, seoTitle: e.target.value }))}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, seoTitle: e.target.value }))
+                }
                 placeholder="Auto-generated if left blank"
                 className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
               />
@@ -547,7 +579,9 @@ export function AdminCategoriesPage() {
             <input
               type="checkbox"
               checked={form.isActive}
-              onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, isActive: e.target.checked }))
+              }
               className="h-4 w-4 accent-[#C62828]"
             />
           </label>
@@ -557,7 +591,7 @@ export function AdminCategoriesPage() {
       {/* Category Delete / Reassignment Dialog */}
       <FormDialog
         open={Boolean(deleteTarget)}
-        title={`Delete "${deleteTarget?.nepaliName ?? ''}"?`}
+        title={`Delete "${deleteTarget?.nepaliName ?? ""}"?`}
         size="md"
         onClose={() => setDeleteTarget(null)}
         footer={
@@ -574,7 +608,9 @@ export function AdminCategoriesPage() {
               onClick={confirmDelete}
               className="min-h-[38px] bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
             >
-              {deleteTargetAssignedCount > 0 ? 'Reassign & Delete' : 'Delete Category'}
+              {deleteTargetAssignedCount > 0
+                ? "Reassign & Delete"
+                : "Delete Category"}
             </button>
           </>
         }
@@ -583,12 +619,12 @@ export function AdminCategoriesPage() {
           (deleteTargetAssignedCount > 0 ? (
             <div className="space-y-3 text-sm text-[#444444]">
               <p>
-                This category currently has{' '}
+                This category currently has{" "}
                 <strong className="text-[#C62828] tabular-nums">
                   {deleteTargetAssignedCount}
-                </strong>{' '}
-                assigned article(s). You must reassign those articles to another category
-                before deleting it.
+                </strong>{" "}
+                assigned article(s). You must reassign those articles to another
+                category before deleting it.
               </p>
               <div>
                 <label
@@ -616,7 +652,8 @@ export function AdminCategoriesPage() {
             </div>
           ) : (
             <p className="text-sm text-[#555555]">
-              No articles are currently assigned to this category. Confirm to permanently delete it.
+              No articles are currently assigned to this category. Confirm to
+              permanently delete it.
             </p>
           ))}
       </FormDialog>

@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from "react";
 import {
   Check,
   CheckCircle2,
@@ -10,33 +10,39 @@ import {
   Plus,
   Trash2,
   Video,
-} from 'lucide-react';
-import { EDITORIAL_IMAGES } from '../../config/assets';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
+} from "lucide-react";
+import { EDITORIAL_IMAGES } from "../../config/assets";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   createVideo,
   deleteVideo,
   toggleVideoPublish,
   updateVideo,
-} from '../../store/cmsSlice';
-import type { VideoRecord } from '../../types/cms';
+} from "../../store/cmsSlice";
+import type { VideoRecord } from "../../types/cms";
 import {
   ensureUniqueSlug,
   isSafeUrl,
   resolveExternalVideoEmbed,
-} from '../../utils/htmlSanitizer';
-import { formatEnglishShortDate, formatNepaliShortDate } from '../../utils/nepaliDate';
+} from "../../utils/htmlSanitizer";
+import {
+  formatEnglishShortDate,
+  formatNepaliShortDate,
+} from "../../utils/nepaliDate";
 import {
   ActionDropdown,
   type ActionDropdownItem,
-} from '../../components/common/ActionDropdown';
-import { EditorialImage } from '../../components/common/EditorialImage';
-import { SearchSelect } from '../../components/common/SearchSelect';
-import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
-import { DataTable } from '../../components/admin/DataTable';
-import { FormDialog } from '../../components/admin/FormDialog';
-import { MediaPickerModal } from '../../components/admin/MediaPickerModal';
-import { ToastMessage, type FeedbackNotice } from '../../components/admin/ToastMessage';
+} from "../../components/common/ActionDropdown";
+import { EditorialImage } from "../../components/common/EditorialImage";
+import { SearchSelect } from "../../components/common/SearchSelect";
+import { ConfirmDialog } from "../../components/admin/ConfirmDialog";
+import { DataTable } from "../../components/admin/DataTable";
+import { FormDialog } from "../../components/admin/FormDialog";
+import { MediaPickerModal } from "../../components/admin/MediaPickerModal";
+import {
+  ToastMessage,
+  type FeedbackNotice,
+} from "../../components/admin/ToastMessage";
 
 interface VideoFormState {
   id: string | null;
@@ -55,7 +61,8 @@ const DEFAULT_THUMBNAIL = EDITORIAL_IMAGES.province;
 function toDateInputValue(iso: string): string {
   if (!iso) return new Date().toISOString().slice(0, 10);
   const parsed = new Date(iso);
-  if (Number.isNaN(parsed.getTime())) return new Date().toISOString().slice(0, 10);
+  if (Number.isNaN(parsed.getTime()))
+    return new Date().toISOString().slice(0, 10);
   return parsed.toISOString().slice(0, 10);
 }
 
@@ -65,23 +72,23 @@ export function AdminVideosPage() {
   const categories = useAppSelector((state) => state.cms.categories);
   const profile = useAppSelector((state) => state.cms.profile);
 
-  const defaultCategory = categories[0]?.slug ?? 'province';
+  const defaultCategory = categories[0]?.slug ?? "province";
 
   const emptyForm = (): VideoFormState => ({
     id: null,
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     thumbnail: DEFAULT_THUMBNAIL,
-    videoUrl: '',
+    videoUrl: "",
     category: defaultCategory,
     publishedAt: toDateInputValue(new Date().toISOString()),
-    duration: '04:00',
+    duration: "04:00",
     isPublished: true,
   });
 
   const [form, setForm] = useState<VideoFormState>(emptyForm);
   const [showForm, setShowForm] = useState(false);
-  const [formError, setFormError] = useState('');
+  const [formError, setFormError] = useState("");
   const [mediaOpen, setMediaOpen] = useState(false);
   const [previewVideo, setPreviewVideo] = useState<VideoRecord | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<VideoRecord | null>(null);
@@ -104,12 +111,12 @@ export function AdminVideosPage() {
 
   const formEmbedPreview = useMemo(
     () => resolveExternalVideoEmbed(form.videoUrl),
-    [form.videoUrl]
+    [form.videoUrl],
   );
 
   const handleOpenCreate = () => {
     setForm(emptyForm());
-    setFormError('');
+    setFormError("");
     setShowForm(true);
     setNotice(null);
   };
@@ -123,17 +130,17 @@ export function AdminVideosPage() {
       videoUrl: video.videoUrl,
       category: video.category,
       publishedAt: toDateInputValue(video.publishedAt),
-      duration: video.duration ?? '',
+      duration: video.duration ?? "",
       isPublished: video.isPublished,
     });
-    setFormError('');
+    setFormError("");
     setShowForm(true);
     setNotice(null);
   };
 
   const handleCloseForm = () => {
     setShowForm(false);
-    setFormError('');
+    setFormError("");
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -142,12 +149,12 @@ export function AdminVideosPage() {
     const trimmedUrl = form.videoUrl.trim();
 
     if (!trimmedTitle) {
-      setFormError('कृपया भिडियोको शीर्षक लेख्नुहोस्।');
+      setFormError("कृपया भिडियोको शीर्षक लेख्नुहोस्।");
       return;
     }
 
     if (trimmedUrl && !isSafeUrl(trimmedUrl, false)) {
-      setFormError('भिडियो URL मान्य http:// वा https:// ठेगाना हुनुपर्छ।');
+      setFormError("भिडियो URL मान्य http:// वा https:// ठेगाना हुनुपर्छ।");
       return;
     }
 
@@ -165,7 +172,7 @@ export function AdminVideosPage() {
           existing?.slug ??
           ensureUniqueSlug(
             trimmedTitle,
-            videos.map((v) => v.slug)
+            videos.map((v) => v.slug),
           ),
         description: form.description.trim(),
         thumbnail: form.thumbnail || DEFAULT_THUMBNAIL,
@@ -178,7 +185,7 @@ export function AdminVideosPage() {
       };
       dispatch(updateVideo(updated));
       setNotice({
-        type: 'success',
+        type: "success",
         message: `भिडियो "${trimmedTitle}" सफलतापूर्वक अद्यावधिक गरियो।`,
       });
     } else {
@@ -187,7 +194,7 @@ export function AdminVideosPage() {
         title: trimmedTitle,
         slug: ensureUniqueSlug(
           trimmedTitle,
-          videos.map((v) => v.slug)
+          videos.map((v) => v.slug),
         ),
         description: form.description.trim(),
         thumbnail: form.thumbnail || DEFAULT_THUMBNAIL,
@@ -200,7 +207,7 @@ export function AdminVideosPage() {
       };
       dispatch(createVideo(newVideo));
       setNotice({
-        type: 'success',
+        type: "success",
         message: `नयाँ भिडियो "${trimmedTitle}" थपियो।`,
       });
     }
@@ -213,7 +220,7 @@ export function AdminVideosPage() {
     if (bulkDeleteTargets) {
       bulkDeleteTargets.rows.forEach((row) => dispatch(deleteVideo(row.id)));
       setNotice({
-        type: 'info',
+        type: "info",
         message: `${bulkDeleteTargets.rows.length} वटा चयनित भिडियो हटाइयो।`,
       });
       bulkDeleteTargets.clearSelection();
@@ -224,7 +231,7 @@ export function AdminVideosPage() {
     if (!deleteTarget) return;
     dispatch(deleteVideo(deleteTarget.id));
     setNotice({
-      type: 'info',
+      type: "info",
       message: `भिडियो "${deleteTarget.title}" हटाइयो।`,
     });
     if (previewVideo?.id === deleteTarget.id) {
@@ -235,47 +242,48 @@ export function AdminVideosPage() {
 
   const activePreviewEmbed = previewVideo
     ? resolveExternalVideoEmbed(previewVideo.videoUrl)
-    : { type: 'none' as const, src: '' };
+    : { type: "none" as const, src: "" };
 
   const buildVideoActions = (video: VideoRecord): ActionDropdownItem[] => {
     const trimmedUrl = video.videoUrl.trim();
-    const safeExternal = trimmedUrl && isSafeUrl(trimmedUrl, false) ? trimmedUrl : '';
+    const safeExternal =
+      trimmedUrl && isSafeUrl(trimmedUrl, false) ? trimmedUrl : "";
     return [
       {
-        id: 'preview',
-        label: 'Preview Video',
+        id: "preview",
+        label: "Preview Video",
         icon: Play,
-        color: 'primary',
+        color: "primary",
         onClick: () => setPreviewVideo(video),
       },
       {
-        id: 'edit',
-        label: 'Edit Video',
+        id: "edit",
+        label: "Edit Video",
         icon: Pencil,
-        color: 'default',
+        color: "default",
         onClick: () => handleOpenEdit(video),
       },
       {
-        id: 'open-source',
-        label: 'Open Source URL',
+        id: "open-source",
+        label: "Open Source URL",
         icon: ExternalLink,
-        color: 'info',
+        color: "info",
         href: safeExternal,
         hidden: !safeExternal,
       },
       {
-        id: 'toggle-publish',
-        label: video.isPublished ? 'Move to Draft' : 'Publish Video',
+        id: "toggle-publish",
+        label: video.isPublished ? "Move to Draft" : "Publish Video",
         icon: video.isPublished ? EyeOff : CheckCircle2,
-        color: video.isPublished ? 'warning' : 'success',
+        color: video.isPublished ? "warning" : "success",
         dividerBefore: true,
         onClick: () => dispatch(toggleVideoPublish(video.id)),
       },
       {
-        id: 'delete',
-        label: 'Delete Video',
+        id: "delete",
+        label: "Delete Video",
         icon: Trash2,
-        color: 'danger',
+        color: "danger",
         dividerBefore: true,
         onClick: () => setDeleteTarget(video),
       },
@@ -291,7 +299,8 @@ export function AdminVideosPage() {
             Video Management
           </h1>
           <p className="mt-1 text-sm text-[#555555]">
-            Manage video stories displayed on the public portal’s Videos section.
+            Manage video stories displayed on the public portal’s Videos
+            section.
           </p>
         </div>
         <button
@@ -306,10 +315,16 @@ export function AdminVideosPage() {
 
       {/* Supported video link note */}
       <div className="flex items-start gap-3 border border-[#E5E5E5] bg-[#F5F6F7] px-4 py-3 text-xs text-[#444444]">
-        <Video className="h-4 w-4 shrink-0 text-[#C62828] mt-0.5" aria-hidden="true" />
+        <Video
+          className="h-4 w-4 shrink-0 text-[#C62828] mt-0.5"
+          aria-hidden="true"
+        />
         <p className="leading-relaxed">
-          <strong className="font-semibold text-[#202124]">Supported Video Sources:</strong>{' '}
-          Paste a public YouTube, Vimeo, or direct MP4/WebM URL to embed and publish videos on the portal.
+          <strong className="font-semibold text-[#202124]">
+            Supported Video Sources:
+          </strong>{" "}
+          Paste a public YouTube, Vimeo, or direct MP4/WebM URL to embed and
+          publish videos on the portal.
         </p>
       </div>
 
@@ -318,7 +333,7 @@ export function AdminVideosPage() {
       {/* Create / Edit Video Dialog */}
       <FormDialog
         open={showForm}
-        title={form.id ? 'Edit Video Entry' : 'Add New Video Entry'}
+        title={form.id ? "Edit Video Entry" : "Add New Video Entry"}
         subtitle="Attach a YouTube, Vimeo, or direct MP4 link and choose a thumbnail for the Videos portal."
         size="2xl"
         onClose={handleCloseForm}
@@ -339,7 +354,7 @@ export function AdminVideosPage() {
               className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
-              <span>{form.id ? 'Update Video' : 'Save Video'}</span>
+              <span>{form.id ? "Update Video" : "Save Video"}</span>
             </button>
           </>
         }
@@ -373,7 +388,7 @@ export function AdminVideosPage() {
                 value={form.title}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, title: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="भिडियोको शीर्षक लेख्नुहोस्..."
                 className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -393,7 +408,7 @@ export function AdminVideosPage() {
                 value={form.videoUrl}
                 onChange={(e) => {
                   setForm((f) => ({ ...f, videoUrl: e.target.value }));
-                  if (formError) setFormError('');
+                  if (formError) setFormError("");
                 }}
                 placeholder="https://www.youtube.com/watch?v=... or https://vimeo.com/..."
                 className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
@@ -431,9 +446,7 @@ export function AdminVideosPage() {
                   id="video-category"
                   ariaLabel="Video category"
                   value={form.category}
-                  onChange={(val) =>
-                    setForm((f) => ({ ...f, category: val }))
-                  }
+                  onChange={(val) => setForm((f) => ({ ...f, category: val }))}
                   options={categories.map((cat) => ({
                     value: cat.slug,
                     label: `${cat.nepaliName} (${cat.englishName})`,
@@ -517,19 +530,19 @@ export function AdminVideosPage() {
               <div className="border border-[#E5E5E5] bg-[#F5F6F7]">
                 <EditorialImage
                   src={form.thumbnail || DEFAULT_THUMBNAIL}
-                  alt={form.title || 'Video thumbnail'}
+                  alt={form.title || "Video thumbnail"}
                   aspectClass="aspect-video"
                 />
               </div>
             </div>
 
-            {formEmbedPreview.type !== 'none' && (
+            {formEmbedPreview.type !== "none" && (
               <div className="border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#555555] mb-2">
                   External Video Link Preview ({formEmbedPreview.type})
                 </p>
-                {formEmbedPreview.type === 'youtube' ||
-                formEmbedPreview.type === 'vimeo' ? (
+                {formEmbedPreview.type === "youtube" ||
+                formEmbedPreview.type === "vimeo" ? (
                   <div className="aspect-video w-full bg-black">
                     <iframe
                       src={formEmbedPreview.src}
@@ -539,7 +552,7 @@ export function AdminVideosPage() {
                       allowFullScreen
                     />
                   </div>
-                ) : formEmbedPreview.type === 'direct' ? (
+                ) : formEmbedPreview.type === "direct" ? (
                   <video
                     src={formEmbedPreview.src}
                     controls
@@ -572,17 +585,31 @@ export function AdminVideosPage() {
         searchPlaceholder="Search videos by title, description, or URL..."
         searchAccessor={(v) => `${v.title} ${v.description} ${v.videoUrl}`}
         tabs={[
-          { id: 'all', label: 'All' },
-          { id: 'published', label: 'Published', predicate: (v) => v.isPublished },
-          { id: 'draft', label: 'Drafts', predicate: (v) => !v.isPublished },
+          { id: "all", label: "All" },
+          {
+            id: "published",
+            label: "Published",
+            predicate: (v) => v.isPublished,
+          },
+          { id: "draft", label: "Drafts", predicate: (v) => !v.isPublished },
         ]}
+        headerAction={
+          <button
+            type="button"
+            onClick={handleOpenCreate}
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Add Video</span>
+          </button>
+        }
         filters={[
           {
-            id: 'category',
-            label: 'Category',
-            searchPlaceholder: 'Search categories (Nepali or English)...',
+            id: "category",
+            label: "Category",
+            searchPlaceholder: "Search categories (Nepali or English)...",
             options: [
-              { value: 'all', label: 'All Categories' },
+              { value: "all", label: "All Categories" },
               ...categories.map((c) => ({
                 value: c.slug,
                 label: c.nepaliName,
@@ -593,48 +620,48 @@ export function AdminVideosPage() {
             predicate: (v, selected) => v.category === selected,
           },
         ]}
-        defaultSort={{ columnId: 'publishedAt', direction: 'desc' }}
+        defaultSort={{ columnId: "publishedAt", direction: "desc" }}
         selectable
         bulkActions={[
           {
-            id: 'publish',
-            label: 'Publish Selected',
+            id: "publish",
+            label: "Publish Selected",
             icon: CheckCircle2,
-            color: 'success',
-            tone: 'success',
+            color: "success",
+            tone: "success",
             onAction: (rows, clear) => {
               rows.forEach((v) => {
                 if (!v.isPublished) dispatch(toggleVideoPublish(v.id));
               });
               setNotice({
-                type: 'success',
+                type: "success",
                 message: `Published ${rows.length} selected video(s).`,
               });
               clear();
             },
           },
           {
-            id: 'draft',
-            label: 'Set as Draft',
+            id: "draft",
+            label: "Set as Draft",
             icon: EyeOff,
-            color: 'warning',
+            color: "warning",
             onAction: (rows, clear) => {
               rows.forEach((v) => {
                 if (v.isPublished) dispatch(toggleVideoPublish(v.id));
               });
               setNotice({
-                type: 'info',
+                type: "info",
                 message: `Moved ${rows.length} selected video(s) to draft.`,
               });
               clear();
             },
           },
           {
-            id: 'delete',
-            label: 'Delete Selected',
+            id: "delete",
+            label: "Delete Selected",
             icon: Trash2,
-            color: 'danger',
-            tone: 'danger',
+            color: "danger",
+            tone: "danger",
             dividerBefore: true,
             onAction: (rows, clearSelection) => {
               setBulkDeleteTargets({ rows, clearSelection });
@@ -645,7 +672,9 @@ export function AdminVideosPage() {
         minTableWidthClass="min-w-[820px]"
         defaultPageSize={10}
         pageSizeOptions={[6, 10, 20]}
-        emptyIcon={<Video className="h-8 w-8 text-[#999999]" aria-hidden="true" />}
+        emptyIcon={
+          <Video className="h-8 w-8 text-[#999999]" aria-hidden="true" />
+        }
         emptyTitle="No videos found matching your filter"
         emptyDescription='Click "Add Video" above to publish a new external video story.'
         emptyAction={
@@ -660,9 +689,9 @@ export function AdminVideosPage() {
         }
         columns={[
           {
-            id: 'thumbnail',
-            header: 'Thumbnail',
-            widthClass: 'w-24',
+            id: "thumbnail",
+            header: "Thumbnail",
+            widthClass: "w-24",
             hideOnMobileAuto: true,
             cell: (video) => (
               <div className="relative w-20">
@@ -680,9 +709,9 @@ export function AdminVideosPage() {
             ),
           },
           {
-            id: 'title',
-            header: 'Video',
-            cellClassName: 'max-w-sm',
+            id: "title",
+            header: "Video",
+            cellClassName: "max-w-sm",
             sortValue: (v) => v.title,
             cell: (video) => (
               <div>
@@ -690,39 +719,42 @@ export function AdminVideosPage() {
                   {video.title}
                 </p>
                 <p className="mt-0.5 font-[family-name:var(--font-english)] text-[11px] text-[#777777] truncate max-w-[240px]">
-                  {video.videoUrl.trim() || 'No external URL set'}
+                  {video.videoUrl.trim() || "No external URL set"}
                 </p>
               </div>
             ),
           },
           {
-            id: 'category',
-            header: 'Category',
+            id: "category",
+            header: "Category",
             sortValue: (v) => categoryNameMap.get(v.category) ?? v.category,
-            cellClassName: 'whitespace-nowrap text-xs font-semibold text-[#C62828]',
-            cell: (video) => categoryNameMap.get(video.category) ?? video.category,
+            cellClassName:
+              "whitespace-nowrap text-xs font-semibold text-[#C62828]",
+            cell: (video) =>
+              categoryNameMap.get(video.category) ?? video.category,
           },
           {
-            id: 'publishedAt',
-            header: 'Date',
+            id: "publishedAt",
+            header: "Date",
             sortValue: (v) => new Date(v.publishedAt).getTime(),
-            cellClassName: 'whitespace-nowrap text-xs text-[#555555] tabular-nums',
+            cellClassName:
+              "whitespace-nowrap text-xs text-[#555555] tabular-nums",
             cell: (video) => formatDate(video.publishedAt),
           },
           {
-            id: 'status',
-            header: 'Status',
-            sortValue: (v) => (v.isPublished ? 'published' : 'draft'),
-            cellClassName: 'whitespace-nowrap',
+            id: "status",
+            header: "Status",
+            sortValue: (v) => (v.isPublished ? "published" : "draft"),
+            cellClassName: "whitespace-nowrap",
             cell: (video) => (
               <button
                 type="button"
                 onClick={() => dispatch(toggleVideoPublish(video.id))}
                 className={`font-[family-name:var(--font-english)] text-xs font-semibold hover:underline ${
-                  video.isPublished ? 'text-[#15803D]' : 'text-[#777777]'
+                  video.isPublished ? "text-[#15803D]" : "text-[#777777]"
                 }`}
               >
-                {video.isPublished ? 'Published' : 'Draft'}
+                {video.isPublished ? "Published" : "Draft"}
               </button>
             ),
           },
@@ -737,12 +769,13 @@ export function AdminVideosPage() {
         defaultViewMode="table"
         gridClassName="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-4"
         renderGridCard={(video, { selected, toggleSelect }) => {
-          const catLabel = categoryNameMap.get(video.category) ?? video.category;
+          const catLabel =
+            categoryNameMap.get(video.category) ?? video.category;
           const hasUrl = Boolean(video.videoUrl.trim());
           return (
             <article
               className={`flex h-full flex-col border bg-white ${
-                selected ? 'border-[#C62828]' : 'border-[#E5E5E5]'
+                selected ? "border-[#C62828]" : "border-[#E5E5E5]"
               }`}
             >
               <div className="relative">
@@ -783,10 +816,10 @@ export function AdminVideosPage() {
                     type="button"
                     onClick={() => dispatch(toggleVideoPublish(video.id))}
                     className={`font-[family-name:var(--font-english)] hover:underline ${
-                      video.isPublished ? 'text-[#15803D]' : 'text-[#777777]'
+                      video.isPublished ? "text-[#15803D]" : "text-[#777777]"
                     }`}
                   >
-                    {video.isPublished ? 'Published' : 'Draft'}
+                    {video.isPublished ? "Published" : "Draft"}
                   </button>
                 </div>
 
@@ -801,8 +834,10 @@ export function AdminVideosPage() {
                 )}
 
                 <div className="mt-auto pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs text-[#777777]">
-                  <span className="tabular-nums">{formatDate(video.publishedAt)}</span>
-                  <span>{hasUrl ? 'External URL linked' : 'No URL set'}</span>
+                  <span className="tabular-nums">
+                    {formatDate(video.publishedAt)}
+                  </span>
+                  <span>{hasUrl ? "External URL linked" : "No URL set"}</span>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between gap-2">
@@ -811,7 +846,10 @@ export function AdminVideosPage() {
                     onClick={() => setPreviewVideo(video)}
                     className="inline-flex flex-1 min-h-[34px] items-center justify-center gap-1.5 border border-[#E5E5E5] text-xs font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
                   >
-                    <Play className="h-3 w-3 fill-current text-[#C62828]" aria-hidden="true" />
+                    <Play
+                      className="h-3 w-3 fill-current text-[#C62828]"
+                      aria-hidden="true"
+                    />
                     <span>Preview</span>
                   </button>
                   <ActionDropdown
@@ -831,14 +869,14 @@ export function AdminVideosPage() {
       {/* Video Preview Dialog */}
       <FormDialog
         open={Boolean(previewVideo)}
-        title={previewVideo?.title ?? 'Video Preview'}
+        title={previewVideo?.title ?? "Video Preview"}
         size="xl"
         onClose={() => setPreviewVideo(null)}
       >
         {previewVideo && (
           <div>
-            {activePreviewEmbed.type === 'youtube' ||
-            activePreviewEmbed.type === 'vimeo' ? (
+            {activePreviewEmbed.type === "youtube" ||
+            activePreviewEmbed.type === "vimeo" ? (
               <div className="aspect-video w-full bg-black">
                 <iframe
                   src={activePreviewEmbed.src}
@@ -848,16 +886,17 @@ export function AdminVideosPage() {
                   allowFullScreen
                 />
               </div>
-            ) : activePreviewEmbed.type === 'direct' ? (
+            ) : activePreviewEmbed.type === "direct" ? (
               <video
                 src={activePreviewEmbed.src}
                 controls
                 className="aspect-video w-full bg-black"
               />
-            ) : activePreviewEmbed.type === 'external' ? (
+            ) : activePreviewEmbed.type === "external" ? (
               <div className="border border-[#E5E5E5] bg-[#F5F6F7] p-6 text-center space-y-3">
                 <p className="text-sm text-[#202124]">
-                  This video uses an external link that opens directly at its source:
+                  This video uses an external link that opens directly at its
+                  source:
                 </p>
                 <a
                   href={activePreviewEmbed.src}
@@ -875,7 +914,8 @@ export function AdminVideosPage() {
                   No external video URL is attached to this entry yet.
                 </p>
                 <p className="mt-1 text-xs text-[#777777]">
-                  Edit this video and add a YouTube, Vimeo, or direct MP4 URL to enable embedded playback.
+                  Edit this video and add a YouTube, Vimeo, or direct MP4 URL to
+                  enable embedded playback.
                 </p>
               </div>
             )}
@@ -900,14 +940,14 @@ export function AdminVideosPage() {
         title={
           bulkDeleteTargets
             ? `Delete ${bulkDeleteTargets.rows.length} Selected Video(s)?`
-            : 'Delete Video Entry?'
+            : "Delete Video Entry?"
         }
         description={
           bulkDeleteTargets
             ? `Are you sure you want to permanently remove ${bulkDeleteTargets.rows.length} selected video(s) from the video library?`
-            : `Are you sure you want to permanently remove "${deleteTarget?.title ?? ''}" from the video library?`
+            : `Are you sure you want to permanently remove "${deleteTarget?.title ?? ""}" from the video library?`
         }
-        confirmLabel={bulkDeleteTargets ? 'Delete Selected' : 'Delete Video'}
+        confirmLabel={bulkDeleteTargets ? "Delete Selected" : "Delete Video"}
         onConfirm={handleConfirmDelete}
         onCancel={() => {
           setDeleteTarget(null);

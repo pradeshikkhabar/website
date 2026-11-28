@@ -1,15 +1,19 @@
 import { useEffect } from 'react';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { TOAST_TIMING } from '../../config/constants';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { dismissToast, type AdminToast } from '../../store/uiSlice';
+import { dismissToast } from '../../store/uiSlice';
+import type { AdminToast } from '../../types/ui';
 import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
 
 function ToastItem({ toast }: { toast: AdminToast }) {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    const duration = toast.durationMs ?? (toast.type === 'error' ? 6500 : 4500);
+    const duration =
+      toast.durationMs ??
+      (toast.type === 'error' ? TOAST_TIMING.errorMs : TOAST_TIMING.defaultMs);
     const timer = window.setTimeout(() => {
       dispatch(dismissToast(toast.id));
     }, duration);

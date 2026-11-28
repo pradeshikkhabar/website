@@ -12,10 +12,14 @@ import type {
   NewsArticle,
   PaginatedNewsResponse,
 } from "../types/news";
+import { AUTH_EXPIRED_EVENT, DEFAULT_API_BASE_URL } from "../config/constants";
+import type { LoginUserResponse } from "../types/auth";
 import { clearAuthSession, getAuthToken } from "../utils/authUtils";
 
+export type { LoginUserResponse };
+
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8787"
+  import.meta.env.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL
 )
   .trim()
   .replace(/\/$/, "");
@@ -86,7 +90,7 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (response.status === 401 && !path.startsWith("/api/auth/login")) {
       clearAuthSession();
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("pk:auth-expired"));
+        window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT));
       }
     }
 
@@ -102,15 +106,6 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   return data as T;
-}
-
-export interface LoginUserResponse {
-  id: string;
-  username: string;
-  email: string;
-  displayName: string;
-  role: string;
-  roleLabel: string;
 }
 
 export const authApi = {

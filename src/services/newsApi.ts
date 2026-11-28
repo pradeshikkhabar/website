@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { API_CACHE_SECONDS } from "../config/constants";
 import type {
   ArticleDetailResponse,
   CategoryNewsQueryArgs,
@@ -19,7 +20,7 @@ export const newsApi = createApi({
     },
   }),
   tagTypes: ["News", "Category", "Article", "Videos"],
-  keepUnusedDataFor: 300,
+  keepUnusedDataFor: API_CACHE_SECONDS,
   endpoints: (builder) => ({
     getLatestNews: builder.query<PaginatedNewsResponse, PaginationArgs | void>({
       query: (args) => {

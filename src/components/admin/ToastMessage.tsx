@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { TOAST_TIMING } from '../../config/constants';
+import type { FeedbackNotice } from '../../types/ui';
 import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
 
-export interface FeedbackNotice {
-  type: 'success' | 'error' | 'info';
-  message: string;
-}
+export type { FeedbackNotice };
 
 interface ToastMessageProps {
   notice: FeedbackNotice | null;
@@ -21,7 +20,9 @@ export function ToastMessage({
 }: ToastMessageProps) {
   useEffect(() => {
     if (!notice) return;
-    const timeout = durationMs ?? (notice.type === 'error' ? 6500 : 4500);
+    const timeout =
+      durationMs ??
+      (notice.type === 'error' ? TOAST_TIMING.errorMs : TOAST_TIMING.defaultMs);
     const timer = window.setTimeout(onDismiss, timeout);
     return () => window.clearTimeout(timer);
   }, [notice, durationMs, onDismiss]);

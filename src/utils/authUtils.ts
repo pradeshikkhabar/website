@@ -1,28 +1,8 @@
-/**
- * Storage key for the authenticated admin session metadata + bearer token.
- * Passwords are NEVER stored in localStorage or sessionStorage.
- */
-export const AUTH_SESSION_STORAGE_KEY = 'pk_admin_session_v1';
+import { AUTH_SESSION_STORAGE_KEY } from '../config/constants';
+import type { AuthSession, AuthStorageMode, AuthUser } from '../types/auth';
 
-type AuthStorageMode = 'localStorage' | 'sessionStorage';
-
-export interface AuthUser {
-  id?: string;
-  username: string;
-  email: string;
-  displayName: string;
-  role?: string;
-  roleLabel: string;
-}
-
-export interface AuthSession {
-  isAuthenticated: true;
-  user: AuthUser;
-  token: string;
-  rememberMe: boolean;
-  loggedInAt: string;
-  storageMode: AuthStorageMode;
-}
+export { AUTH_SESSION_STORAGE_KEY };
+export type { AuthSession, AuthStorageMode, AuthUser };
 
 function isValidSessionShape(value: unknown): value is AuthSession {
   if (!value || typeof value !== 'object') return false;

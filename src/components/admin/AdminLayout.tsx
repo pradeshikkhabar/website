@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -17,20 +17,29 @@ import {
   User,
   Users,
   X,
-} from 'lucide-react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { adminApi } from '../../services/apiClient';
-import { hydrateAdminCmsData, updateProfile } from '../../store/cmsSlice';
-import { useResolvedMediaUrl } from '../../config/assets';
-import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
-import { formatEnglishFullDate, formatNepaliFullDate } from '../../utils/nepaliDate';
-import { useDocumentSeo } from '../../utils/seo';
-import { BrandLogo } from '../BrandLogo';
-import { ActionDropdown } from '../common/ActionDropdown';
-import { AdminToastContainer } from './AdminToastContainer';
+} from "lucide-react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { adminApi } from "../../services/apiClient";
+import { hydrateAdminCmsData, updateProfile } from "../../store/cmsSlice";
+import { useResolvedMediaUrl } from "../../config/assets";
+import { EDITORIAL_EASE, MOTION_TIMING } from "../../utils/motionConfig";
+import {
+  formatEnglishFullDate,
+  formatNepaliFullDate,
+} from "../../utils/nepaliDate";
+import { useDocumentSeo } from "../../utils/seo";
+import { BrandLogo } from "../BrandLogo";
+import { ActionDropdown } from "../common/ActionDropdown";
+import { AdminToastContainer } from "./AdminToastContainer";
 
 interface AdminNavItem {
   label: string;
@@ -41,14 +50,45 @@ interface AdminNavItem {
 }
 
 const ADMIN_NAV_ITEMS: AdminNavItem[] = [
-  { label: 'Dashboard', nepaliLabel: 'ड्यासबोर्ड', path: '/admin', end: true, icon: LayoutDashboard },
-  { label: 'News', nepaliLabel: 'समाचार', path: '/admin/news', icon: FileText },
-  { label: 'Categories', nepaliLabel: 'वर्गहरू', path: '/admin/categories', icon: FolderTree },
-  { label: 'Videos', nepaliLabel: 'भिडियो', path: '/admin/videos', icon: Film },
-  { label: 'Authors', nepaliLabel: 'लेखकहरू', path: '/admin/authors', icon: Users },
-  { label: 'Media Library', nepaliLabel: 'मिडिया', path: '/admin/media', icon: ImageIcon },
-  { label: 'Settings', nepaliLabel: 'सेटिङ्स', path: '/admin/settings', icon: Settings },
-  { label: 'Profile', nepaliLabel: 'प्रोफाइल', path: '/admin/profile', icon: User },
+  {
+    label: "Dashboard",
+    nepaliLabel: "ड्यासबोर्ड",
+    path: "/admin",
+    end: true,
+    icon: LayoutDashboard,
+  },
+  { label: "News", nepaliLabel: "समाचार", path: "/admin/news", icon: FileText },
+  {
+    label: "Categories",
+    nepaliLabel: "वर्गहरू",
+    path: "/admin/categories",
+    icon: FolderTree,
+  },
+  { label: "Videos", nepaliLabel: "भिडियो", path: "/admin/videos", icon: Film },
+  {
+    label: "Authors",
+    nepaliLabel: "लेखकहरू",
+    path: "/admin/authors",
+    icon: Users,
+  },
+  {
+    label: "Media Library",
+    nepaliLabel: "मिडिया",
+    path: "/admin/media",
+    icon: ImageIcon,
+  },
+  {
+    label: "Settings",
+    nepaliLabel: "सेटिङ्स",
+    path: "/admin/settings",
+    icon: Settings,
+  },
+  {
+    label: "Profile",
+    nepaliLabel: "प्रोफाइल",
+    path: "/admin/profile",
+    icon: User,
+  },
 ];
 
 interface RouteMeta {
@@ -57,77 +97,80 @@ interface RouteMeta {
 }
 
 function resolveAdminRouteMeta(pathname: string): RouteMeta {
-  if (pathname === '/admin') {
+  if (pathname === "/admin") {
     return {
-      title: 'Dashboard Overview',
-      breadcrumbs: [{ label: 'Admin' }, { label: 'Dashboard' }],
+      title: "Dashboard Overview",
+      breadcrumbs: [{ label: "Admin" }, { label: "Dashboard" }],
     };
   }
-  if (pathname === '/admin/news') {
+  if (pathname === "/admin/news") {
     return {
-      title: 'News Management',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'News' }],
+      title: "News Management",
+      breadcrumbs: [{ label: "Admin", to: "/admin" }, { label: "News" }],
     };
   }
-  if (pathname === '/admin/news/create') {
+  if (pathname === "/admin/news/create") {
     return {
-      title: 'Create News Article',
+      title: "Create News Article",
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'News', to: '/admin/news' },
-        { label: 'Create' },
+        { label: "Admin", to: "/admin" },
+        { label: "News", to: "/admin/news" },
+        { label: "Create" },
       ],
     };
   }
-  if (pathname.startsWith('/admin/news/edit/')) {
+  if (pathname.startsWith("/admin/news/edit/")) {
     return {
-      title: 'Edit News Article',
+      title: "Edit News Article",
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'News', to: '/admin/news' },
-        { label: 'Edit' },
+        { label: "Admin", to: "/admin" },
+        { label: "News", to: "/admin/news" },
+        { label: "Edit" },
       ],
     };
   }
-  if (pathname === '/admin/categories') {
+  if (pathname === "/admin/categories") {
     return {
-      title: 'Category Management',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Categories' }],
+      title: "Category Management",
+      breadcrumbs: [{ label: "Admin", to: "/admin" }, { label: "Categories" }],
     };
   }
-  if (pathname === '/admin/videos') {
+  if (pathname === "/admin/videos") {
     return {
-      title: 'Video Management',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Videos' }],
+      title: "Video Management",
+      breadcrumbs: [{ label: "Admin", to: "/admin" }, { label: "Videos" }],
     };
   }
-  if (pathname === '/admin/authors') {
+  if (pathname === "/admin/authors") {
     return {
-      title: 'Author Management',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Authors' }],
+      title: "Author Management",
+      breadcrumbs: [{ label: "Admin", to: "/admin" }, { label: "Authors" }],
     };
   }
-  if (pathname === '/admin/media') {
+  if (pathname === "/admin/media") {
     return {
-      title: 'Media Library',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Media Library' }],
+      title: "Media Library",
+      breadcrumbs: [
+        { label: "Admin", to: "/admin" },
+        { label: "Media Library" },
+      ],
     };
   }
-  if (pathname === '/admin/settings') {
+  if (pathname === "/admin/settings") {
     return {
-      title: 'Website Settings',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Settings' }],
+      title: "Website Settings",
+      breadcrumbs: [{ label: "Admin", to: "/admin" }, { label: "Settings" }],
     };
   }
-  if (pathname === '/admin/profile') {
+  if (pathname === "/admin/profile") {
     return {
-      title: 'Admin Profile',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Profile' }],
+      title: "Admin Profile",
+      breadcrumbs: [{ label: "Admin", to: "/admin" }, { label: "Profile" }],
     };
   }
   return {
-    title: 'Admin Dashboard',
-    breadcrumbs: [{ label: 'Admin', to: '/admin' }],
+    title: "Admin Dashboard",
+    breadcrumbs: [{ label: "Admin", to: "/admin" }],
   };
 }
 
@@ -139,23 +182,23 @@ export function AdminLayout() {
 
   const profile = useAppSelector((state) => state.cms.profile);
   const counts = useAppSelector((state) => ({
-    '/admin/news': state.cms.articles.length,
-    '/admin/categories': state.cms.categories.length,
-    '/admin/videos': state.cms.videos.length,
-    '/admin/authors': state.cms.authors.length,
-    '/admin/media': state.cms.mediaMeta.length,
+    "/admin/news": state.cms.articles.length,
+    "/admin/categories": state.cms.categories.length,
+    "/admin/videos": state.cms.videos.length,
+    "/admin/authors": state.cms.authors.length,
+    "/admin/media": state.cms.mediaMeta.length,
   }));
   const resolvedAvatar = useResolvedMediaUrl(profile.profileImage);
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState("");
 
   const sidebarCollapsed = profile.appearance.sidebarCollapsed;
   const meta = resolveAdminRouteMeta(location.pathname);
 
   useDocumentSeo({
     title: `${meta.title} | Admin – Pradeshik Khabar`,
-    description: 'Pradeshik Khabar editorial administration console.',
+    description: "Pradeshik Khabar editorial administration console.",
     noIndex: true,
   });
 
@@ -174,21 +217,30 @@ export function AdminLayout() {
       adminApi.listMedia(),
       adminApi.getProfile(),
     ])
-      .then(([articlesRes, categoriesRes, videosRes, authorsRes, mediaRes, profileRes]) => {
-        if (cancelled) return;
-        dispatch(
-          hydrateAdminCmsData({
-            articles: articlesRes.items,
-            categories: categoriesRes.items,
-            videos: videosRes.items,
-            authors: authorsRes.items,
-            mediaMeta: mediaRes.items,
-            profile: profileRes.profile,
-          })
-        );
-      })
+      .then(
+        ([
+          articlesRes,
+          categoriesRes,
+          videosRes,
+          authorsRes,
+          mediaRes,
+          profileRes,
+        ]) => {
+          if (cancelled) return;
+          dispatch(
+            hydrateAdminCmsData({
+              articles: articlesRes.items,
+              categories: categoriesRes.items,
+              videos: videosRes.items,
+              authors: authorsRes.items,
+              mediaMeta: mediaRes.items,
+              profile: profileRes.profile,
+            }),
+          );
+        },
+      )
       .catch((err) => {
-        console.error('[Admin CMS] Failed to hydrate data from backend:', err);
+        console.error("[Admin CMS] Failed to hydrate data from backend:", err);
       });
     return () => {
       cancelled = true;
@@ -200,27 +252,27 @@ export function AdminLayout() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [location.pathname]);
 
   // Escape key handling for mobile drawer
   useEffect(() => {
     if (!mobileOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setMobileOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileOpen]);
 
   useEffect(() => {
     if (!mobileOpen) return;
     const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
     };
@@ -229,7 +281,7 @@ export function AdminLayout() {
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const q = searchInput.trim();
-    navigate(q ? `/admin/news?q=${encodeURIComponent(q)}` : '/admin/news');
+    navigate(q ? `/admin/news?q=${encodeURIComponent(q)}` : "/admin/news");
   };
 
   const toggleSidebarCollapse = () => {
@@ -240,18 +292,21 @@ export function AdminLayout() {
           ...profile.appearance,
           sidebarCollapsed: !sidebarCollapsed,
         },
-      })
+      }),
     );
   };
 
   const handleLogout = () => {
     setMobileOpen(false);
     logout();
-    navigate('/admin/login', { replace: true });
+    navigate("/admin/login", { replace: true });
   };
 
   const renderNavLinks = (compact: boolean) => (
-    <nav aria-label="Admin sidebar navigation" className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+    <nav
+      aria-label="Admin sidebar navigation"
+      className="flex-1 px-3 py-4 space-y-1 overflow-y-auto"
+    >
       {ADMIN_NAV_ITEMS.map((item) => {
         const Icon = item.icon;
         return (
@@ -263,9 +318,9 @@ export function AdminLayout() {
             className={({ isActive }) =>
               `flex min-h-[42px] items-center gap-3 px-3 text-sm font-medium transition-colors duration-150 ${
                 isActive
-                  ? 'bg-[#C62828] text-white'
-                  : 'text-[#252525] hover:bg-[#F5F6F7] hover:text-[#C62828]'
-              } ${compact ? 'justify-center px-0' : ''}`
+                  ? "bg-[#C62828] text-white"
+                  : "text-[#252525] hover:bg-[#F5F6F7] hover:text-[#C62828]"
+              } ${compact ? "justify-center px-0" : ""}`
             }
           >
             <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
@@ -291,12 +346,15 @@ export function AdminLayout() {
       <div className="pt-4 mt-4 border-t border-[#E5E5E5] space-y-2">
         <Link
           to="/"
-          title={compact ? 'View Website' : undefined}
+          title={compact ? "View Website" : undefined}
           className={`flex min-h-[42px] items-center gap-3 px-3 text-sm font-semibold text-[#202124] border border-[#E5E5E5] bg-[#F5F6F7] transition-colors hover:border-[#202124] hover:bg-white ${
-            compact ? 'justify-center px-0' : ''
+            compact ? "justify-center px-0" : ""
           }`}
         >
-          <ExternalLink className="h-4 w-4 text-[#C62828] shrink-0" aria-hidden="true" />
+          <ExternalLink
+            className="h-4 w-4 text-[#C62828] shrink-0"
+            aria-hidden="true"
+          />
           {!compact && (
             <span className="font-[family-name:var(--font-english)] whitespace-nowrap">
               View Website
@@ -307,9 +365,9 @@ export function AdminLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          title={compact ? 'Logout' : undefined}
+          title={compact ? "Logout" : undefined}
           className={`flex min-h-[42px] w-full items-center gap-3 px-3 text-sm font-semibold text-[#A31F1F] border border-[#E5E5E5] bg-white transition-colors hover:border-[#C62828] hover:bg-red-50 ${
-            compact ? 'justify-center px-0' : ''
+            compact ? "justify-center px-0" : ""
           }`}
         >
           <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -332,12 +390,14 @@ export function AdminLayout() {
         {/* Desktop Sidebar */}
         <aside
           className={`hidden lg:flex lg:flex-col shrink-0 border-r border-[#E5E5E5] bg-white sticky top-0 h-screen transition-[width] duration-200 ${
-            sidebarCollapsed ? 'w-[76px]' : 'w-[260px]'
+            sidebarCollapsed ? "w-[76px]" : "w-[260px]"
           }`}
         >
           <div
             className={`flex h-16 items-center border-b border-[#E5E5E5] ${
-              sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-4'
+              sidebarCollapsed
+                ? "justify-center px-2"
+                : "justify-between gap-2 px-4"
             }`}
           >
             {sidebarCollapsed ? (
@@ -409,10 +469,13 @@ export function AdminLayout() {
                 className="fixed inset-0 bg-black/50"
               />
               <motion.aside
-                initial={{ x: '-100%' }}
+                initial={{ x: "-100%" }}
                 animate={{ x: 0 }}
-                exit={{ x: '-100%' }}
-                transition={{ duration: MOTION_TIMING.drawer, ease: EDITORIAL_EASE }}
+                exit={{ x: "-100%" }}
+                transition={{
+                  duration: MOTION_TIMING.drawer,
+                  ease: EDITORIAL_EASE,
+                }}
                 className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white border-r border-[#E5E5E5] shadow-xl"
               >
                 <div className="flex h-16 items-center justify-between gap-2 border-b border-[#E5E5E5] px-4">
@@ -466,14 +529,21 @@ export function AdminLayout() {
                   className="hidden sm:flex items-center gap-1.5 text-[11px] font-[family-name:var(--font-english)] text-[#777777]"
                 >
                   {meta.breadcrumbs.map((crumb, idx) => (
-                    <span key={idx} className="inline-flex items-center gap-1.5">
-                      {idx > 0 && <ChevronRight className="h-3 w-3" aria-hidden="true" />}
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      {idx > 0 && (
+                        <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                      )}
                       {crumb.to ? (
                         <Link to={crumb.to} className="hover:text-[#C62828]">
                           {crumb.label}
                         </Link>
                       ) : (
-                        <span className="font-semibold text-[#202124]">{crumb.label}</span>
+                        <span className="font-semibold text-[#202124]">
+                          {crumb.label}
+                        </span>
                       )}
                     </span>
                   ))}
@@ -526,12 +596,19 @@ export function AdminLayout() {
                     </p>
                     {session && (
                       <p className="mt-1 font-[family-name:var(--font-english)] text-[11px] text-[#777777]">
-                        Active session · {session.rememberMe ? 'Remembered' : 'Current session'}
+                        Active session ·{" "}
+                        {session.rememberMe ? "Remembered" : "Current session"}
                       </p>
                     )}
                   </div>
                 }
-                renderTrigger={({ open, toggle, triggerRef, ariaProps, onKeyDown }) => (
+                renderTrigger={({
+                  open,
+                  toggle,
+                  triggerRef,
+                  ariaProps,
+                  onKeyDown,
+                }) => (
                   <button
                     ref={triggerRef}
                     type="button"
@@ -539,7 +616,9 @@ export function AdminLayout() {
                     onKeyDown={onKeyDown}
                     {...ariaProps}
                     className={`inline-flex items-center gap-2 border bg-white px-2.5 py-1.5 text-left transition-colors cursor-pointer ${
-                      open ? 'border-[#C62828]' : 'border-[#E5E5E5] hover:border-[#202124]'
+                      open
+                        ? "border-[#C62828]"
+                        : "border-[#E5E5E5] hover:border-[#202124]"
                     }`}
                   >
                     {resolvedAvatar ? (
@@ -558,7 +637,7 @@ export function AdminLayout() {
                     </span>
                     <ChevronDown
                       className={`hidden sm:block h-3.5 w-3.5 text-[#777777] transition-transform duration-150 ${
-                        open ? 'rotate-180 text-[#C62828]' : ''
+                        open ? "rotate-180 text-[#C62828]" : ""
                       }`}
                       aria-hidden="true"
                     />
@@ -566,32 +645,32 @@ export function AdminLayout() {
                 )}
                 items={[
                   {
-                    id: 'profile',
-                    label: 'Profile & Preferences',
+                    id: "profile",
+                    label: "Profile & Preferences",
                     icon: User,
-                    color: 'default',
-                    to: '/admin/profile',
+                    color: "default",
+                    to: "/admin/profile",
                   },
                   {
-                    id: 'settings',
-                    label: 'Website Settings',
+                    id: "settings",
+                    label: "Website Settings",
                     icon: Settings,
-                    color: 'default',
-                    to: '/admin/settings',
+                    color: "default",
+                    to: "/admin/settings",
                   },
                   {
-                    id: 'public-site',
-                    label: 'View Public Website',
+                    id: "public-site",
+                    label: "View Public Website",
                     icon: ExternalLink,
-                    color: 'info',
+                    color: "info",
                     dividerBefore: true,
-                    to: '/',
+                    to: "/",
                   },
                   {
-                    id: 'logout',
-                    label: 'Logout',
+                    id: "logout",
+                    label: "Logout",
                     icon: LogOut,
-                    color: 'danger',
+                    color: "danger",
                     dividerBefore: true,
                     onClick: handleLogout,
                   },
@@ -601,12 +680,15 @@ export function AdminLayout() {
           </header>
 
           {/* Main Admin Page Outlet */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full mx-auto">
             <motion.div
               key={location.pathname}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: MOTION_TIMING.contentReveal, ease: EDITORIAL_EASE }}
+              transition={{
+                duration: MOTION_TIMING.contentReveal,
+                ease: EDITORIAL_EASE,
+              }}
             >
               <Outlet />
             </motion.div>

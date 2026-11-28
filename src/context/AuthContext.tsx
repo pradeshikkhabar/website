@@ -7,20 +7,15 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { AUTH_EXPIRED_EVENT } from '../config/constants';
 import { ApiClientError, authApi } from '../services/apiClient';
+import type { AuthSession, AuthUser, LoginResult } from '../types/auth';
 import {
   AUTH_SESSION_STORAGE_KEY,
   clearAuthSession,
   readAuthSession,
   saveAuthSession,
-  type AuthSession,
-  type AuthUser,
 } from '../utils/authUtils';
-
-interface LoginResult {
-  ok: boolean;
-  error?: string;
-}
 
 interface AuthContextValue {
   session: AuthSession | null;
@@ -47,10 +42,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(null);
     };
     window.addEventListener('storage', handleStorageChange);
-    window.addEventListener('pk:auth-expired', handleAuthExpired);
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
     return () => {
       window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('pk:auth-expired', handleAuthExpired);
+      window.removeEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
     };
   }, []);
 

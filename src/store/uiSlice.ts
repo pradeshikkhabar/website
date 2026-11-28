@@ -1,21 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { TOAST_TIMING } from '../config/constants';
+import type { AdminToast, ArticleFontScale, UiState } from '../types/ui';
 
-export type ArticleFontScale = 'base' | 'lg' | 'xl';
-
-export interface AdminToast {
-  id: string;
-  type: 'success' | 'error' | 'info';
-  message: string;
-  durationMs?: number;
-}
-
-interface UiState {
-  isMobileMenuOpen: boolean;
-  isSearchOpen: boolean;
-  articleFontScale: ArticleFontScale;
-  globalError: string | null;
-  toasts: AdminToast[];
-}
+export type { AdminToast, ArticleFontScale, UiState };
 
 const initialState: UiState = {
   isMobileMenuOpen: false,
@@ -59,7 +46,7 @@ const uiSlice = createSlice({
         action.payload.id ||
         `toast-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
       state.toasts = [
-        ...state.toasts.slice(-4),
+        ...state.toasts.slice(-(TOAST_TIMING.maxVisible - 1)),
         {
           id,
           type: action.payload.type,

@@ -1,4 +1,5 @@
 import { adminApi } from "./apiClient";
+import { newsApi } from "./newsApi";
 import { reconcileEntityId } from "../store/cmsSlice";
 import { pushToast } from "../store/uiSlice";
 import type { AppDispatch, RootState } from "../store/store";
@@ -168,7 +169,15 @@ export function syncCmsActionToBackend(
     }
   };
 
-  run().catch((err) => {
+  run()
+    .then(() => {
+      if (dispatch) {
+        dispatch(
+          newsApi.util.invalidateTags(["News", "Category", "Article", "Videos"]),
+        );
+      }
+    })
+    .catch((err) => {
     console.error(`[CMS API Sync] Failed for ${action.type}:`, err);
     if (dispatch) {
       dispatch(

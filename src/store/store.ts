@@ -23,9 +23,6 @@ const cmsSyncMiddleware: Middleware = (storeApi) => (next) => (action) => {
       storeApi.getState() as RootState,
       storeApi.dispatch as AppDispatch
     );
-    storeApi.dispatch(
-      newsApi.util.invalidateTags(['News', 'Category', 'Article', 'Videos'])
-    );
   }
   return result;
 };

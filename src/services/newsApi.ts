@@ -14,6 +14,7 @@ export const newsApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: API_BASE_URL,
     credentials: "include",
+    cache: "no-store",
     prepareHeaders: (headers) => {
       headers.set("Accept", "application/json");
       return headers;

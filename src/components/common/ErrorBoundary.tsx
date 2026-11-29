@@ -10,6 +10,33 @@ interface ErrorBoundaryState {
   errorMessage: string;
 }
 
+const CHUNK_RELOAD_KEY = 'pk_chunk_reload_ts';
+
+export function isChunkLoadError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : String(error ?? '');
+  return (
+    msg.includes('Failed to fetch dynamically imported module') ||
+    msg.includes('Importing a module script failed') ||
+    msg.includes('error loading dynamically imported module') ||
+    msg.includes('Loading chunk')
+  );
+}
+
+export function triggerChunkReloadOnce(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const last = Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || '0');
+    if (Date.now() - last < 10_000) {
+      return false;
+    }
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+  } catch {
+    // Ignore sessionStorage errors in restricted environments
+  }
+  window.location.reload();
+  return true;
+}
+
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
@@ -25,6 +52,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.error('[ErrorBoundary] Uncaught render error:', error, errorInfo);
+    if (isChunkLoadError(error)) {
+      triggerChunkReloadOnce();
+    }
   }
 
   private handleReload = () => {
@@ -64,7 +94,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A30D25] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] cursor-pointer"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               <span>पुनः लोड गर्नुहोस्</span>

@@ -1,8 +1,12 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useEffect, type ComponentType } from "react";
 import { Provider } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/admin/ProtectedRoute";
-import { ErrorBoundary } from "./components/common/ErrorBoundary";
+import {
+  ErrorBoundary,
+  isChunkLoadError,
+  triggerChunkReloadOnce,
+} from "./components/common/ErrorBoundary";
 import { GlobalErrorToast } from "./components/common/GlobalErrorToast";
 import { PageRouteSkeleton } from "./components/common/StateFeedback";
 import { Layout } from "./components/layout/Layout";
@@ -22,58 +26,72 @@ import { hydratePublicCmsData } from "./store/cmsSlice";
 import { useAppDispatch } from "./store/hooks";
 import { store } from "./store/store";
 
+function lazyWithRetry<T extends ComponentType<unknown>>(
+  importer: () => Promise<{ default: T }>,
+) {
+  return lazy(() =>
+    importer().catch((err) => {
+      if (isChunkLoadError(err) && triggerChunkReloadOnce()) {
+        // Keep promise pending while the page reloads with fresh asset manifest
+        return new Promise<{ default: T }>(() => {});
+      }
+      throw err;
+    }),
+  );
+}
+
 // Code-split the Admin CMS workspace so public readers do not download admin bundles
-const AdminLayout = lazy(() =>
+const AdminLayout = lazyWithRetry(() =>
   import("./components/admin/AdminLayout").then((m) => ({
     default: m.AdminLayout,
   })),
 );
-const AdminLoginPage = lazy(() =>
+const AdminLoginPage = lazyWithRetry(() =>
   import("./pages/admin/AdminLoginPage").then((m) => ({
     default: m.AdminLoginPage,
   })),
 );
-const AdminDashboardPage = lazy(() =>
+const AdminDashboardPage = lazyWithRetry(() =>
   import("./pages/admin/AdminDashboardPage").then((m) => ({
     default: m.AdminDashboardPage,
   })),
 );
-const AdminNewsListPage = lazy(() =>
+const AdminNewsListPage = lazyWithRetry(() =>
   import("./pages/admin/AdminNewsListPage").then((m) => ({
     default: m.AdminNewsListPage,
   })),
 );
-const AdminNewsEditorPage = lazy(() =>
+const AdminNewsEditorPage = lazyWithRetry(() =>
   import("./pages/admin/AdminNewsEditorPage").then((m) => ({
     default: m.AdminNewsEditorPage,
   })),
 );
-const AdminCategoriesPage = lazy(() =>
+const AdminCategoriesPage = lazyWithRetry(() =>
   import("./pages/admin/AdminCategoriesPage").then((m) => ({
     default: m.AdminCategoriesPage,
   })),
 );
-const AdminVideosPage = lazy(() =>
+const AdminVideosPage = lazyWithRetry(() =>
   import("./pages/admin/AdminVideosPage").then((m) => ({
     default: m.AdminVideosPage,
   })),
 );
-const AdminAuthorsPage = lazy(() =>
+const AdminAuthorsPage = lazyWithRetry(() =>
   import("./pages/admin/AdminAuthorsPage").then((m) => ({
     default: m.AdminAuthorsPage,
   })),
 );
-const AdminMediaPage = lazy(() =>
+const AdminMediaPage = lazyWithRetry(() =>
   import("./pages/admin/AdminMediaPage").then((m) => ({
     default: m.AdminMediaPage,
   })),
 );
-const AdminSettingsPage = lazy(() =>
+const AdminSettingsPage = lazyWithRetry(() =>
   import("./pages/admin/AdminSettingsPage").then((m) => ({
     default: m.AdminSettingsPage,
   })),
 );
-const AdminProfilePage = lazy(() =>
+const AdminProfilePage = lazyWithRetry(() =>
   import("./pages/admin/AdminProfilePage").then((m) => ({
     default: m.AdminProfilePage,
   })),
@@ -81,6 +99,14 @@ const AdminProfilePage = lazy(() =>
 
 function ApiBootstrapListener() {
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    const onPreloadError = () => {
+      triggerChunkReloadOnce();
+    };
+    window.addEventListener("vite:preloadError", onPreloadError);
+    return () => window.removeEventListener("vite:preloadError", onPreloadError);
+  }, []);
 
   useEffect(() => {
     Promise.all([publicApi.getSettings(), publicApi.getCategories()])

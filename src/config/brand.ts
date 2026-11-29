@@ -3,7 +3,7 @@ import { withBasePath } from "./assets";
 export const BRAND = {
   nepaliName: "प्रदेशिक खबर",
   englishName: "PRADESHIK KHABAR",
-  descriptor: "NEWS • MEDIA • INFORMATION",
+  descriptor: "",
   tagline: "सत्य, तथ्य र निष्पक्षताको आवाज।",
   company: "Pradeshik Khabar Private Limited",
   companyNepali: "प्रदेशिक खबर प्रा.लि.",

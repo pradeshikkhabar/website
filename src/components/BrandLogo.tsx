@@ -59,7 +59,9 @@ export function BrandLogo({
 
   const nepaliName = general.nepaliBrandName || BRAND.nepaliName;
   const englishName = general.siteName || BRAND.englishName;
-  const descriptor = general.descriptor || BRAND.descriptor;
+  const rawDescriptor = general.descriptor || BRAND.descriptor;
+  const descriptor =
+    rawDescriptor.trim() === 'NEWS • MEDIA • INFORMATION' ? '' : rawDescriptor.trim();
   const tagline = general.tagline || BRAND.tagline;
 
   const isPrimary = variant === 'primary';
@@ -93,7 +95,7 @@ export function BrandLogo({
         alt={altText}
         className={`${PRIMARY_HEIGHTS[size]} ${imageClass}`}
       />
-      {(subtitleOverride || shouldShowDescriptor) && (
+      {(subtitleOverride || (shouldShowDescriptor && descriptor)) && (
         <span className="mt-2 font-[family-name:var(--font-english)] text-[10px] font-bold uppercase tracking-[0.18em] text-[#555555]">
           {subtitleOverride || descriptor}
         </span>
@@ -152,7 +154,7 @@ export function BrandLogo({
         </span>
       )}
 
-      {shouldShowDescriptor && !showTagline && !subtitleOverride && (
+      {shouldShowDescriptor && descriptor && !showTagline && !subtitleOverride && (
         <span
           className={`mt-1.5 font-[family-name:var(--font-english)] text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap ${
             isWhite ? 'text-neutral-400' : 'text-[#666666]'

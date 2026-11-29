@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { Calendar, FileText, Mail, MapPin, Printer } from 'lucide-react';
+import { Calendar, FileText, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BRAND } from '../../config/brand';
 import { scrollToAnchorSmooth } from '../../utils/motionConfig';
@@ -108,15 +108,6 @@ export function LegalDocumentLayout({
                 </time>
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="no-print inline-flex min-h-[42px] items-center gap-2 self-start sm:self-end border border-[#CCCCCC] bg-white px-4 text-xs sm:text-sm font-semibold text-[#061B38] transition-colors hover:border-[#061B38] cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Printer className="h-4 w-4" aria-hidden="true" />
-              <span>प्रिन्ट गर्नुहोस्</span>
-            </button>
           </div>
         </div>
       </section>

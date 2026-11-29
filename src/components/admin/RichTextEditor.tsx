@@ -30,7 +30,7 @@ export function RichTextEditor({
   placeholder = 'यहाँ पूर्ण समाचार सामग्री नेपाली युनिकोड वा अंग्रेजीमा लेख्नुहोस्...',
 }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
-  const lastHtmlRef = useRef(value);
+  const lastHtmlRef = useRef<string | null>(null);
   const [linkModalOpen, setLinkModalOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
   const [linkText, setLinkText] = useState('');
@@ -40,9 +40,12 @@ export function RichTextEditor({
   useEffect(() => {
     const el = editorRef.current;
     if (!el) return;
-    if (value !== lastHtmlRef.current && el.innerHTML !== value) {
-      el.innerHTML = value || '';
-      lastHtmlRef.current = value;
+    const normalized = value || '';
+    if (normalized !== lastHtmlRef.current && el.innerHTML !== normalized) {
+      el.innerHTML = normalized;
+      lastHtmlRef.current = normalized;
+    } else if (lastHtmlRef.current === null) {
+      lastHtmlRef.current = normalized;
     }
   }, [value]);
 

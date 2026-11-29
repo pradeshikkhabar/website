@@ -92,6 +92,11 @@ const AdminEnquiriesPage = lazyWithRetry(() =>
     default: m.AdminEnquiriesPage,
   })),
 );
+const AdminUsersPage = lazyWithRetry(() =>
+  import("./pages/admin/AdminUsersPage").then((m) => ({
+    default: m.AdminUsersPage,
+  })),
+);
 const AdminSettingsPage = lazyWithRetry(() =>
   import("./pages/admin/AdminSettingsPage").then((m) => ({
     default: m.AdminSettingsPage,
@@ -208,6 +213,7 @@ export default function App() {
                     <Route path="authors" element={<AdminAuthorsPage />} />
                     <Route path="media" element={<AdminMediaPage />} />
                     <Route path="enquiries" element={<AdminEnquiriesPage />} />
+                    <Route path="users" element={<AdminUsersPage />} />
                     <Route path="settings" element={<AdminSettingsPage />} />
                     <Route path="profile" element={<AdminProfilePage />} />
                   </Route>

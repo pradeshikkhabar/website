@@ -1,5 +1,7 @@
 import type {
   AdminProfileSettings,
+  AdminUserRecord,
+  AdminUserRole,
   AuthorRecord,
   CategoryRecord,
   EnquiryRecord,
@@ -310,6 +312,49 @@ export const adminApi = {
   deleteEnquiry(id: string) {
     return apiFetch<{ deleted: boolean; id: string }>(
       `/api/admin/enquiries/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+    );
+  },
+
+  // Admin Access Users
+  listUsers() {
+    return apiFetch<{ items: AdminUserRecord[] }>("/api/admin/users");
+  },
+  createUser(payload: {
+    username: string;
+    email: string;
+    password: string;
+    displayName: string;
+    role: AdminUserRole;
+    roleLabel?: string;
+  }) {
+    return apiFetch<{ user: AdminUserRecord }>("/api/admin/users", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+  updateUser(
+    id: string,
+    payload: {
+      username?: string;
+      email?: string;
+      password?: string;
+      displayName?: string;
+      role?: AdminUserRole;
+      roleLabel?: string;
+    },
+  ) {
+    return apiFetch<{ user: AdminUserRecord }>(
+      `/api/admin/users/${encodeURIComponent(id)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      },
+    );
+  },
+  deleteUser(id: string) {
+    return apiFetch<{ deleted: boolean; id: string }>(
+      `/api/admin/users/${encodeURIComponent(id)}`,
       { method: "DELETE" },
     );
   },

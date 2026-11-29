@@ -15,6 +15,7 @@ import {
   PanelLeftOpen,
   Search,
   Settings,
+  ShieldCheck,
   User,
   Users,
   X,
@@ -84,6 +85,12 @@ const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     nepaliLabel: "सोधपुछ",
     path: "/admin/enquiries",
     icon: MessageSquare,
+  },
+  {
+    label: "Users",
+    nepaliLabel: "प्रयोगकर्ता",
+    path: "/admin/users",
+    icon: ShieldCheck,
   },
   {
     label: "Settings",
@@ -170,6 +177,15 @@ function resolveAdminRouteMeta(pathname: string): RouteMeta {
       breadcrumbs: [
         { label: "Admin", to: "/admin" },
         { label: "Enquiries" },
+      ],
+    };
+  }
+  if (pathname === "/admin/users") {
+    return {
+      title: "User Management",
+      breadcrumbs: [
+        { label: "Admin", to: "/admin" },
+        { label: "Users" },
       ],
     };
   }
@@ -329,7 +345,10 @@ export function AdminLayout() {
       className="flex flex-1 flex-col px-3 py-4 overflow-y-auto"
     >
       <div className="space-y-1">
-        {ADMIN_NAV_ITEMS.map((item) => {
+        {ADMIN_NAV_ITEMS.filter(
+          (item) =>
+            item.path !== "/admin/users" || session?.user.role === "admin",
+        ).map((item) => {
           const Icon = item.icon;
           return (
             <NavLink

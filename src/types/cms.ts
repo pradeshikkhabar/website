@@ -46,6 +46,19 @@ export interface MediaMetaRecord {
   reference: string; // e.g., "https://api.pradeshikkhabar.com/media/..."
 }
 
+export type AdminUserRole = 'admin' | 'editor';
+
+export interface AdminUserRecord {
+  id: string;
+  username: string;
+  email: string;
+  displayName: string;
+  role: AdminUserRole;
+  roleLabel: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type EnquiryStatus = 'new' | 'in_progress' | 'resolved' | 'archived';
 
 export interface EnquiryRecord {

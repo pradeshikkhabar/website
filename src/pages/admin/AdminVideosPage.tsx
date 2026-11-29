@@ -11,7 +11,6 @@ import {
   Trash2,
   Video,
 } from "lucide-react";
-import { EDITORIAL_IMAGES } from "../../config/assets";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   createVideo,
@@ -56,7 +55,7 @@ interface VideoFormState {
   isPublished: boolean;
 }
 
-const DEFAULT_THUMBNAIL = EDITORIAL_IMAGES.province;
+const DEFAULT_THUMBNAIL = "";
 
 function toDateInputValue(iso: string): string {
   if (!iso) return new Date().toISOString().slice(0, 10);

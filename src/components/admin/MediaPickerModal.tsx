@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { addMediaMeta } from '../../store/cmsSlice';
 import { adminApi } from '../../services/apiClient';
-import { BUILTIN_EDITORIAL_ASSETS, useResolvedMediaUrl } from '../../config/assets';
+import { useResolvedMediaUrl } from '../../config/assets';
 import { EDITORIAL_EASE, MOTION_TIMING } from '../../utils/motionConfig';
 
 function MediaTile({
@@ -174,7 +174,7 @@ export function MediaPickerModal({
                 <p className="text-xs font-semibold text-[#F4750E]">{error}</p>
               )}
 
-              {mediaMeta.length > 0 && (
+              {mediaMeta.length > 0 ? (
                 <div>
                   <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#777777]">
                     Uploaded Media Library ({mediaMeta.length})
@@ -194,27 +194,11 @@ export function MediaPickerModal({
                     ))}
                   </div>
                 </div>
-              )}
-
-              <div>
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#777777]">
-                  Editorial Library Photographs
-                </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {BUILTIN_EDITORIAL_ASSETS.map((asset) => (
-                    <MediaTile
-                      key={asset.path}
-                      reference={asset.path}
-                      label={asset.label}
-                      selected={selectedRef === asset.path}
-                      onSelect={() => {
-                        setSelectedRef(asset.path);
-                        setSelectedAlt(asset.label);
-                      }}
-                    />
-                  ))}
+              ) : (
+                <div className="border border-[#E5E5E5] bg-[#FAFAFA] p-6 text-center text-xs text-[#666666]">
+                  No images in the Media Library yet. Upload an image above to use it in articles.
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="flex items-center justify-end gap-2.5 border-t border-[#E5E5E5] px-5 py-3.5">

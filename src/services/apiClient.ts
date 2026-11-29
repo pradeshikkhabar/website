@@ -2,6 +2,8 @@ import type {
   AdminProfileSettings,
   AuthorRecord,
   CategoryRecord,
+  EnquiryRecord,
+  EnquiryStatus,
   MediaMetaRecord,
   PortalBackupBundle,
   VideoRecord,
@@ -135,6 +137,21 @@ export const publicApi = {
   getCategories() {
     return apiFetch<{ items: CategoryRecord[] }>("/api/categories");
   },
+  submitEnquiry(payload: {
+    name: string;
+    email: string;
+    department: string;
+    subject: string;
+    message: string;
+  }) {
+    return apiFetch<{ enquiry: EnquiryRecord; message: string }>(
+      "/api/enquiries",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      },
+    );
+  },
 };
 
 export const adminApi = {
@@ -252,6 +269,47 @@ export const adminApi = {
   deleteAuthor(id: string) {
     return apiFetch<{ message: string; id: string }>(
       `/api/admin/authors/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+    );
+  },
+
+  // Enquiries
+  listEnquiries(status?: string, q?: string) {
+    const params = new URLSearchParams();
+    if (status && status !== "all") params.set("status", status);
+    if (q) params.set("q", q);
+    const qs = params.toString();
+    return apiFetch<{ items: EnquiryRecord[] }>(
+      `/api/admin/enquiries${qs ? `?${qs}` : ""}`,
+    );
+  },
+  createEnquiry(enquiry: Partial<EnquiryRecord>) {
+    return apiFetch<{ enquiry: EnquiryRecord }>("/api/admin/enquiries", {
+      method: "POST",
+      body: JSON.stringify(enquiry),
+    });
+  },
+  updateEnquiry(id: string, enquiry: Partial<EnquiryRecord>) {
+    return apiFetch<{ enquiry: EnquiryRecord }>(
+      `/api/admin/enquiries/${encodeURIComponent(id)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(enquiry),
+      },
+    );
+  },
+  updateEnquiryStatus(id: string, status: EnquiryStatus) {
+    return apiFetch<{ enquiry: EnquiryRecord }>(
+      `/api/admin/enquiries/${encodeURIComponent(id)}/status`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      },
+    );
+  },
+  deleteEnquiry(id: string) {
+    return apiFetch<{ deleted: boolean; id: string }>(
+      `/api/admin/enquiries/${encodeURIComponent(id)}`,
       { method: "DELETE" },
     );
   },

@@ -46,6 +46,21 @@ export interface MediaMetaRecord {
   reference: string; // e.g., "https://api.pradeshikkhabar.com/media/..."
 }
 
+export type EnquiryStatus = 'new' | 'in_progress' | 'resolved' | 'archived';
+
+export interface EnquiryRecord {
+  id: string;
+  name: string;
+  email: string;
+  department: string;
+  subject: string;
+  message: string;
+  status: EnquiryStatus;
+  adminNotes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface WebsiteSettings {
   general: {
     siteName: string;

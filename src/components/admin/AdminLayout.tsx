@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -77,6 +78,12 @@ const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     nepaliLabel: "मिडिया",
     path: "/admin/media",
     icon: ImageIcon,
+  },
+  {
+    label: "Enquiries",
+    nepaliLabel: "सोधपुछ",
+    path: "/admin/enquiries",
+    icon: MessageSquare,
   },
   {
     label: "Settings",
@@ -154,6 +161,15 @@ function resolveAdminRouteMeta(pathname: string): RouteMeta {
       breadcrumbs: [
         { label: "Admin", to: "/admin" },
         { label: "Media Library" },
+      ],
+    };
+  }
+  if (pathname === "/admin/enquiries") {
+    return {
+      title: "Enquiries & Messages",
+      breadcrumbs: [
+        { label: "Admin", to: "/admin" },
+        { label: "Enquiries" },
       ],
     };
   }

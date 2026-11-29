@@ -87,6 +87,11 @@ const AdminMediaPage = lazyWithRetry(() =>
     default: m.AdminMediaPage,
   })),
 );
+const AdminEnquiriesPage = lazyWithRetry(() =>
+  import("./pages/admin/AdminEnquiriesPage").then((m) => ({
+    default: m.AdminEnquiriesPage,
+  })),
+);
 const AdminSettingsPage = lazyWithRetry(() =>
   import("./pages/admin/AdminSettingsPage").then((m) => ({
     default: m.AdminSettingsPage,
@@ -202,6 +207,7 @@ export default function App() {
                     <Route path="videos" element={<AdminVideosPage />} />
                     <Route path="authors" element={<AdminAuthorsPage />} />
                     <Route path="media" element={<AdminMediaPage />} />
+                    <Route path="enquiries" element={<AdminEnquiriesPage />} />
                     <Route path="settings" element={<AdminSettingsPage />} />
                     <Route path="profile" element={<AdminProfilePage />} />
                   </Route>

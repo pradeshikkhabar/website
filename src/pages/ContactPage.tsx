@@ -2,6 +2,8 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Info, Mail, MapPin, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BRAND } from '../config/brand';
+import { publicApi } from '../services/apiClient';
+import { extractErrorMessage } from '../utils/errorUtils';
 import {
   buildAbsoluteRouteUrl,
   buildBreadcrumbSchema,
@@ -67,6 +69,8 @@ export function ContactPage() {
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState(false);
 
   const contactStructuredData = useMemo(
@@ -123,15 +127,41 @@ export function ContactPage() {
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
+    setSubmitError(null);
     if (Object.keys(validationErrors).length > 0) {
       setSubmittedNotice(false);
       return;
     }
-    setSubmittedNotice(true);
+
+    setSubmitting(true);
+    try {
+      await publicApi.submitEnquiry({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        department: form.department,
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+      });
+      setSubmittedNotice(true);
+      setForm({
+        name: '',
+        email: '',
+        department: 'editorial',
+        subject: '',
+        message: '',
+      });
+    } catch (err) {
+      setSubmittedNotice(false);
+      setSubmitError(
+        extractErrorMessage(err, 'सन्देश पठाउन समस्या भयो। कृपया पुनः प्रयास गर्नुहोस्।'),
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const selectedDepartmentLabel =
@@ -360,34 +390,42 @@ export function ContactPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] disabled:opacity-60 cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>सन्देश पठाउनुहोस्</span>
+                  <span>{submitting ? 'पठाउँदैछ...' : 'सन्देश पठाउनुहोस्'}</span>
                 </button>
               </div>
             </form>
 
+            {submitError && (
+              <div
+                role="alert"
+                className="mt-6 border border-[#F4750E] bg-[#FFF7ED] p-4 text-sm text-[#061B38]"
+              >
+                <p className="font-semibold text-[#D45F00]">{submitError}</p>
+              </div>
+            )}
+
             {submittedNotice && (
               <div
                 role="status"
-                className="mt-6 border border-[#061B38] bg-[#F5F6F7] p-5 text-sm text-[#061B38]"
+                className="mt-6 border border-[#16A34A] bg-[#F0FDF4] p-5 text-sm text-[#061B38]"
               >
-                <p className="font-bold">तपाईँको सन्देश पठाउन तयार छ।</p>
-                <p className="mt-1.5 text-[#444444] leading-relaxed">
-                  कृपया तलको बटन थिचेर तपाईँको इमेल एपमार्फत सिधै{' '}
-                  <span className="font-[family-name:var(--font-english)] font-semibold">
-                    {BRAND.email}
-                  </span>{' '}
-                  मा पठाउनुहोस्।
+                <p className="font-bold text-[#15803D]">
+                  धन्यवाद! तपाईँको सन्देश सफलतापूर्वक दर्ता भएको छ।
                 </p>
-                <a
-                  href={mailtoHref}
-                  className="mt-4 inline-flex min-h-[40px] items-center gap-2 bg-[#061B38] px-4 text-xs font-semibold text-white hover:bg-[#F4750E] transition-colors"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>इमेल एपबाट पठाउनुहोस्</span>
-                </a>
+                <p className="mt-1.5 text-[#444444] leading-relaxed">
+                  हाम्रो सम्पादकीय वा सम्बन्धित टोलीले छिट्टै तपाईँलाई जवाफ पठाउनेछ। आवश्यक परेमा सिधै{' '}
+                  <a
+                    href={mailtoHref}
+                    className="font-[family-name:var(--font-english)] font-semibold text-[#F4750E] hover:underline"
+                  >
+                    {BRAND.email}
+                  </a>{' '}
+                  मा पनि सम्पर्क गर्न सक्नुहुन्छ।
+                </p>
               </div>
             )}
           </div>

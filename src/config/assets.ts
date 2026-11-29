@@ -63,14 +63,18 @@ const LEGACY_ASSET_PATH_MAP: Record<string, string> = {
 };
 
 const KNOWN_PUBLIC_FILES = new Set([
-  "favicon.svg",
-  "logo.svg",
-  "logo-horizontal.svg",
-  "logo-icon.svg",
-  "logo-white.svg",
+  "favicon.png",
+  "logo.jpg",
+  "logo-icon.png",
   "robots.txt",
   "sitemap.xml",
   "site.webmanifest",
+]);
+
+const LEGACY_LOGO_FILES = new Set([
+  "logo.svg",
+  "logo-horizontal.svg",
+  "logo-white.svg",
 ]);
 
 /**
@@ -110,6 +114,15 @@ export function resolveAssetUrl(src: string | undefined): string {
   }
 
   const withoutLeadingSlash = trimmed.replace(/^\/+/, "");
+  if (LEGACY_LOGO_FILES.has(withoutLeadingSlash)) {
+    return withBasePath("logo.jpg");
+  }
+  if (withoutLeadingSlash === "logo-icon.svg") {
+    return withBasePath("logo-icon.png");
+  }
+  if (withoutLeadingSlash === "favicon.svg") {
+    return withBasePath("favicon.png");
+  }
   if (KNOWN_PUBLIC_FILES.has(withoutLeadingSlash)) {
     return withBasePath(withoutLeadingSlash);
   }

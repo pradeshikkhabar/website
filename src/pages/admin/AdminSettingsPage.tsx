@@ -649,15 +649,13 @@ export function AdminSettingsPage() {
 
                   <div className="lg:col-span-7 border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-3">
                     <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-wider text-[#555555]">
-                      Public SVG Assets
+                      Public Brand Logo Assets
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {[
-                        { label: 'logo.svg', href: BRAND.logos.primary, dark: false },
-                        { label: 'logo-horizontal.svg', href: BRAND.logos.horizontal, dark: false },
-                        { label: 'logo-white.svg', href: BRAND.logos.white, dark: true },
-                        { label: 'logo-icon.svg', href: BRAND.logos.icon, dark: false },
-                        { label: 'favicon.svg', href: BRAND.logos.favicon, dark: false },
+                        { label: 'logo.jpg', href: BRAND.logos.primary, dark: false },
+                        { label: 'logo-icon.png', href: BRAND.logos.icon, dark: false },
+                        { label: 'favicon.png', href: BRAND.logos.favicon, dark: false },
                       ].map((asset) => (
                         <a
                           key={asset.label}

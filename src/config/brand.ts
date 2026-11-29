@@ -21,11 +21,11 @@ export const BRAND = {
     neutral: "#F3F4F6",
   },
   logos: {
-    primary: withBasePath("logo.svg"),
-    horizontal: withBasePath("logo-horizontal.svg"),
-    icon: withBasePath("logo-icon.svg"),
-    white: withBasePath("logo-white.svg"),
-    favicon: withBasePath("favicon.svg"),
+    primary: withBasePath("logo.jpg"),
+    horizontal: withBasePath("logo.jpg"),
+    icon: withBasePath("logo-icon.png"),
+    white: withBasePath("logo.jpg"),
+    favicon: withBasePath("favicon.png"),
   },
 } as const;
 

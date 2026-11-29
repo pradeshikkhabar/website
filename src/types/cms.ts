@@ -70,8 +70,9 @@ export interface WebsiteSettings {
   };
   social: {
     facebook: string;
-    youtube: string;
     instagram: string;
+    youtube: string;
+    twitter: string;
   };
   footer: {
     companyDescription: string;

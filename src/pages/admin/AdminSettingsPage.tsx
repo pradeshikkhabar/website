@@ -98,9 +98,10 @@ export function AdminSettingsPage() {
     e.preventDefault();
 
     const socialUrls = [
-      draft.social.facebook,
-      draft.social.youtube,
-      draft.social.instagram,
+      draft.social.facebook || '',
+      draft.social.instagram || '',
+      draft.social.youtube || '',
+      draft.social.twitter || '',
     ];
     for (const url of socialUrls) {
       if (url.trim() && !isSafeUrl(url, false)) {
@@ -855,6 +856,23 @@ export function AdminSettingsPage() {
                     }))
                   }
                   placeholder="https://instagram.com/pradeshikkhabar"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1.5">
+                  Twitter / X Profile URL
+                </label>
+                <input
+                  type="url"
+                  value={draft.social.twitter ?? ''}
+                  onChange={(e) =>
+                    setDraft((d) => ({
+                      ...d,
+                      social: { ...d.social, twitter: e.target.value },
+                    }))
+                  }
+                  placeholder="https://x.com/pradeshikkhabar"
                   className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>

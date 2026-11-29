@@ -89,8 +89,9 @@ export function HomePage() {
       location: settings.general.location || BRAND.location,
       sameAs: [
         settings.social.facebook,
-        settings.social.youtube,
         settings.social.instagram,
+        settings.social.youtube,
+        settings.social.twitter,
       ],
     });
     const websiteSchema: Record<string, unknown> = {

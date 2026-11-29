@@ -47,8 +47,9 @@ const DEFAULT_SETTINGS: WebsiteSettings = {
   },
   social: {
     facebook: '',
-    youtube: '',
     instagram: '',
+    youtube: '',
+    twitter: '',
   },
   footer: {
     companyDescription: BRAND.positioningNepali,

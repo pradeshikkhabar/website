@@ -11,7 +11,10 @@ export function Footer() {
 
   const activeCategories = categories.filter((c) => c.isActive);
   const hasSocialLinks = Boolean(
-    settings.social.facebook || settings.social.youtube || settings.social.instagram
+    settings.social.facebook ||
+      settings.social.instagram ||
+      settings.social.youtube ||
+      settings.social.twitter
   );
 
   return (
@@ -59,6 +62,16 @@ export function Footer() {
                     Facebook
                   </a>
                 )}
+                {settings.social.instagram && (
+                  <a
+                    href={settings.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white hover:underline"
+                  >
+                    Instagram
+                  </a>
+                )}
                 {settings.social.youtube && (
                   <a
                     href={settings.social.youtube}
@@ -69,14 +82,14 @@ export function Footer() {
                     YouTube
                   </a>
                 )}
-                {settings.social.instagram && (
+                {settings.social.twitter && (
                   <a
-                    href={settings.social.instagram}
+                    href={settings.social.twitter}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-white hover:underline"
                   >
-                    Instagram
+                    Twitter / X
                   </a>
                 )}
               </div>

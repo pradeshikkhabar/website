@@ -338,6 +338,19 @@ export function AdminDashboardPage() {
                   formatDate(article.updatedAt || article.publishedAt),
               },
               {
+                id: "views",
+                header: "Views",
+                sortValue: (a) => a.views || 0,
+                cellClassName:
+                  "whitespace-nowrap font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] tabular-nums",
+                cell: (article) => (
+                  <span className="inline-flex items-center gap-1">
+                    <Eye className="h-3.5 w-3.5 text-[#777777]" aria-hidden="true" />
+                    <span>{(article.views || 0).toLocaleString("en-US")}</span>
+                  </span>
+                ),
+              },
+              {
                 id: "status",
                 header: "Status",
                 sortValue: (a) =>

@@ -83,6 +83,13 @@ export const newsApi = createApi({
       },
       providesTags: ["Videos"],
     }),
+
+    recordArticleView: builder.mutation<{ views: number }, string>({
+      query: (slug) => ({
+        url: `/api/news/article/${encodeURIComponent(slug)}/view`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
@@ -95,4 +102,5 @@ export const {
   useGetArticleBySlugQuery,
   useSearchNewsQuery,
   useGetVideoNewsQuery,
+  useRecordArticleViewMutation,
 } = newsApi;

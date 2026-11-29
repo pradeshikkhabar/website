@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Check,
   Clock,
+  Eye,
   ExternalLink,
   Film,
   Link2,
@@ -15,7 +16,10 @@ import { Link, useParams } from 'react-router-dom';
 import { resolveAssetUrl, toAbsoluteAssetUrl, useResolvedMediaUrl } from '../config/assets';
 import { BRAND } from '../config/brand';
 import { CATEGORY_MAP } from '../config/categories';
-import { useGetArticleBySlugQuery } from '../services/newsApi';
+import {
+  useGetArticleBySlugQuery,
+  useRecordArticleViewMutation,
+} from '../services/newsApi';
 import { incrementArticleViews } from '../store/cmsSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { setArticleFontScale, type ArticleFontScale } from '../store/uiSlice';
@@ -106,8 +110,11 @@ export function ArticlePage() {
   const authors = useAppSelector((state) => state.cms.authors);
   const settings = useAppSelector((state) => state.cms.settings);
   const [copied, setCopied] = useState(false);
+  const [recordedViews, setRecordedViews] = useState<{ slug: string; views: number } | null>(null);
   const viewedSlugRef = useRef<string | null>(null);
   const richBodyRef = useRef<HTMLDivElement>(null);
+
+  const [recordArticleView] = useRecordArticleViewMutation();
 
   const { data, isLoading, isError, refetch } = useGetArticleBySlugQuery(slug, {
     skip: !slug,
@@ -123,8 +130,16 @@ export function ArticlePage() {
     if (article?.slug && viewedSlugRef.current !== article.slug) {
       viewedSlugRef.current = article.slug;
       dispatch(incrementArticleViews(article.slug));
+      recordArticleView(article.slug)
+        .unwrap()
+        .then((res) => {
+          setRecordedViews({ slug: article.slug, views: res.views });
+        })
+        .catch(() => {
+          // Keep fetched/optimistic count if view tracking fails
+        });
     }
-  }, [article?.slug, dispatch]);
+  }, [article?.slug, dispatch, recordArticleView]);
 
   const category = useMemo(() => {
     if (!article) return undefined;
@@ -306,6 +321,10 @@ export function ArticlePage() {
   }
 
   const readMinutes = estimateNepaliReadingMinutes(article.content);
+  const displayedViews =
+    recordedViews && recordedViews.slug === article.slug
+      ? recordedViews.views
+      : (article.views ?? 0);
   const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
   const encodedUrl = encodeURIComponent(currentUrl);
   const encodedTitle = encodeURIComponent(article.title);
@@ -381,6 +400,13 @@ export function ArticlePage() {
                   <span className="inline-flex items-center gap-1 text-[#777777] tabular-nums">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{toNepaliDigits(readMinutes)} मिनेट पढाइ</span>
+                  </span>
+                  <span className="text-[#CCCCCC]" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[#777777] tabular-nums">
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{toNepaliDigits(displayedViews.toLocaleString('en-US'))} पटक पढिएको</span>
                   </span>
                 </div>
 

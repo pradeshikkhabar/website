@@ -6,6 +6,12 @@ const ALLOWED_TAGS = new Set([
   'EM',
   'I',
   'U',
+  'S',
+  'STRIKE',
+  'DEL',
+  'SUB',
+  'SUP',
+  'HR',
   'H2',
   'H3',
   'H4',
@@ -20,6 +26,52 @@ const ALLOWED_TAGS = new Set([
 ]);
 
 const ALLOWED_ALIGNMENTS = new Set(['left', 'center', 'right', 'justify']);
+
+const LEGACY_FONT_SIZE_MAP: Record<string, string> = {
+  '1': '12px',
+  '2': '14px',
+  '3': '16px',
+  '4': '18px',
+  '5': '22px',
+  '6': '26px',
+  '7': '32px',
+};
+
+function sanitizeCssColor(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const val = raw.trim();
+  if (/^#[0-9a-fA-F]{3,6}$/.test(val)) return val;
+  if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/.test(val)) {
+    return val;
+  }
+  if (val === 'transparent') return val;
+  return null;
+}
+
+function sanitizeCssFontSize(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const val = raw.trim().toLowerCase();
+  const pxMatch = val.match(/^(\d+(?:\.\d+)?)px$/);
+  if (pxMatch) {
+    const num = Number(pxMatch[1]);
+    if (num >= 10 && num <= 48) return `${num}px`;
+  }
+  const remMatch = val.match(/^(\d+(?:\.\d+)?)(rem|em)$/);
+  if (remMatch) {
+    const num = Number(remMatch[1]);
+    if (num >= 0.75 && num <= 3) return `${num}${remMatch[2]}`;
+  }
+  return null;
+}
+
+function sanitizeCssFontFamily(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const val = raw.trim();
+  if (val.length > 0 && val.length <= 120 && /^[a-zA-Z0-9\s,'"-]+$/.test(val)) {
+    return val;
+  }
+  return null;
+}
 
 export function isSafeUrl(url: string, _unused = false): boolean {
   const trimmed = url.trim();
@@ -68,10 +120,38 @@ export function sanitizeEditorialHtml(rawHtml: string): string {
     const targetTag = ALLOWED_TAGS.has(tagName) ? tagName.toLowerCase() : 'span';
     const cleanEl = document.createElement(targetTag);
 
-    // Preserve safe text alignment only
+    // Preserve safe inline editorial styles (alignment, color, background, font size, font family)
     const textAlign = element.style?.textAlign?.toLowerCase();
     if (textAlign && ALLOWED_ALIGNMENTS.has(textAlign)) {
       cleanEl.style.textAlign = textAlign;
+    }
+
+    const safeColor = sanitizeCssColor(
+      element.style?.color || (tagName === 'FONT' ? element.getAttribute('color') ?? undefined : undefined)
+    );
+    if (safeColor) {
+      cleanEl.style.color = safeColor;
+    }
+
+    const safeBg = sanitizeCssColor(element.style?.backgroundColor);
+    if (safeBg) {
+      cleanEl.style.backgroundColor = safeBg;
+    }
+
+    const legacyFontSize =
+      tagName === 'FONT'
+        ? LEGACY_FONT_SIZE_MAP[element.getAttribute('size') ?? '']
+        : undefined;
+    const safeFontSize = sanitizeCssFontSize(element.style?.fontSize || legacyFontSize);
+    if (safeFontSize) {
+      cleanEl.style.fontSize = safeFontSize;
+    }
+
+    const safeFontFamily = sanitizeCssFontFamily(
+      element.style?.fontFamily || (tagName === 'FONT' ? element.getAttribute('face') ?? undefined : undefined)
+    );
+    if (safeFontFamily) {
+      cleanEl.style.fontFamily = safeFontFamily;
     }
 
     if (targetTag === 'a') {

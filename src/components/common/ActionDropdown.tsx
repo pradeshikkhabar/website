@@ -106,14 +106,14 @@ const COLOR_STYLES: Record<
   { item: string; icon: string; badge: string }
 > = {
   default: {
-    item: "text-[#202124] hover:bg-[#F5F6F7] focus-visible:bg-[#F5F6F7]",
+    item: "text-[#061B38] hover:bg-[#F5F6F7] focus-visible:bg-[#F5F6F7]",
     icon: "text-[#555555]",
     badge: "text-[#666666] bg-[#F5F6F7]",
   },
   primary: {
-    item: "text-[#C62828] hover:bg-[#FEF2F2] focus-visible:bg-[#FEF2F2]",
-    icon: "text-[#C62828]",
-    badge: "text-[#C62828] bg-[#FEF2F2]",
+    item: "text-[#F4750E] hover:bg-[#FEF2F2] focus-visible:bg-[#FEF2F2]",
+    icon: "text-[#F4750E]",
+    badge: "text-[#F4750E] bg-[#FEF2F2]",
   },
   success: {
     item: "text-[#15803D] hover:bg-[#F0FDF4] focus-visible:bg-[#F0FDF4]",
@@ -126,9 +126,9 @@ const COLOR_STYLES: Record<
     badge: "text-[#B45309] bg-[#FFFBEB]",
   },
   danger: {
-    item: "text-[#C62828] hover:bg-[#FEF2F2] focus-visible:bg-[#FEF2F2]",
-    icon: "text-[#C62828]",
-    badge: "text-[#C62828] bg-[#FEF2F2]",
+    item: "text-[#F4750E] hover:bg-[#FEF2F2] focus-visible:bg-[#FEF2F2]",
+    icon: "text-[#F4750E]",
+    badge: "text-[#F4750E] bg-[#FEF2F2]",
   },
   info: {
     item: "text-[#1D4ED8] hover:bg-[#EFF6FF] focus-visible:bg-[#EFF6FF]",
@@ -136,7 +136,7 @@ const COLOR_STYLES: Record<
     badge: "text-[#1D4ED8] bg-[#EFF6FF]",
   },
   muted: {
-    item: "text-[#555555] hover:bg-[#F5F6F7] hover:text-[#202124] focus-visible:bg-[#F5F6F7]",
+    item: "text-[#555555] hover:bg-[#F5F6F7] hover:text-[#061B38] focus-visible:bg-[#F5F6F7]",
     icon: "text-[#777777]",
     badge: "text-[#666666] bg-[#F5F6F7]",
   },
@@ -455,26 +455,26 @@ export function ActionDropdown({
 
   const triggerStyleClasses = (() => {
     const base =
-      "inline-flex items-center justify-center font-[family-name:var(--font-english)] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C62828] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer";
+      "inline-flex items-center justify-center font-[family-name:var(--font-english)] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F4750E] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer";
 
     const sizing = triggerLabel
       ? TRIGGER_SIZE_CLASSES.labeled[size]
       : TRIGGER_SIZE_CLASSES.icon[size];
 
     if (resolvedVariant === "solid") {
-      return `${base} ${sizing} bg-[#202124] text-white hover:bg-[#C62828] ${
-        open ? "bg-[#C62828]" : ""
+      return `${base} ${sizing} bg-[#061B38] text-white hover:bg-[#F4750E] ${
+        open ? "bg-[#F4750E]" : ""
       }`;
     }
     if (resolvedVariant === "ghost") {
-      return `${base} ${sizing} text-[#555555] hover:bg-[#F5F6F7] hover:text-[#202124] ${
-        open ? "bg-[#F5F6F7] text-[#202124]" : ""
+      return `${base} ${sizing} text-[#555555] hover:bg-[#F5F6F7] hover:text-[#061B38] ${
+        open ? "bg-[#F5F6F7] text-[#061B38]" : ""
       }`;
     }
-    return `${base} ${sizing} border bg-white text-[#202124] ${
+    return `${base} ${sizing} border bg-white text-[#061B38] ${
       open
-        ? "border-[#C62828] text-[#C62828] bg-[#FEF2F2]/40"
-        : "border-[#E5E5E5] hover:border-[#202124]"
+        ? "border-[#F4750E] text-[#F4750E] bg-[#FEF2F2]/40"
+        : "border-[#E5E5E5] hover:border-[#061B38]"
     }`;
   })();
 

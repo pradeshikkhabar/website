@@ -55,10 +55,10 @@ export function BreakingTickerSkeleton() {
     <div
       aria-busy="true"
       aria-label="ब्रेकिङ न्युज लोड हुँदैछ"
-      className="border-b border-[#E5E5E5] bg-[#202124]"
+      className="border-b border-[#E5E5E5] bg-[#061B38]"
     >
       <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-4 sm:px-6 py-2 animate-pulse">
-        <span className="h-5 w-14 shrink-0 bg-[#C62828]/80" />
+        <span className="h-5 w-14 shrink-0 bg-[#F4750E]/80" />
         <div className="h-4 flex-1 max-w-xl bg-white/15" />
       </div>
     </div>
@@ -187,17 +187,17 @@ export function ErrorNotice({
       role="alert"
       className="border border-[#E5E5E5] bg-[#F5F6F7] p-6 text-center"
     >
-      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center text-[#C62828]">
+      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center text-[#F4750E]">
         <AlertCircle className="h-6 w-6" aria-hidden="true" />
       </div>
-      <p className="text-sm sm:text-base font-medium text-[#202124]">
+      <p className="text-sm sm:text-base font-medium text-[#061B38]">
         {message}
       </p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-2 bg-[#202124] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#C62828] cursor-pointer"
+          className="mt-4 inline-flex items-center gap-2 bg-[#061B38] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#F4750E] cursor-pointer"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
           <span>पुनः प्रयास गर्नुहोस्</span>
@@ -216,7 +216,7 @@ export function EmptyNotice({
 }) {
   return (
     <div className="border border-[#E5E5E5] bg-[#F5F6F7] px-6 py-10 text-center">
-      <h3 className="text-lg font-bold text-[#202124]">{title}</h3>
+      <h3 className="text-lg font-bold text-[#061B38]">{title}</h3>
       {description && (
         <p className="mx-auto mt-2 max-w-xl text-sm text-[#777777] leading-relaxed">
           {description}

@@ -14,10 +14,10 @@ export function NotFoundPage() {
   return (
     <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-2xl border border-[#E5E5E5] bg-[#F5F6F7] p-8 sm:p-12 text-center">
-        <p className="font-[family-name:var(--font-english)] text-5xl font-extrabold text-[#C62828] tabular-nums">
+        <p className="font-[family-name:var(--font-english)] text-5xl font-extrabold text-[#F4750E] tabular-nums">
           404
         </p>
-        <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#202124]">
+        <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#061B38]">
           तपाईँले खोज्नुभएको पृष्ठ फेला परेन
         </h1>
         <p className="mt-3 text-sm sm:text-base text-[#555555] leading-relaxed">
@@ -28,14 +28,14 @@ export function NotFoundPage() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center gap-2 bg-[#C62828] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[44px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>गृहपृष्ठमा जानुहोस्</span>
           </Link>
           <Link
             to="/search"
-            className="inline-flex min-h-[44px] items-center gap-2 border border-[#202124] bg-white px-6 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#202124] hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 border border-[#061B38] bg-white px-6 text-sm font-semibold text-[#061B38] transition-colors hover:bg-[#061B38] hover:text-white"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             <span>समाचार खोज्नुहोस्</span>
@@ -49,7 +49,7 @@ export function NotFoundPage() {
               <Link
                 key={category.slug}
                 to={`/category/${category.slug}`}
-                className="font-medium text-[#202124] hover:text-[#C62828] hover:underline"
+                className="font-medium text-[#061B38] hover:text-[#F4750E] hover:underline"
               >
                 {category.nepaliName}
               </Link>

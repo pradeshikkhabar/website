@@ -22,15 +22,15 @@ export function SectionHeader({
     <div
       className={`mb-6 flex items-baseline justify-between gap-4 border-t-2 pt-3 pb-2.5 border-b ${
         dark
-          ? "border-t-[#C62828] border-b-white/15"
-          : "border-t-[#202124] border-b-[#E5E5E5]"
+          ? "border-t-[#F4750E] border-b-white/15"
+          : "border-t-[#061B38] border-b-[#E5E5E5]"
       }`}
     >
       <div className="flex items-baseline gap-3 min-w-0">
         <h2
           id={id}
           className={`text-xl sm:text-2xl font-bold tracking-tight ${
-            dark ? "text-white" : "text-[#202124]"
+            dark ? "text-white" : "text-[#061B38]"
           }`}
         >
           {title}
@@ -52,7 +52,7 @@ export function SectionHeader({
           className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
             dark
               ? "text-neutral-200 hover:text-white"
-              : "text-[#C62828] hover:text-[#202124]"
+              : "text-[#F4750E] hover:text-[#061B38]"
           }`}
         >
           <span>{linkLabel}</span>

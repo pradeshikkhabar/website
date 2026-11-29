@@ -140,7 +140,7 @@ export function VideosPage() {
 
   return (
     <div className="bg-white">
-      <section className="border-b border-[#E5E5E5] bg-[#202124] text-white">
+      <section className="border-b border-[#E5E5E5] bg-[#061B38] text-white">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-9 sm:py-11">
           <nav aria-label="ब्रेडक्रम्ब" className="mb-3 flex items-center gap-2 text-xs text-neutral-400">
             <Link to="/" className="hover:text-white">
@@ -170,7 +170,7 @@ export function VideosPage() {
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
             <p className="text-sm text-[#555555] tabular-nums">
               कुल{' '}
-              <strong className="font-bold text-[#202124]">
+              <strong className="font-bold text-[#061B38]">
                 {toNepaliDigits(filteredVideos.length)}
               </strong>{' '}
               भिडियो रिपोर्ट
@@ -212,7 +212,7 @@ export function VideosPage() {
                     setSelectedCategory('all');
                     setSortBy('latest');
                   }}
-                  className="inline-flex h-10 items-center gap-1.5 border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#444444] hover:border-[#202124] hover:text-[#202124] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-1.5 border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#444444] hover:border-[#061B38] hover:text-[#061B38] cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>रिसेट</span>
@@ -245,7 +245,7 @@ export function VideosPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('all')}
-                  className="min-h-[40px] border border-[#202124] bg-white px-5 text-xs font-semibold text-[#202124] hover:bg-[#202124] hover:text-white transition-colors cursor-pointer"
+                  className="min-h-[40px] border border-[#061B38] bg-white px-5 text-xs font-semibold text-[#061B38] hover:bg-[#061B38] hover:text-white transition-colors cursor-pointer"
                 >
                   सबै भिडियो हेर्नुहोस्
                 </button>

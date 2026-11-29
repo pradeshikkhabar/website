@@ -295,11 +295,11 @@ export function AdminVideosPage() {
       {/* Supported video link note */}
       <div className="flex items-start gap-3 border border-[#E5E5E5] bg-[#F5F6F7] px-4 py-3 text-xs text-[#444444]">
         <Video
-          className="h-4 w-4 shrink-0 text-[#C62828] mt-0.5"
+          className="h-4 w-4 shrink-0 text-[#F4750E] mt-0.5"
           aria-hidden="true"
         />
         <p className="leading-relaxed">
-          <strong className="font-semibold text-[#202124]">
+          <strong className="font-semibold text-[#061B38]">
             Supported Video Sources:
           </strong>{" "}
           Paste a public YouTube, Vimeo, or direct MP4/WebM URL to embed and
@@ -323,14 +323,14 @@ export function AdminVideosPage() {
             <button
               type="button"
               onClick={handleCloseForm}
-              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               form="video-editor-form"
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>{form.id ? "Update Video" : "Save Video"}</span>
@@ -346,7 +346,7 @@ export function AdminVideosPage() {
           {formError && (
             <div
               role="alert"
-              className="lg:col-span-12 border border-[#C62828] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#C62828]"
+              className="lg:col-span-12 border border-[#F4750E] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#F4750E]"
             >
               {formError}
             </div>
@@ -370,7 +370,7 @@ export function AdminVideosPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="भिडियोको शीर्षक लेख्नुहोस्..."
-                className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -390,7 +390,7 @@ export function AdminVideosPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="https://www.youtube.com/watch?v=... or https://vimeo.com/..."
-                className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -409,7 +409,7 @@ export function AdminVideosPage() {
                   setForm((f) => ({ ...f, description: e.target.value }))
                 }
                 placeholder="भिडियो रिपोर्टको संक्षिप्त विवरण..."
-                className="w-full border border-[#CCCCCC] bg-white p-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full border border-[#CCCCCC] bg-white p-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -451,7 +451,7 @@ export function AdminVideosPage() {
                   onChange={(e) =>
                     setForm((f) => ({ ...f, publishedAt: e.target.value }))
                   }
-                  className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#202124] tabular-nums focus:border-[#C62828] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#061B38] tabular-nums focus:border-[#F4750E] focus:outline-none"
                 />
               </div>
 
@@ -470,19 +470,19 @@ export function AdminVideosPage() {
                     setForm((f) => ({ ...f, duration: e.target.value }))
                   }
                   placeholder="04:30"
-                  className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#202124] tabular-nums focus:border-[#C62828] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] bg-white px-3 text-sm text-[#061B38] tabular-nums focus:border-[#F4750E] focus:outline-none"
                 />
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-2.5 pt-1 text-sm text-[#202124] cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 pt-1 text-sm text-[#061B38] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.isPublished}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, isPublished: e.target.checked }))
                 }
-                className="h-4 w-4 accent-[#C62828]"
+                className="h-4 w-4 accent-[#F4750E]"
               />
               <span className="font-medium">
                 Publish immediately on public Videos page
@@ -500,7 +500,7 @@ export function AdminVideosPage() {
                 <button
                   type="button"
                   onClick={() => setMediaOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C62828] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4750E] hover:underline cursor-pointer"
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Choose Image</span>
@@ -542,7 +542,7 @@ export function AdminVideosPage() {
                     href={formEmbedPreview.src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C62828] hover:underline break-all"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4750E] hover:underline break-all"
                   >
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                     <span>{formEmbedPreview.src}</span>
@@ -576,7 +576,7 @@ export function AdminVideosPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Video</span>
@@ -660,7 +660,7 @@ export function AdminVideosPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Video</span>
@@ -680,7 +680,7 @@ export function AdminVideosPage() {
                   aspectClass="aspect-video"
                 />
                 {video.duration && (
-                  <span className="absolute bottom-0.5 right-0.5 bg-[#202124]/90 px-1 text-[10px] font-semibold text-white tabular-nums">
+                  <span className="absolute bottom-0.5 right-0.5 bg-[#061B38]/90 px-1 text-[10px] font-semibold text-white tabular-nums">
                     {video.duration}
                   </span>
                 )}
@@ -694,7 +694,7 @@ export function AdminVideosPage() {
             sortValue: (v) => v.title,
             cell: (video) => (
               <div>
-                <p className="line-clamp-2 font-semibold text-[#202124] leading-snug">
+                <p className="line-clamp-2 font-semibold text-[#061B38] leading-snug">
                   {video.title}
                 </p>
                 <p className="mt-0.5 font-[family-name:var(--font-english)] text-[11px] text-[#777777] truncate max-w-[240px]">
@@ -708,7 +708,7 @@ export function AdminVideosPage() {
             header: "Category",
             sortValue: (v) => categoryNameMap.get(v.category) ?? v.category,
             cellClassName:
-              "whitespace-nowrap text-xs font-semibold text-[#C62828]",
+              "whitespace-nowrap text-xs font-semibold text-[#F4750E]",
             cell: (video) =>
               categoryNameMap.get(video.category) ?? video.category,
           },
@@ -754,7 +754,7 @@ export function AdminVideosPage() {
           return (
             <article
               className={`flex h-full flex-col border bg-white ${
-                selected ? "border-[#C62828]" : "border-[#E5E5E5]"
+                selected ? "border-[#F4750E]" : "border-[#E5E5E5]"
               }`}
             >
               <div className="relative">
@@ -769,11 +769,11 @@ export function AdminVideosPage() {
                     checked={selected}
                     onChange={toggleSelect}
                     aria-label={`Select ${video.title}`}
-                    className="h-3.5 w-3.5 accent-[#C62828]"
+                    className="h-3.5 w-3.5 accent-[#F4750E]"
                   />
                 </label>
                 {video.duration && (
-                  <span className="absolute bottom-2 right-2 bg-[#202124]/90 px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums">
+                  <span className="absolute bottom-2 right-2 bg-[#061B38]/90 px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums">
                     {video.duration}
                   </span>
                 )}
@@ -781,7 +781,7 @@ export function AdminVideosPage() {
                   type="button"
                   onClick={() => setPreviewVideo(video)}
                   aria-label={`Preview ${video.title}`}
-                  className="absolute left-2 bottom-2 inline-flex items-center gap-1 bg-[#C62828] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#A31F1F]"
+                  className="absolute left-2 bottom-2 inline-flex items-center gap-1 bg-[#F4750E] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#D45F00]"
                 >
                   <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                   <span>Preview</span>
@@ -790,7 +790,7 @@ export function AdminVideosPage() {
 
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                  <span className="text-[#C62828]">{catLabel}</span>
+                  <span className="text-[#F4750E]">{catLabel}</span>
                   <button
                     type="button"
                     onClick={() => dispatch(toggleVideoPublish(video.id))}
@@ -802,7 +802,7 @@ export function AdminVideosPage() {
                   </button>
                 </div>
 
-                <h3 className="mt-2 text-sm font-bold text-[#202124] leading-snug line-clamp-2">
+                <h3 className="mt-2 text-sm font-bold text-[#061B38] leading-snug line-clamp-2">
                   {video.title}
                 </h3>
 
@@ -823,10 +823,10 @@ export function AdminVideosPage() {
                   <button
                     type="button"
                     onClick={() => setPreviewVideo(video)}
-                    className="inline-flex flex-1 min-h-[34px] items-center justify-center gap-1.5 border border-[#E5E5E5] text-xs font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+                    className="inline-flex flex-1 min-h-[34px] items-center justify-center gap-1.5 border border-[#E5E5E5] text-xs font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
                   >
                     <Play
-                      className="h-3 w-3 fill-current text-[#C62828]"
+                      className="h-3 w-3 fill-current text-[#F4750E]"
                       aria-hidden="true"
                     />
                     <span>Preview</span>
@@ -873,7 +873,7 @@ export function AdminVideosPage() {
               />
             ) : activePreviewEmbed.type === "external" ? (
               <div className="border border-[#E5E5E5] bg-[#F5F6F7] p-6 text-center space-y-3">
-                <p className="text-sm text-[#202124]">
+                <p className="text-sm text-[#061B38]">
                   This video uses an external link that opens directly at its
                   source:
                 </p>
@@ -881,7 +881,7 @@ export function AdminVideosPage() {
                   href={activePreviewEmbed.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-[#C62828] px-4 py-2 text-xs font-semibold text-white hover:bg-[#A31F1F]"
+                  className="inline-flex items-center gap-1.5 bg-[#F4750E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D45F00]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   <span>Open External Video</span>
@@ -889,7 +889,7 @@ export function AdminVideosPage() {
               </div>
             ) : (
               <div className="border border-[#E5E5E5] bg-[#F5F6F7] p-6 text-center">
-                <p className="text-sm font-medium text-[#202124]">
+                <p className="text-sm font-medium text-[#061B38]">
                   No external video URL is attached to this entry yet.
                 </p>
                 <p className="mt-1 text-xs text-[#777777]">

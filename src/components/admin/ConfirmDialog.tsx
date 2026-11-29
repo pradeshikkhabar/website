@@ -51,14 +51,14 @@ export function ConfirmDialog({
               <div className="flex items-start gap-3">
                 <AlertTriangle
                   className={`h-5 w-5 shrink-0 mt-0.5 ${
-                    destructive ? 'text-[#C62828]' : 'text-[#202124]'
+                    destructive ? 'text-[#F4750E]' : 'text-[#061B38]'
                   }`}
                   aria-hidden="true"
                 />
                 <div>
                   <h2
                     id="confirm-dialog-title"
-                    className="text-base font-bold text-[#202124]"
+                    className="text-base font-bold text-[#061B38]"
                   >
                     {title}
                   </h2>
@@ -71,7 +71,7 @@ export function ConfirmDialog({
                 type="button"
                 onClick={onCancel}
                 aria-label="Close dialog"
-                className="p-1 text-[#777777] hover:text-[#202124]"
+                className="p-1 text-[#777777] hover:text-[#061B38]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -81,7 +81,7 @@ export function ConfirmDialog({
               <button
                 type="button"
                 onClick={onCancel}
-                className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#202124] hover:border-[#202124]"
+                className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#061B38] hover:border-[#061B38]"
               >
                 {cancelLabel}
               </button>
@@ -90,8 +90,8 @@ export function ConfirmDialog({
                 onClick={onConfirm}
                 className={`min-h-[40px] px-4 text-sm font-semibold text-white transition-colors ${
                   destructive
-                    ? 'bg-[#C62828] hover:bg-[#A31F1F]'
-                    : 'bg-[#202124] hover:bg-[#C62828]'
+                    ? 'bg-[#F4750E] hover:bg-[#D45F00]'
+                    : 'bg-[#061B38] hover:bg-[#F4750E]'
                 }`}
               >
                 {confirmLabel}

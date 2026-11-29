@@ -87,7 +87,7 @@ export function FormDialog({
               <div className="min-w-0">
                 <h2
                   id={titleId}
-                  className="font-[family-name:var(--font-english)] text-base font-bold text-[#202124] leading-snug"
+                  className="font-[family-name:var(--font-english)] text-base font-bold text-[#061B38] leading-snug"
                 >
                   {title}
                 </h2>
@@ -101,7 +101,7 @@ export function FormDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-transparent text-[#777777] transition-colors hover:border-[#E5E5E5] hover:text-[#202124] cursor-pointer"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-transparent text-[#777777] transition-colors hover:border-[#E5E5E5] hover:text-[#061B38] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -323,8 +323,8 @@ export function AdminLayout() {
             className={({ isActive }) =>
               `flex min-h-[42px] items-center gap-3 px-3 text-sm font-medium transition-colors duration-150 ${
                 isActive
-                  ? "bg-[#C62828] text-white"
-                  : "text-[#252525] hover:bg-[#F5F6F7] hover:text-[#C62828]"
+                  ? "bg-[#F4750E] text-white"
+                  : "text-[#252525] hover:bg-[#F5F6F7] hover:text-[#F4750E]"
               } ${compact ? "justify-center px-0" : ""}`
             }
           >
@@ -352,12 +352,12 @@ export function AdminLayout() {
         <Link
           to="/"
           title={compact ? "View Website" : undefined}
-          className={`flex min-h-[42px] items-center gap-3 px-3 text-sm font-semibold text-[#202124] border border-[#E5E5E5] bg-[#F5F6F7] transition-colors hover:border-[#202124] hover:bg-white ${
+          className={`flex min-h-[42px] items-center gap-3 px-3 text-sm font-semibold text-[#061B38] border border-[#E5E5E5] bg-[#F5F6F7] transition-colors hover:border-[#061B38] hover:bg-white ${
             compact ? "justify-center px-0" : ""
           }`}
         >
           <ExternalLink
-            className="h-4 w-4 text-[#C62828] shrink-0"
+            className="h-4 w-4 text-[#F4750E] shrink-0"
             aria-hidden="true"
           />
           {!compact && (
@@ -371,7 +371,7 @@ export function AdminLayout() {
           type="button"
           onClick={handleLogout}
           title={compact ? "Logout" : undefined}
-          className={`flex min-h-[42px] w-full items-center gap-3 px-3 text-sm font-semibold text-[#A31F1F] border border-[#E5E5E5] bg-white transition-colors hover:border-[#C62828] hover:bg-red-50 ${
+          className={`flex min-h-[42px] w-full items-center gap-3 px-3 text-sm font-semibold text-[#D45F00] border border-[#E5E5E5] bg-white transition-colors hover:border-[#F4750E] hover:bg-red-50 ${
             compact ? "justify-center px-0" : ""
           }`}
         >
@@ -422,7 +422,7 @@ export function AdminLayout() {
                 type="button"
                 onClick={toggleSidebarCollapse}
                 aria-label="Collapse sidebar"
-                className="inline-flex h-8 w-8 items-center justify-center text-[#777777] hover:bg-[#F5F6F7] hover:text-[#202124]"
+                className="inline-flex h-8 w-8 items-center justify-center text-[#777777] hover:bg-[#F5F6F7] hover:text-[#061B38]"
               >
                 <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -435,7 +435,7 @@ export function AdminLayout() {
                 type="button"
                 onClick={toggleSidebarCollapse}
                 aria-label="Expand sidebar"
-                className="inline-flex h-8 w-8 items-center justify-center text-[#777777] hover:bg-[#F5F6F7] hover:text-[#202124]"
+                className="inline-flex h-8 w-8 items-center justify-center text-[#777777] hover:bg-[#F5F6F7] hover:text-[#061B38]"
               >
                 <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -446,7 +446,7 @@ export function AdminLayout() {
 
           {!sidebarCollapsed && (
             <div className="border-t border-[#E5E5E5] bg-[#F5F6F7] px-4 py-3 text-[11px] text-[#777777]">
-              <p className="font-[family-name:var(--font-english)] font-semibold text-[#202124]">
+              <p className="font-[family-name:var(--font-english)] font-semibold text-[#061B38]">
                 Pradeshik Khabar CMS
               </p>
               <p className="mt-0.5 leading-snug">
@@ -496,7 +496,7 @@ export function AdminLayout() {
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close sidebar"
-                    className="inline-flex h-9 w-9 items-center justify-center border border-[#E5E5E5] text-[#202124]"
+                    className="inline-flex h-9 w-9 items-center justify-center border border-[#E5E5E5] text-[#061B38]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -516,7 +516,7 @@ export function AdminLayout() {
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open admin menu"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E5E5] text-[#202124] lg:hidden shrink-0"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E5E5] text-[#061B38] lg:hidden shrink-0"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -542,18 +542,18 @@ export function AdminLayout() {
                         <ChevronRight className="h-3 w-3" aria-hidden="true" />
                       )}
                       {crumb.to ? (
-                        <Link to={crumb.to} className="hover:text-[#C62828]">
+                        <Link to={crumb.to} className="hover:text-[#F4750E]">
                           {crumb.label}
                         </Link>
                       ) : (
-                        <span className="font-semibold text-[#202124]">
+                        <span className="font-semibold text-[#061B38]">
                           {crumb.label}
                         </span>
                       )}
                     </span>
                   ))}
                 </nav>
-                <h1 className="truncate font-[family-name:var(--font-english)] text-base sm:text-lg font-bold text-[#202124] leading-tight">
+                <h1 className="truncate font-[family-name:var(--font-english)] text-base sm:text-lg font-bold text-[#061B38] leading-tight">
                   {meta.title}
                 </h1>
               </div>
@@ -563,19 +563,19 @@ export function AdminLayout() {
               {/* Quick Search */}
               <form
                 onSubmit={handleSearch}
-                className="hidden md:flex items-center border border-[#E5E5E5] bg-[#F5F6F7] focus-within:border-[#C62828] focus-within:bg-white"
+                className="hidden md:flex items-center border border-[#E5E5E5] bg-[#F5F6F7] focus-within:border-[#F4750E] focus-within:bg-white"
               >
                 <input
                   type="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Search articles..."
-                  className="h-9 w-48 lg:w-56 bg-transparent px-3 text-xs text-[#202124] placeholder:text-[#777777] focus:outline-none"
+                  className="h-9 w-48 lg:w-56 bg-transparent px-3 text-xs text-[#061B38] placeholder:text-[#777777] focus:outline-none"
                 />
                 <button
                   type="submit"
                   aria-label="Search news"
-                  className="inline-flex h-9 w-9 items-center justify-center text-[#555555] hover:text-[#C62828]"
+                  className="inline-flex h-9 w-9 items-center justify-center text-[#555555] hover:text-[#F4750E]"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -593,7 +593,7 @@ export function AdminLayout() {
                 minWidth={240}
                 header={
                   <div>
-                    <p className="truncate text-sm font-bold text-[#202124]">
+                    <p className="truncate text-sm font-bold text-[#061B38]">
                       {profile.displayName}
                     </p>
                     <p className="truncate font-[family-name:var(--font-english)] text-xs text-[#777777]">
@@ -622,8 +622,8 @@ export function AdminLayout() {
                     {...ariaProps}
                     className={`inline-flex items-center gap-2 border bg-white px-2.5 py-1.5 text-left transition-colors cursor-pointer ${
                       open
-                        ? "border-[#C62828]"
-                        : "border-[#E5E5E5] hover:border-[#202124]"
+                        ? "border-[#F4750E]"
+                        : "border-[#E5E5E5] hover:border-[#061B38]"
                     }`}
                   >
                     {resolvedAvatar ? (
@@ -633,16 +633,16 @@ export function AdminLayout() {
                         className="h-7 w-7 object-cover bg-[#F5F6F7]"
                       />
                     ) : (
-                      <span className="flex h-7 w-7 items-center justify-center bg-[#202124] text-xs font-bold text-white">
+                      <span className="flex h-7 w-7 items-center justify-center bg-[#061B38] text-xs font-bold text-white">
                         {profile.displayName.slice(0, 1).toUpperCase()}
                       </span>
                     )}
-                    <span className="hidden sm:block max-w-[130px] truncate text-xs font-semibold text-[#202124]">
+                    <span className="hidden sm:block max-w-[130px] truncate text-xs font-semibold text-[#061B38]">
                       {profile.displayName}
                     </span>
                     <ChevronDown
                       className={`hidden sm:block h-3.5 w-3.5 text-[#777777] transition-transform duration-150 ${
-                        open ? "rotate-180 text-[#C62828]" : ""
+                        open ? "rotate-180 text-[#F4750E]" : ""
                       }`}
                       aria-hidden="true"
                     />

@@ -112,7 +112,7 @@ export function BrandLogo({
         className={`h-8 sm:h-9 max-w-[160px] ${imageClass}`}
       />
       {subtitleOverride && (
-        <span className="mt-1 font-[family-name:var(--font-english)] text-[10px] font-extrabold tracking-[0.14em] text-[#C8102E] whitespace-nowrap">
+        <span className="mt-1 font-[family-name:var(--font-english)] text-[10px] font-extrabold tracking-[0.14em] text-[#F4750E] whitespace-nowrap">
           {subtitleOverride}
         </span>
       )}
@@ -140,7 +140,7 @@ export function BrandLogo({
           }`}
         >
           {subtitleOverride && (
-            <span className="font-[family-name:var(--font-english)] text-[10px] font-extrabold tracking-[0.14em] text-[#C8102E] whitespace-nowrap">
+            <span className="font-[family-name:var(--font-english)] text-[10px] font-extrabold tracking-[0.14em] text-[#F4750E] whitespace-nowrap">
               {subtitleOverride}
             </span>
           )}
@@ -172,7 +172,7 @@ export function BrandLogo({
         to={destination}
         onClick={onClick}
         aria-label={altText}
-        className={`group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E] ${className}`}
+        className={`group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4750E] ${className}`}
       >
         {content}
       </Link>

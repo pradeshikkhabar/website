@@ -35,7 +35,7 @@ export function TopProgressBar() {
               ease: EDITORIAL_EASE,
             }}
             style={{ transformOrigin: '0% 50%' }}
-            className="h-full w-full bg-[#C62828]"
+            className="h-full w-full bg-[#F4750E]"
           />
         )}
       </AnimatePresence>

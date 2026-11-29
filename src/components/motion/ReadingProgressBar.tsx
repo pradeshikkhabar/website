@@ -23,7 +23,7 @@ export function ReadingProgressBar() {
           scaleX: reducedMotion ? scrollYProgress : smoothProgress,
           transformOrigin: '0% 50%',
         }}
-        className="h-full w-full bg-[#C62828]"
+        className="h-full w-full bg-[#F4750E]"
       />
     </div>
   );

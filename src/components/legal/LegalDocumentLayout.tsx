@@ -68,20 +68,20 @@ export function LegalDocumentLayout({
             aria-label="ब्रेडक्रम्ब"
             className="mb-3 flex items-center gap-2 text-xs text-[#777777]"
           >
-            <Link to="/" className="hover:text-[#C62828] transition-colors">
+            <Link to="/" className="hover:text-[#F4750E] transition-colors">
               गृहपृष्ठ
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="font-semibold text-[#202124]">{nepaliTitle}</span>
+            <span className="font-semibold text-[#061B38]">{nepaliTitle}</span>
           </nav>
 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-[#202124] tracking-tight">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-[#061B38] tracking-tight">
                   {nepaliTitle}
                 </h1>
-                <span className="font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#C62828]">
+                <span className="font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#F4750E]">
                   {englishTitle}
                 </span>
               </div>
@@ -90,11 +90,11 @@ export function LegalDocumentLayout({
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[#555555]">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#202124]">
-                  <Calendar className="h-4 w-4 text-[#C62828]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#061B38]">
+                  <Calendar className="h-4 w-4 text-[#F4750E]" aria-hidden="true" />
                   <span>अन्तिम अद्यावधिक:</span>
                 </span>
-                <time dateTime={lastUpdatedIso} className="font-medium text-[#202124] tabular-nums">
+                <time dateTime={lastUpdatedIso} className="font-medium text-[#061B38] tabular-nums">
                   {lastUpdatedNepali}
                 </time>
                 <span className="text-[#CCCCCC]" aria-hidden="true">
@@ -112,7 +112,7 @@ export function LegalDocumentLayout({
             <button
               type="button"
               onClick={() => window.print()}
-              className="no-print inline-flex min-h-[42px] items-center gap-2 self-start sm:self-end border border-[#CCCCCC] bg-white px-4 text-xs sm:text-sm font-semibold text-[#202124] transition-colors hover:border-[#202124] cursor-pointer whitespace-nowrap shrink-0"
+              className="no-print inline-flex min-h-[42px] items-center gap-2 self-start sm:self-end border border-[#CCCCCC] bg-white px-4 text-xs sm:text-sm font-semibold text-[#061B38] transition-colors hover:border-[#061B38] cursor-pointer whitespace-nowrap shrink-0"
             >
               <Printer className="h-4 w-4" aria-hidden="true" />
               <span>प्रिन्ट गर्नुहोस्</span>
@@ -128,7 +128,7 @@ export function LegalDocumentLayout({
           <div className="lg:col-span-8 max-w-[72ch]">
             {/* Compact Mobile Table of Contents */}
             <details className="mb-8 border border-[#E5E5E5] bg-[#F5F6F7] p-4 lg:hidden no-print">
-              <summary className="cursor-pointer text-sm font-bold text-[#202124] select-none">
+              <summary className="cursor-pointer text-sm font-bold text-[#061B38] select-none">
                 विषयसूची हेर्नुहोस् ({toNepaliDigits(sections.length)} खण्डहरू)
               </summary>
               <ol className="mt-3 space-y-2 border-t border-[#E5E5E5] pt-3 text-sm">
@@ -137,9 +137,9 @@ export function LegalDocumentLayout({
                     <a
                       href={`#${section.id}`}
                       onClick={(event) => handleAnchorClick(event, section.id)}
-                      className="flex items-baseline gap-2 text-[#444444] transition-colors hover:text-[#C62828]"
+                      className="flex items-baseline gap-2 text-[#444444] transition-colors hover:text-[#F4750E]"
                     >
-                      <span className="font-semibold text-[#C62828] tabular-nums">
+                      <span className="font-semibold text-[#F4750E] tabular-nums">
                         {section.numberNepali}.
                       </span>
                       <span>{section.titleNepali}</span>
@@ -151,9 +151,9 @@ export function LegalDocumentLayout({
 
             {/* Editorial Key Summary Box */}
             {keySummary && keySummary.points.length > 0 && (
-              <div className="mb-8 border border-[#E5E5E5] border-l-4 border-l-[#C62828] bg-[#FAFAFA] p-5 sm:p-6">
+              <div className="mb-8 border border-[#E5E5E5] border-l-4 border-l-[#F4750E] bg-[#FAFAFA] p-5 sm:p-6">
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E5E5] pb-2">
-                  <h2 className="text-base font-bold text-[#202124]">
+                  <h2 className="text-base font-bold text-[#061B38]">
                     {keySummary.titleNepali}
                   </h2>
                   <span className="font-[family-name:var(--font-english)] text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
@@ -177,8 +177,8 @@ export function LegalDocumentLayout({
                   className="scroll-mt-20 py-7 first:pt-0 last:pb-0"
                 >
                   <div className="mb-3.5">
-                    <h2 className="text-xl sm:text-[1.35rem] font-bold text-[#202124] leading-snug">
-                      <span className="mr-2 text-[#C62828] tabular-nums">
+                    <h2 className="text-xl sm:text-[1.35rem] font-bold text-[#061B38] leading-snug">
+                      <span className="mr-2 text-[#F4750E] tabular-nums">
                         {section.numberNepali}.
                       </span>
                       <span>{section.titleNepali}</span>
@@ -213,8 +213,8 @@ export function LegalDocumentLayout({
               aria-label="दस्तावेज विषयसूची"
               className="hidden lg:block border border-[#E5E5E5] bg-[#F5F6F7] p-5"
             >
-              <div className="mb-3.5 border-t-2 border-t-[#202124] border-b border-b-[#E5E5E5] pt-2.5 pb-2">
-                <h2 className="text-base font-bold text-[#202124]">विषयसूची</h2>
+              <div className="mb-3.5 border-t-2 border-t-[#061B38] border-b border-b-[#E5E5E5] pt-2.5 pb-2">
+                <h2 className="text-base font-bold text-[#061B38]">विषयसूची</h2>
                 <p className="font-[family-name:var(--font-english)] text-[11px] font-medium tracking-wider text-[#777777]">
                   Table of Contents
                 </p>
@@ -225,9 +225,9 @@ export function LegalDocumentLayout({
                     <a
                       href={`#${section.id}`}
                       onClick={(event) => handleAnchorClick(event, section.id)}
-                      className="group flex items-baseline gap-2 py-0.5 text-[#444444] transition-colors hover:text-[#C62828]"
+                      className="group flex items-baseline gap-2 py-0.5 text-[#444444] transition-colors hover:text-[#F4750E]"
                     >
-                      <span className="w-5 shrink-0 text-xs font-bold text-[#C62828] tabular-nums">
+                      <span className="w-5 shrink-0 text-xs font-bold text-[#F4750E] tabular-nums">
                         {section.numberNepali}.
                       </span>
                       <span className="leading-snug">{section.titleNepali}</span>
@@ -239,8 +239,8 @@ export function LegalDocumentLayout({
 
             {/* Publisher & Legal Desk Contact */}
             <div className="border border-[#E5E5E5] bg-white p-5">
-              <div className="mb-3.5 border-t-2 border-t-[#C62828] border-b border-b-[#E5E5E5] pt-2.5 pb-2">
-                <h2 className="text-base font-bold text-[#202124]">प्रकाशक तथा सम्पर्क</h2>
+              <div className="mb-3.5 border-t-2 border-t-[#F4750E] border-b border-b-[#E5E5E5] pt-2.5 pb-2">
+                <h2 className="text-base font-bold text-[#061B38]">प्रकाशक तथा सम्पर्क</h2>
                 <p className="font-[family-name:var(--font-english)] text-[11px] font-medium tracking-wider text-[#777777]">
                   Publisher Information
                 </p>
@@ -248,20 +248,20 @@ export function LegalDocumentLayout({
 
               <div className="space-y-3 text-sm text-[#444444]">
                 <div>
-                  <p className="font-bold text-[#202124]">{BRAND.nepaliName}</p>
-                  <p className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#C62828] tracking-wider">
+                  <p className="font-bold text-[#061B38]">{BRAND.nepaliName}</p>
+                  <p className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#F4750E] tracking-wider">
                     {BRAND.englishName}
                   </p>
                   <p className="mt-1 text-xs text-[#555555]">{BRAND.tagline}</p>
                 </div>
 
                 <div className="border-t border-[#E5E5E5] pt-3 space-y-2 text-xs sm:text-sm">
-                  <p className="font-[family-name:var(--font-english)] font-semibold text-[#202124]">
+                  <p className="font-[family-name:var(--font-english)] font-semibold text-[#061B38]">
                     {BRAND.company}
                   </p>
                   <p className="flex items-start gap-2">
                     <MapPin
-                      className="h-4 w-4 text-[#C62828] shrink-0 mt-0.5"
+                      className="h-4 w-4 text-[#F4750E] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>
@@ -270,12 +270,12 @@ export function LegalDocumentLayout({
                   </p>
                   <p className="flex items-start gap-2">
                     <Mail
-                      className="h-4 w-4 text-[#C62828] shrink-0 mt-0.5"
+                      className="h-4 w-4 text-[#F4750E] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <a
                       href={`mailto:${BRAND.email}`}
-                      className="font-[family-name:var(--font-english)] font-medium text-[#C62828] hover:underline break-all"
+                      className="font-[family-name:var(--font-english)] font-medium text-[#F4750E] hover:underline break-all"
                     >
                       {BRAND.email}
                     </a>
@@ -286,17 +286,17 @@ export function LegalDocumentLayout({
 
             {/* Companion Legal Document & Contact Links */}
             <div className="border border-[#E5E5E5] bg-[#F5F6F7] p-5">
-              <h2 className="text-sm font-bold text-[#202124] border-b border-[#E5E5E5] pb-2">
+              <h2 className="text-sm font-bold text-[#061B38] border-b border-[#E5E5E5] pb-2">
                 सम्बन्धित नीति तथा पृष्ठहरू
               </h2>
               <ul className="mt-3 space-y-2.5 text-sm">
                 <li>
                   <Link
                     to={companionDoc.path}
-                    className="flex items-center justify-between gap-2 font-semibold text-[#202124] hover:text-[#C62828] transition-colors"
+                    className="flex items-center justify-between gap-2 font-semibold text-[#061B38] hover:text-[#F4750E] transition-colors"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-[#C62828] shrink-0" aria-hidden="true" />
+                      <FileText className="h-4 w-4 text-[#F4750E] shrink-0" aria-hidden="true" />
                       <span>{companionDoc.label}</span>
                     </span>
                     <span className="font-[family-name:var(--font-english)] text-xs font-normal text-[#777777]">
@@ -307,7 +307,7 @@ export function LegalDocumentLayout({
                 <li>
                   <Link
                     to="/about"
-                    className="block text-[#444444] hover:text-[#C62828] transition-colors"
+                    className="block text-[#444444] hover:text-[#F4750E] transition-colors"
                   >
                     हाम्रो बारेमा (About Us)
                   </Link>
@@ -315,7 +315,7 @@ export function LegalDocumentLayout({
                 <li>
                   <Link
                     to="/contact"
-                    className="block text-[#444444] hover:text-[#C62828] transition-colors"
+                    className="block text-[#444444] hover:text-[#F4750E] transition-colors"
                   >
                     सम्पर्क (Contact)
                   </Link>

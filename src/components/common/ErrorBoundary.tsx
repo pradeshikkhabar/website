@@ -46,10 +46,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           role="alert"
           className="w-full max-w-lg border border-[#E5E5E5] bg-white p-8 text-center shadow-sm"
         >
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-[#FEF2F2] text-[#C8102E]">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-[#FEF2F2] text-[#F4750E]">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="text-xl font-bold text-[#202124]">
+          <h1 className="text-xl font-bold text-[#061B38]">
             केही प्राविधिक समस्या देखियो
           </h1>
           <p className="mt-2 text-sm text-[#555555] leading-relaxed">
@@ -64,7 +64,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#C8102E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A30D25] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A30D25] cursor-pointer"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               <span>पुनः लोड गर्नुहोस्</span>
@@ -72,7 +72,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleGoHome}
-              className="inline-flex min-h-[40px] items-center gap-2 border border-[#E5E5E5] bg-white px-5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#F5F6F7] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 border border-[#E5E5E5] bg-white px-5 text-sm font-semibold text-[#061B38] transition-colors hover:bg-[#F5F6F7] cursor-pointer"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
               <span>गृहपृष्ठ</span>

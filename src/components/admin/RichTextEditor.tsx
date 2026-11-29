@@ -139,7 +139,7 @@ export function RichTextEditor({
   ];
 
   return (
-    <div className="border border-[#CCCCCC] bg-white focus-within:border-[#C62828]">
+    <div className="border border-[#CCCCCC] bg-white focus-within:border-[#F4750E]">
       {/* Formatting Toolbar */}
       <div
         role="toolbar"
@@ -158,7 +158,7 @@ export function RichTextEditor({
                 e.preventDefault();
                 btn.onClick();
               }}
-              className="inline-flex h-8 w-8 items-center justify-center border border-transparent text-[#202124] hover:border-[#CCCCCC] hover:bg-white"
+              className="inline-flex h-8 w-8 items-center justify-center border border-transparent text-[#061B38] hover:border-[#CCCCCC] hover:bg-white"
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -172,7 +172,7 @@ export function RichTextEditor({
           title="Insert Link"
           aria-label="Insert Link"
           onClick={openLinkInsert}
-          className="inline-flex h-8 items-center gap-1.5 border border-transparent px-2 text-xs font-semibold text-[#202124] hover:border-[#CCCCCC] hover:bg-white"
+          className="inline-flex h-8 items-center gap-1.5 border border-transparent px-2 text-xs font-semibold text-[#061B38] hover:border-[#CCCCCC] hover:bg-white"
         >
           <LinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Link</span>
@@ -186,7 +186,7 @@ export function RichTextEditor({
             saveSelection();
             setMediaModalOpen(true);
           }}
-          className="inline-flex h-8 items-center gap-1.5 border border-transparent px-2 text-xs font-semibold text-[#202124] hover:border-[#CCCCCC] hover:bg-white"
+          className="inline-flex h-8 items-center gap-1.5 border border-transparent px-2 text-xs font-semibold text-[#061B38] hover:border-[#CCCCCC] hover:bg-white"
         >
           <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Image</span>
@@ -201,26 +201,26 @@ export function RichTextEditor({
             value={linkText}
             onChange={(e) => setLinkText(e.target.value)}
             placeholder="Link text"
-            className="h-8 w-40 border border-[#CCCCCC] bg-white px-2.5 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+            className="h-8 w-40 border border-[#CCCCCC] bg-white px-2.5 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
           />
           <input
             type="url"
             value={linkUrl}
             onChange={(e) => setLinkUrl(e.target.value)}
             placeholder="https://example.com"
-            className="h-8 flex-1 min-w-[180px] border border-[#CCCCCC] bg-white px-2.5 text-xs text-[#202124] font-[family-name:var(--font-english)] focus:border-[#C62828] focus:outline-none"
+            className="h-8 flex-1 min-w-[180px] border border-[#CCCCCC] bg-white px-2.5 text-xs text-[#061B38] font-[family-name:var(--font-english)] focus:border-[#F4750E] focus:outline-none"
           />
           <button
             type="button"
             onClick={applyLinkInsert}
-            className="h-8 bg-[#C62828] px-3 font-semibold text-white hover:bg-[#A31F1F]"
+            className="h-8 bg-[#F4750E] px-3 font-semibold text-white hover:bg-[#D45F00]"
           >
             Insert
           </button>
           <button
             type="button"
             onClick={() => setLinkModalOpen(false)}
-            className="h-8 border border-[#CCCCCC] bg-white px-3 font-semibold text-[#202124]"
+            className="h-8 border border-[#CCCCCC] bg-white px-3 font-semibold text-[#061B38]"
           >
             Cancel
           </button>
@@ -234,7 +234,7 @@ export function RichTextEditor({
         suppressContentEditableWarning
         onInput={handleInput}
         data-placeholder={placeholder}
-        className="pk-rich-editor min-h-[280px] max-h-[540px] overflow-y-auto p-4 text-[16px] leading-[1.85] text-[#252525] focus:outline-none [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:text-lg [&_h3]:font-bold [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#C62828] [&_a]:underline [&_img]:my-4 [&_img]:max-h-96 [&_img]:w-auto"
+        className="pk-rich-editor min-h-[280px] max-h-[540px] overflow-y-auto p-4 text-[16px] leading-[1.85] text-[#252525] focus:outline-none [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:text-lg [&_h3]:font-bold [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#F4750E] [&_a]:underline [&_img]:my-4 [&_img]:max-h-96 [&_img]:w-auto"
       />
 
       <MediaPickerModal

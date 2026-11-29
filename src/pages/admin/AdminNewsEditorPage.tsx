@@ -170,14 +170,14 @@ export function AdminNewsEditorPage() {
   if (isEditMode && !existing) {
     return (
       <div className="border border-[#E5E5E5] bg-white p-10 text-center">
-        <h2 className="text-lg font-bold text-[#202124]">Article Not Found</h2>
+        <h2 className="text-lg font-bold text-[#061B38]">Article Not Found</h2>
         <p className="mt-2 text-sm text-[#777777]">
           The requested article could not be found.
         </p>
         <button
           type="button"
           onClick={() => navigate('/admin/news')}
-          className="mt-5 inline-flex min-h-[40px] items-center gap-2 bg-[#202124] px-5 text-sm font-semibold text-white hover:bg-[#C62828]"
+          className="mt-5 inline-flex min-h-[40px] items-center gap-2 bg-[#061B38] px-5 text-sm font-semibold text-white hover:bg-[#F4750E]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to News Management</span>
@@ -319,13 +319,13 @@ export function AdminNewsEditorPage() {
           <button
             type="button"
             onClick={handleCancel}
-            className="inline-flex h-9 items-center gap-1.5 border border-[#E5E5E5] px-3 text-xs font-semibold text-[#202124] hover:border-[#202124]"
+            className="inline-flex h-9 items-center gap-1.5 border border-[#E5E5E5] px-3 text-xs font-semibold text-[#061B38] hover:border-[#061B38]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back</span>
           </button>
           <div>
-            <h2 className="font-[family-name:var(--font-english)] text-sm sm:text-base font-bold text-[#202124]">
+            <h2 className="font-[family-name:var(--font-english)] text-sm sm:text-base font-bold text-[#061B38]">
               {isEditMode ? 'Edit News Article' : 'Compose News Article'}
             </h2>
             {isDirty && (
@@ -340,23 +340,23 @@ export function AdminNewsEditorPage() {
           {existing?.isPublished && (
             <Link
               to={`/news/${existing.slug}`}
-              className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E5E5E5] bg-[#F5F6F7] px-3 text-xs sm:text-sm font-semibold text-[#202124] hover:border-[#202124]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E5E5E5] bg-[#F5F6F7] px-3 text-xs sm:text-sm font-semibold text-[#061B38] hover:border-[#061B38]"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
               <span>View Live</span>
             </Link>
           )}
           <button
             type="button"
             onClick={handleCancel}
-            className="min-h-[38px] border border-[#CCCCCC] bg-white px-3.5 text-xs sm:text-sm font-semibold text-[#202124] hover:border-[#202124]"
+            className="min-h-[38px] border border-[#CCCCCC] bg-white px-3.5 text-xs sm:text-sm font-semibold text-[#061B38] hover:border-[#061B38]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={() => setPreviewOpen(true)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#202124] bg-white px-3.5 text-xs sm:text-sm font-semibold text-[#202124] hover:bg-[#F5F6F7]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#061B38] bg-white px-3.5 text-xs sm:text-sm font-semibold text-[#061B38] hover:bg-[#F5F6F7]"
           >
             <Eye className="h-4 w-4" aria-hidden="true" />
             <span>Preview</span>
@@ -364,7 +364,7 @@ export function AdminNewsEditorPage() {
           <button
             type="button"
             onClick={() => persistArticle('draft')}
-            className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#202124] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#3A3C40]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#061B38] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#3A3C40]"
           >
             <Save className="h-4 w-4" aria-hidden="true" />
             <span>Save Draft</span>
@@ -372,7 +372,7 @@ export function AdminNewsEditorPage() {
           <button
             type="button"
             onClick={() => persistArticle('published')}
-            className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#C62828] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#F4750E] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             <span>Publish</span>
@@ -388,9 +388,9 @@ export function AdminNewsEditorPage() {
             <div>
               <label
                 htmlFor="article-title"
-                className="block text-sm font-bold text-[#202124]"
+                className="block text-sm font-bold text-[#061B38]"
               >
-                नेपाली शीर्षक (Nepali Headline) <span className="text-[#C62828]">*</span>
+                नेपाली शीर्षक (Nepali Headline) <span className="text-[#F4750E]">*</span>
               </label>
               <input
                 id="article-title"
@@ -398,10 +398,10 @@ export function AdminNewsEditorPage() {
                 value={form.title}
                 onChange={(e) => updateField('title', e.target.value)}
                 placeholder="समाचारको स्पष्ट नेपाली शीर्षक लेख्नुहोस्..."
-                className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-base font-semibold text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-base font-semibold text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
               {errors.title && (
-                <p className="mt-1 text-xs font-semibold text-[#C62828]">{errors.title}</p>
+                <p className="mt-1 text-xs font-semibold text-[#F4750E]">{errors.title}</p>
               )}
             </div>
 
@@ -419,7 +419,7 @@ export function AdminNewsEditorPage() {
                   value={form.englishTitle}
                   onChange={(e) => updateField('englishTitle', e.target.value)}
                   placeholder="Optional English headline for URL/SEO"
-                  className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+                  className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                 />
               </div>
 
@@ -436,7 +436,7 @@ export function AdminNewsEditorPage() {
                   value={form.slug}
                   onChange={(e) => updateField('slug', e.target.value)}
                   placeholder="birgunj-urban-planning"
-                  className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+                  className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                 />
               </div>
             </div>
@@ -444,9 +444,9 @@ export function AdminNewsEditorPage() {
             <div>
               <label
                 htmlFor="article-summary"
-                className="block text-sm font-bold text-[#202124]"
+                className="block text-sm font-bold text-[#061B38]"
               >
-                संक्षिप्त विवरण (Short Description / Deck) <span className="text-[#C62828]">*</span>
+                संक्षिप्त विवरण (Short Description / Deck) <span className="text-[#F4750E]">*</span>
               </label>
               <textarea
                 id="article-summary"
@@ -454,17 +454,17 @@ export function AdminNewsEditorPage() {
                 value={form.summary}
                 onChange={(e) => updateField('summary', e.target.value)}
                 placeholder="समाचारको मुख्य सारांश २–३ वाक्यमा लेख्नुहोस्..."
-                className="mt-1.5 w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] leading-relaxed focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] leading-relaxed focus:border-[#F4750E] focus:outline-none"
               />
               {errors.summary && (
-                <p className="mt-1 text-xs font-semibold text-[#C62828]">{errors.summary}</p>
+                <p className="mt-1 text-xs font-semibold text-[#F4750E]">{errors.summary}</p>
               )}
             </div>
 
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-                <span className="block text-sm font-bold text-[#202124]">
-                  पूर्ण समाचार सामग्री (Full Article Content) <span className="text-[#C62828]">*</span>
+                <span className="block text-sm font-bold text-[#061B38]">
+                  पूर्ण समाचार सामग्री (Full Article Content) <span className="text-[#F4750E]">*</span>
                 </span>
                 <span className="font-[family-name:var(--font-english)] text-xs text-[#777777] tabular-nums">
                   {editorMetrics.words.toLocaleString('en-US')} words
@@ -476,7 +476,7 @@ export function AdminNewsEditorPage() {
                 onChange={(html) => updateField('contentHtml', html)}
               />
               {errors.contentHtml && (
-                <p className="mt-1 text-xs font-semibold text-[#C62828]">
+                <p className="mt-1 text-xs font-semibold text-[#F4750E]">
                   {errors.contentHtml}
                 </p>
               )}
@@ -485,7 +485,7 @@ export function AdminNewsEditorPage() {
 
           {/* SEO Metadata */}
           <div className="border border-[#E5E5E5] bg-white p-5 space-y-4">
-            <h3 className="font-[family-name:var(--font-english)] text-sm font-bold text-[#202124] border-b border-[#E5E5E5] pb-2">
+            <h3 className="font-[family-name:var(--font-english)] text-sm font-bold text-[#061B38] border-b border-[#E5E5E5] pb-2">
               SEO Metadata
             </h3>
             <div>
@@ -506,7 +506,7 @@ export function AdminNewsEditorPage() {
                 value={form.seoTitle}
                 onChange={(e) => updateField('seoTitle', e.target.value)}
                 placeholder="Defaults to Nepali headline | प्रदेशिक खबर"
-                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
             <div>
@@ -527,14 +527,14 @@ export function AdminNewsEditorPage() {
                 value={form.seoDescription}
                 onChange={(e) => updateField('seoDescription', e.target.value)}
                 placeholder="Defaults to short description"
-                className="mt-1.5 w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
             <div className="border-t border-[#EFEFEF] pt-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-semibold text-[#202124]">
+                  <p className="text-xs font-semibold text-[#061B38]">
                     Open Graph Social Image (Optional Override)
                   </p>
                   <p className="text-[11px] text-[#777777]">
@@ -545,7 +545,7 @@ export function AdminNewsEditorPage() {
                   <button
                     type="button"
                     onClick={() => setMediaTarget('og')}
-                    className="inline-flex min-h-[34px] items-center gap-1.5 border border-[#202124] bg-white px-3 text-xs font-semibold text-[#202124] hover:bg-[#202124] hover:text-white transition-colors"
+                    className="inline-flex min-h-[34px] items-center gap-1.5 border border-[#061B38] bg-white px-3 text-xs font-semibold text-[#061B38] hover:bg-[#061B38] hover:text-white transition-colors"
                   >
                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Select OG Image</span>
@@ -554,7 +554,7 @@ export function AdminNewsEditorPage() {
                     <button
                       type="button"
                       onClick={() => updateField('ogImage', '')}
-                      className="min-h-[34px] border border-[#CCCCCC] bg-white px-2.5 text-xs font-semibold text-[#555555] hover:border-[#202124]"
+                      className="min-h-[34px] border border-[#CCCCCC] bg-white px-2.5 text-xs font-semibold text-[#555555] hover:border-[#061B38]"
                     >
                       Clear
                     </button>
@@ -575,7 +575,7 @@ export function AdminNewsEditorPage() {
                     value={form.ogImage}
                     onChange={(e) => updateField('ogImage', e.target.value)}
                     placeholder="Defaults to featured image"
-                    className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+                    className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -591,7 +591,7 @@ export function AdminNewsEditorPage() {
                     value={form.ogImageAlt}
                     onChange={(e) => updateField('ogImageAlt', e.target.value)}
                     placeholder="Defaults to image caption or headline"
-                    className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+                    className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -603,7 +603,7 @@ export function AdminNewsEditorPage() {
         <div className="lg:col-span-4 space-y-5">
           {/* Publishing Options */}
           <div className="border border-[#E5E5E5] bg-white p-5 space-y-4">
-            <h3 className="font-[family-name:var(--font-english)] text-sm font-bold text-[#202124] border-b border-[#E5E5E5] pb-2">
+            <h3 className="font-[family-name:var(--font-english)] text-sm font-bold text-[#061B38] border-b border-[#E5E5E5] pb-2">
               Publishing & Classification
             </h3>
 
@@ -612,7 +612,7 @@ export function AdminNewsEditorPage() {
                 htmlFor="article-category"
                 className="block text-xs font-semibold text-[#555555]"
               >
-                Category <span className="text-[#C62828]">*</span>
+                Category <span className="text-[#F4750E]">*</span>
               </label>
               <SearchSelect
                 id="article-category"
@@ -631,7 +631,7 @@ export function AdminNewsEditorPage() {
                 className="mt-1.5 w-full"
               />
               {errors.category && (
-                <p className="mt-1 text-xs font-semibold text-[#C62828]">
+                <p className="mt-1 text-xs font-semibold text-[#F4750E]">
                   {errors.category}
                 </p>
               )}
@@ -642,7 +642,7 @@ export function AdminNewsEditorPage() {
                 htmlFor="article-author"
                 className="block text-xs font-semibold text-[#555555]"
               >
-                Author <span className="text-[#C62828]">*</span>
+                Author <span className="text-[#F4750E]">*</span>
               </label>
               <SearchSelect
                 id="article-author"
@@ -670,7 +670,7 @@ export function AdminNewsEditorPage() {
                 className="mt-1.5 w-full"
               />
               {errors.author && (
-                <p className="mt-1 text-xs font-semibold text-[#C62828]">{errors.author}</p>
+                <p className="mt-1 text-xs font-semibold text-[#F4750E]">{errors.author}</p>
               )}
             </div>
 
@@ -720,7 +720,7 @@ export function AdminNewsEditorPage() {
                 type="datetime-local"
                 value={form.publishedAtLocal}
                 onChange={(e) => updateField('publishedAtLocal', e.target.value)}
-                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -737,28 +737,28 @@ export function AdminNewsEditorPage() {
                 value={form.tagsText}
                 onChange={(e) => updateField('tagsText', e.target.value)}
                 placeholder="वीरगञ्ज, पर्सा, विकास"
-                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
             <div className="space-y-2.5 border-t border-[#E5E5E5] pt-3">
-              <label className="flex items-center justify-between gap-3 text-sm font-medium text-[#202124] cursor-pointer">
+              <label className="flex items-center justify-between gap-3 text-sm font-medium text-[#061B38] cursor-pointer">
                 <span>Featured News (प्रमुख समाचार)</span>
                 <input
                   type="checkbox"
                   checked={form.isFeatured}
                   onChange={(e) => updateField('isFeatured', e.target.checked)}
-                  className="h-4 w-4 accent-[#C62828]"
+                  className="h-4 w-4 accent-[#F4750E]"
                 />
               </label>
 
-              <label className="flex items-center justify-between gap-3 text-sm font-medium text-[#202124] cursor-pointer">
+              <label className="flex items-center justify-between gap-3 text-sm font-medium text-[#061B38] cursor-pointer">
                 <span>Breaking News (ब्रेकिङ न्युज)</span>
                 <input
                   type="checkbox"
                   checked={form.isBreaking}
                   onChange={(e) => updateField('isBreaking', e.target.checked)}
-                  className="h-4 w-4 accent-[#C62828]"
+                  className="h-4 w-4 accent-[#F4750E]"
                 />
               </label>
             </div>
@@ -766,7 +766,7 @@ export function AdminNewsEditorPage() {
 
           {/* Featured Image */}
           <div className="border border-[#E5E5E5] bg-white p-5 space-y-3.5">
-            <h3 className="font-[family-name:var(--font-english)] text-sm font-bold text-[#202124] border-b border-[#E5E5E5] pb-2">
+            <h3 className="font-[family-name:var(--font-english)] text-sm font-bold text-[#061B38] border-b border-[#E5E5E5] pb-2">
               Featured Image
             </h3>
 
@@ -785,7 +785,7 @@ export function AdminNewsEditorPage() {
             <button
               type="button"
               onClick={() => setMediaTarget('featured')}
-              className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 border border-[#202124] bg-white px-3 text-xs font-semibold text-[#202124] hover:bg-[#202124] hover:text-white transition-colors"
+              className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 border border-[#061B38] bg-white px-3 text-xs font-semibold text-[#061B38] hover:bg-[#061B38] hover:text-white transition-colors"
             >
               <ImageIcon className="h-4 w-4" aria-hidden="true" />
               <span>Select from Media Library / Upload</span>
@@ -804,7 +804,7 @@ export function AdminNewsEditorPage() {
                 value={form.featuredImage}
                 onChange={(e) => updateField('featuredImage', e.target.value)}
                 placeholder="https://..."
-                className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -821,7 +821,7 @@ export function AdminNewsEditorPage() {
                 value={form.imageCaption}
                 onChange={(e) => updateField('imageCaption', e.target.value)}
                 placeholder="तस्बिरको विवरण..."
-                className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1 h-9 w-full border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
           </div>
@@ -860,23 +860,23 @@ export function AdminNewsEditorPage() {
         >
           <div className="flex max-h-[90vh] w-full max-w-3xl flex-col border border-[#E5E5E5] bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] bg-[#F5F6F7] px-5 py-3">
-              <span className="font-[family-name:var(--font-english)] text-xs font-bold uppercase tracking-wider text-[#202124]">
+              <span className="font-[family-name:var(--font-english)] text-xs font-bold uppercase tracking-wider text-[#061B38]">
                 Editorial Preview
               </span>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
                 aria-label="Close preview"
-                className="p-1 text-[#555555] hover:text-[#202124]"
+                className="p-1 text-[#555555] hover:text-[#061B38]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="overflow-y-auto p-6 sm:p-8 space-y-5">
-              <p className="text-xs font-semibold text-[#C62828]">
+              <p className="text-xs font-semibold text-[#F4750E]">
                 {selectedCategoryObj?.nepaliName ?? form.category}
               </p>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#202124] leading-snug">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#061B38] leading-snug">
                 {form.title || 'शीर्षक लेखिएको छैन'}
               </h1>
               {form.summary && (
@@ -908,7 +908,7 @@ export function AdminNewsEditorPage() {
               )}
               <div
                 ref={previewBodyRef}
-                className="space-y-4 text-[17px] leading-[1.9] text-[#252525] [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#C62828] [&_a]:underline [&_img]:my-4 [&_img]:w-full [&_img]:border [&_img]:border-[#E5E5E5]"
+                className="space-y-4 text-[17px] leading-[1.9] text-[#252525] [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#F4750E] [&_a]:underline [&_img]:my-4 [&_img]:w-full [&_img]:border [&_img]:border-[#E5E5E5]"
                 dangerouslySetInnerHTML={{
                   __html: previewHtml,
                 }}

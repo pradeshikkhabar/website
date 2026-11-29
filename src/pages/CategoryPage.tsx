@@ -130,15 +130,15 @@ export function CategoryPage() {
     return (
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-16">
         <div className="mx-auto max-w-2xl border border-[#E5E5E5] bg-[#F5F6F7] p-8 sm:p-10 text-center">
-          <p className="font-[family-name:var(--font-english)] text-xs font-semibold tracking-widest text-[#C62828] uppercase">
+          <p className="font-[family-name:var(--font-english)] text-xs font-semibold tracking-widest text-[#F4750E] uppercase">
             Category Not Found
           </p>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#202124]">
+          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#061B38]">
             यो समाचार वर्ग फेला परेन
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[#555555] leading-relaxed">
             तपाईँले अनुरोध गर्नुभएको समाचार वर्ग (
-            <span className="font-[family-name:var(--font-english)] font-medium text-[#202124]">
+            <span className="font-[family-name:var(--font-english)] font-medium text-[#061B38]">
               {type}
             </span>
             ) उपलब्ध छैन। कृपया तलका उपलब्ध समाचार वर्गहरू वा गृहपृष्ठ छनोट गर्नुहोस्।
@@ -149,7 +149,7 @@ export function CategoryPage() {
               <Link
                 key={cat.slug}
                 to={`/category/${cat.slug}`}
-                className="font-semibold text-[#202124] hover:text-[#C62828] hover:underline"
+                className="font-semibold text-[#061B38] hover:text-[#F4750E] hover:underline"
               >
                 {cat.nepaliName}
               </Link>
@@ -159,7 +159,7 @@ export function CategoryPage() {
           <div className="mt-7">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 bg-[#C62828] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#A31F1F]"
+              className="inline-flex items-center gap-2 bg-[#F4750E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>गृहपृष्ठमा फर्कनुहोस्</span>
@@ -218,11 +218,11 @@ export function CategoryPage() {
             aria-label="ब्रेडक्रम्ब"
             className="mb-3 flex items-center gap-2 text-xs text-[#777777]"
           >
-            <Link to="/" className="hover:text-[#C62828]">
+            <Link to="/" className="hover:text-[#F4750E]">
               गृहपृष्ठ
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="font-semibold text-[#202124]">
+            <span className="font-semibold text-[#061B38]">
               {category.nepaliName}
             </span>
           </nav>
@@ -230,10 +230,10 @@ export function CategoryPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
               <div className="flex items-baseline gap-3">
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#202124] tracking-tight">
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#061B38] tracking-tight">
                   {category.nepaliName}
                 </h1>
-                <span className="font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#C62828]">
+                <span className="font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#F4750E]">
                   {category.englishName}
                 </span>
               </div>
@@ -270,7 +270,7 @@ export function CategoryPage() {
                   setPage(1);
                 }}
                 placeholder={`${category.nepaliName} भित्र समाचार खोज्नुहोस्...`}
-                className="h-10 w-full border border-[#CCCCCC] bg-white pl-9 pr-9 text-sm text-[#202124] placeholder:text-[#777777] focus:border-[#C62828] focus:outline-none"
+                className="h-10 w-full border border-[#CCCCCC] bg-white pl-9 pr-9 text-sm text-[#061B38] placeholder:text-[#777777] focus:border-[#F4750E] focus:outline-none"
               />
               {filterQuery && (
                 <button
@@ -280,7 +280,7 @@ export function CategoryPage() {
                     setPage(1);
                   }}
                   aria-label="खोज हटाउनुहोस्"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#202124]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#061B38]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -360,7 +360,7 @@ export function CategoryPage() {
                         setFilterQuery('');
                         setSortBy('latest');
                       }}
-                      className="min-h-[40px] border border-[#202124] bg-white px-5 text-xs font-semibold text-[#202124] hover:bg-[#202124] hover:text-white transition-colors"
+                      className="min-h-[40px] border border-[#061B38] bg-white px-5 text-xs font-semibold text-[#061B38] hover:bg-[#061B38] hover:text-white transition-colors"
                     >
                       फिल्टर हटाउनुहोस्
                     </button>
@@ -416,7 +416,7 @@ export function CategoryPage() {
                         scrollToTopSmooth(false);
                       }}
                       disabled={safePage <= 1}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#E5E5E5] px-4 text-sm font-semibold text-[#202124] transition-colors hover:border-[#202124] disabled:opacity-40"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#E5E5E5] px-4 text-sm font-semibold text-[#061B38] transition-colors hover:border-[#061B38] disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       <span>अघिल्लो</span>
@@ -433,7 +433,7 @@ export function CategoryPage() {
                         scrollToTopSmooth(false);
                       }}
                       disabled={safePage >= totalPages}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#E5E5E5] px-4 text-sm font-semibold text-[#202124] transition-colors hover:border-[#202124] disabled:opacity-40"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#E5E5E5] px-4 text-sm font-semibold text-[#061B38] transition-colors hover:border-[#061B38] disabled:opacity-40"
                     >
                       <span>अर्को</span>
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -450,7 +450,7 @@ export function CategoryPage() {
 
             {/* Other Categories Directory */}
             <aside className="border border-[#E5E5E5] bg-white p-5">
-              <h2 className="border-b border-[#E5E5E5] pb-2.5 text-base font-bold text-[#202124]">
+              <h2 className="border-b border-[#E5E5E5] pb-2.5 text-base font-bold text-[#061B38]">
                 अन्य समाचार वर्गहरू
               </h2>
               <ul className="mt-3 divide-y divide-[#E5E5E5]">
@@ -460,7 +460,7 @@ export function CategoryPage() {
                     <li key={cat.slug}>
                       <Link
                         to={`/category/${cat.slug}`}
-                        className="flex min-h-[42px] items-center justify-between py-2 text-sm font-medium text-[#202124] transition-colors hover:text-[#C62828]"
+                        className="flex min-h-[42px] items-center justify-between py-2 text-sm font-medium text-[#061B38] transition-colors hover:text-[#F4750E]"
                       >
                         <span>{cat.nepaliName}</span>
                         <span className="font-[family-name:var(--font-english)] text-xs text-[#777777]">

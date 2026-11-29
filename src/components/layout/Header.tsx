@@ -124,8 +124,8 @@ export function Header() {
               aria-label="समाचार खोज्नुहोस्"
               className={`inline-flex h-11 items-center gap-2 border px-3 sm:px-4 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isSearchOpen
-                  ? 'border-[#C62828] bg-[#C62828] text-white'
-                  : 'border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124]'
+                  ? 'border-[#F4750E] bg-[#F4750E] text-white'
+                  : 'border-[#E5E5E5] bg-white text-[#061B38] hover:border-[#061B38]'
               }`}
             >
               {isSearchOpen ? (
@@ -141,7 +141,7 @@ export function Header() {
               onClick={() => dispatch(toggleMobileMenu())}
               aria-expanded={isMobileMenuOpen}
               aria-label="मेनु खोल्नुहोस्"
-              className="inline-flex h-11 w-11 items-center justify-center border border-[#E5E5E5] bg-white text-[#202124] transition-colors hover:border-[#202124] lg:hidden cursor-pointer shrink-0"
+              className="inline-flex h-11 w-11 items-center justify-center border border-[#E5E5E5] bg-white text-[#061B38] transition-colors hover:border-[#061B38] lg:hidden cursor-pointer shrink-0"
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -177,11 +177,11 @@ export function Header() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="शीर्षक, विषय वा किवर्ड लेखेर समाचार खोज्नुहोस्..."
-                  className="h-11 flex-1 border border-[#E5E5E5] bg-white px-4 text-sm text-[#202124] placeholder:text-[#777777] focus:border-[#C62828] focus:outline-none"
+                  className="h-11 flex-1 border border-[#E5E5E5] bg-white px-4 text-sm text-[#061B38] placeholder:text-[#777777] focus:border-[#F4750E] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="h-11 bg-[#C62828] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A31F1F] cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-11 bg-[#F4750E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   खोज्नुहोस्
                 </button>
@@ -216,8 +216,8 @@ export function Header() {
                     className={({ isActive }) =>
                       `group relative inline-flex h-11 sm:h-12 items-center px-2.5 sm:px-3 text-sm sm:text-[15px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
                         isActive
-                          ? 'text-[#C62828]'
-                          : 'text-[#202124] hover:text-[#C62828]'
+                          ? 'text-[#F4750E]'
+                          : 'text-[#061B38] hover:text-[#F4750E]'
                       }`
                     }
                   >
@@ -226,7 +226,7 @@ export function Header() {
                         <span>{item.label}</span>
                         {!isActive && (
                           <span
-                            className="pointer-events-none absolute inset-x-2.5 bottom-0 h-[2px] origin-center scale-x-0 bg-[#C62828]/45 transition-transform duration-200 ease-out group-hover:scale-x-100"
+                            className="pointer-events-none absolute inset-x-2.5 bottom-0 h-[2px] origin-center scale-x-0 bg-[#F4750E]/45 transition-transform duration-200 ease-out group-hover:scale-x-100"
                             aria-hidden="true"
                           />
                         )}
@@ -237,7 +237,7 @@ export function Header() {
                               duration: MOTION_TIMING.navIndicator,
                               ease: EDITORIAL_EASE,
                             }}
-                            className="absolute inset-x-2 bottom-0 h-[3px] bg-[#C62828]"
+                            className="absolute inset-x-2 bottom-0 h-[3px] bg-[#F4750E]"
                             aria-hidden="true"
                           />
                         )}
@@ -287,7 +287,7 @@ export function Header() {
                   type="button"
                   onClick={() => dispatch(closeAllOverlays())}
                   aria-label="मेनु बन्द गर्नुहोस्"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E5E5] text-[#202124] hover:border-[#202124] cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-[#E5E5E5] text-[#061B38] hover:border-[#061B38] cursor-pointer"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -300,12 +300,12 @@ export function Header() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="समाचार खोज्नुहोस्..."
-                    className="h-11 flex-1 border border-[#E5E5E5] bg-[#F5F6F7] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:bg-white focus:outline-none"
+                    className="h-11 flex-1 border border-[#E5E5E5] bg-[#F5F6F7] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:bg-white focus:outline-none"
                   />
                   <button
                     type="submit"
                     aria-label="खोज्नुहोस्"
-                    className="inline-flex h-11 w-11 items-center justify-center bg-[#C62828] text-white shrink-0 cursor-pointer"
+                    className="inline-flex h-11 w-11 items-center justify-center bg-[#F4750E] text-white shrink-0 cursor-pointer"
                   >
                     <Search className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -325,8 +325,8 @@ export function Header() {
                         className={({ isActive }) =>
                           `flex min-h-[44px] items-center justify-between py-2.5 text-[15px] font-semibold transition-colors ${
                             isActive
-                              ? 'text-[#C62828]'
-                              : 'text-[#202124] hover:text-[#C62828]'
+                              ? 'text-[#F4750E]'
+                              : 'text-[#061B38] hover:text-[#F4750E]'
                           }`
                         }
                       >
@@ -348,7 +348,7 @@ export function Header() {
                       <li key={item.path}>
                         <Link
                           to={item.path}
-                          className="flex min-h-[40px] items-center text-sm text-[#555555] hover:text-[#C62828]"
+                          className="flex min-h-[40px] items-center text-sm text-[#555555] hover:text-[#F4750E]"
                         >
                           {item.label}
                         </Link>
@@ -359,7 +359,7 @@ export function Header() {
               </nav>
 
               <div className="border-t border-[#E5E5E5] bg-[#F5F6F7] px-5 py-4 text-xs text-[#777777]">
-                <p className="font-semibold text-[#202124]">{BRAND.company}</p>
+                <p className="font-semibold text-[#061B38]">{BRAND.company}</p>
                 <p className="mt-0.5">{general.location || BRAND.location}</p>
                 <p className="mt-0.5 font-[family-name:var(--font-english)]">
                   {general.contactEmail || BRAND.email}

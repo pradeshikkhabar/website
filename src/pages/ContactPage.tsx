@@ -148,17 +148,17 @@ export function ContactPage() {
       <section className="border-b border-[#E5E5E5] bg-[#F5F6F7]">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-9 sm:py-11">
           <nav aria-label="ब्रेडक्रम्ब" className="mb-3 flex items-center gap-2 text-xs text-[#777777]">
-            <Link to="/" className="hover:text-[#C62828]">
+            <Link to="/" className="hover:text-[#F4750E]">
               गृहपृष्ठ
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="font-semibold text-[#202124]">सम्पर्क</span>
+            <span className="font-semibold text-[#061B38]">सम्पर्क</span>
           </nav>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#202124]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#061B38]">
             सम्पर्क
           </h1>
-          <p className="mt-2 font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#C62828]">
+          <p className="mt-2 font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#F4750E]">
             Contact Us
           </p>
         </div>
@@ -169,7 +169,7 @@ export function ContactPage() {
           {/* Contact Information */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-[#202124]">
+              <h2 className="text-xl font-bold text-[#061B38]">
                 {BRAND.company}
               </h2>
               <p className="mt-1 text-sm text-[#555555]">
@@ -179,21 +179,21 @@ export function ContactPage() {
 
             <div className="space-y-4 border-y border-[#E5E5E5] py-5 text-sm">
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-[#C62828] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="h-5 w-5 text-[#F4750E] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#202124]">ठेगाना</p>
+                  <p className="font-semibold text-[#061B38]">ठेगाना</p>
                   <p className="text-[#555555]">{BRAND.location}</p>
                   <p className="text-[#777777] text-xs">{BRAND.locationNepali}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-[#C62828] shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="h-5 w-5 text-[#F4750E] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#202124]">आधिकारिक इमेल</p>
+                  <p className="font-semibold text-[#061B38]">आधिकारिक इमेल</p>
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="font-[family-name:var(--font-english)] font-medium text-[#C62828] hover:underline break-all"
+                    className="font-[family-name:var(--font-english)] font-medium text-[#F4750E] hover:underline break-all"
                   >
                     {BRAND.email}
                   </a>
@@ -203,12 +203,12 @@ export function ContactPage() {
 
             <div className="border border-[#E5E5E5] bg-[#F5F6F7] p-4 text-xs sm:text-sm text-[#444444] leading-relaxed">
               <div className="flex items-start gap-2.5">
-                <Info className="h-4 w-4 text-[#C62828] shrink-0 mt-0.5" aria-hidden="true" />
+                <Info className="h-4 w-4 text-[#F4750E] shrink-0 mt-0.5" aria-hidden="true" />
                 <p>
                   समाचार सुझाव, सम्पादकीय पत्राचार वा संस्थागत सम्पर्कका लागि आधिकारिक इमेल{' '}
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="font-[family-name:var(--font-english)] font-semibold text-[#202124] underline"
+                    className="font-[family-name:var(--font-english)] font-semibold text-[#061B38] underline"
                   >
                     {BRAND.email}
                   </a>{' '}
@@ -220,7 +220,7 @@ export function ContactPage() {
 
           {/* Validated Contact Form */}
           <div className="lg:col-span-7 border border-[#E5E5E5] p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-[#202124]">सन्देश पठाउनुहोस्</h2>
+            <h2 className="text-xl font-bold text-[#061B38]">सन्देश पठाउनुहोस्</h2>
             <p className="mt-1 text-sm text-[#555555]">
               तलका आवश्यक विवरण भरेर सम्पादकीय डेस्क वा व्यवस्थापन टोलीलाई सम्पर्क गर्नुहोस्।
             </p>
@@ -230,9 +230,9 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-sm font-semibold text-[#202124]"
+                    className="block text-sm font-semibold text-[#061B38]"
                   >
-                    पूरा नाम <span className="text-[#C62828]">*</span>
+                    पूरा नाम <span className="text-[#F4750E]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -243,11 +243,11 @@ export function ContactPage() {
                       setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     aria-invalid={Boolean(errors.name)}
-                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                     placeholder="तपाईँको नाम"
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs font-medium text-[#C62828]">
+                    <p className="mt-1 text-xs font-medium text-[#F4750E]">
                       {errors.name}
                     </p>
                   )}
@@ -256,9 +256,9 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-sm font-semibold text-[#202124]"
+                    className="block text-sm font-semibold text-[#061B38]"
                   >
-                    इमेल ठेगाना <span className="text-[#C62828]">*</span>
+                    इमेल ठेगाना <span className="text-[#F4750E]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -269,11 +269,11 @@ export function ContactPage() {
                       setErrors((prev) => ({ ...prev, email: undefined }));
                     }}
                     aria-invalid={Boolean(errors.email)}
-                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none font-[family-name:var(--font-english)]"
+                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none font-[family-name:var(--font-english)]"
                     placeholder="name@example.com"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs font-medium text-[#C62828]">
+                    <p className="mt-1 text-xs font-medium text-[#F4750E]">
                       {errors.email}
                     </p>
                   )}
@@ -284,7 +284,7 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-department"
-                    className="block text-sm font-semibold text-[#202124]"
+                    className="block text-sm font-semibold text-[#061B38]"
                   >
                     सम्पर्क विभाग
                   </label>
@@ -307,9 +307,9 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-sm font-semibold text-[#202124]"
+                    className="block text-sm font-semibold text-[#061B38]"
                   >
-                    विषय <span className="text-[#C62828]">*</span>
+                    विषय <span className="text-[#F4750E]">*</span>
                   </label>
                   <input
                     id="contact-subject"
@@ -320,11 +320,11 @@ export function ContactPage() {
                       setErrors((prev) => ({ ...prev, subject: undefined }));
                     }}
                     aria-invalid={Boolean(errors.subject)}
-                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                     placeholder="सन्देशको विषय"
                   />
                   {errors.subject && (
-                    <p className="mt-1 text-xs font-medium text-[#C62828]">
+                    <p className="mt-1 text-xs font-medium text-[#F4750E]">
                       {errors.subject}
                     </p>
                   )}
@@ -334,9 +334,9 @@ export function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-sm font-semibold text-[#202124]"
+                  className="block text-sm font-semibold text-[#061B38]"
                 >
-                  सन्देश <span className="text-[#C62828]">*</span>
+                  सन्देश <span className="text-[#F4750E]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -347,11 +347,11 @@ export function ContactPage() {
                     setErrors((prev) => ({ ...prev, message: undefined }));
                   }}
                   aria-invalid={Boolean(errors.message)}
-                  className="mt-1.5 w-full border border-[#CCCCCC] p-3.5 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#CCCCCC] p-3.5 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
                   placeholder="तपाईँको सन्देश यहाँ लेख्नुहोस्..."
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs font-medium text-[#C62828]">
+                  <p className="mt-1 text-xs font-medium text-[#F4750E]">
                     {errors.message}
                   </p>
                 )}
@@ -360,7 +360,7 @@ export function ContactPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#C62828] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#A31F1F] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>सन्देश पठाउनुहोस्</span>
@@ -371,7 +371,7 @@ export function ContactPage() {
             {submittedNotice && (
               <div
                 role="status"
-                className="mt-6 border border-[#202124] bg-[#F5F6F7] p-5 text-sm text-[#202124]"
+                className="mt-6 border border-[#061B38] bg-[#F5F6F7] p-5 text-sm text-[#061B38]"
               >
                 <p className="font-bold">तपाईँको सन्देश पठाउन तयार छ।</p>
                 <p className="mt-1.5 text-[#444444] leading-relaxed">
@@ -383,7 +383,7 @@ export function ContactPage() {
                 </p>
                 <a
                   href={mailtoHref}
-                  className="mt-4 inline-flex min-h-[40px] items-center gap-2 bg-[#202124] px-4 text-xs font-semibold text-white hover:bg-[#C62828] transition-colors"
+                  className="mt-4 inline-flex min-h-[40px] items-center gap-2 bg-[#061B38] px-4 text-xs font-semibold text-white hover:bg-[#F4750E] transition-colors"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>इमेल एपबाट पठाउनुहोस्</span>

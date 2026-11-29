@@ -194,17 +194,17 @@ function LengthMeter({
     status === 'optimal'
       ? 'bg-[#15803D]'
       : status === 'long'
-        ? 'bg-[#C62828]'
+        ? 'bg-[#F4750E]'
         : 'bg-[#D97706]';
 
   const statusMeta =
     status === 'optimal'
       ? { label: 'Optimal length', cls: 'text-[#15803D]' }
       : status === 'long'
-        ? { label: `Too long (${length - max} over)`, cls: 'text-[#C62828]' }
+        ? { label: `Too long (${length - max} over)`, cls: 'text-[#F4750E]' }
         : status === 'short'
           ? { label: `Short (aim for ${min}–${max})`, cls: 'text-[#B45309]' }
-          : { label: 'Missing', cls: 'text-[#C62828]' };
+          : { label: 'Missing', cls: 'text-[#F4750E]' };
 
   return (
     <div className="mt-1.5 space-y-1">
@@ -227,7 +227,7 @@ function LengthMeter({
 const SOURCE_LABELS: Record<OgImageSource, { label: string; tone: string }> = {
   custom: {
     label: 'Custom OG',
-    tone: 'border-[#C62828]/40 bg-[#FEF2F2] text-[#C62828]',
+    tone: 'border-[#F4750E]/40 bg-[#FEF2F2] text-[#F4750E]',
   },
   featured: {
     label: 'Featured Photo',
@@ -403,7 +403,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
               <button
                 type="button"
                 onClick={() => openEditor(row)}
-                className="text-left font-bold text-[#202124] hover:text-[#C62828] leading-snug line-clamp-2 cursor-pointer transition-colors"
+                className="text-left font-bold text-[#061B38] hover:text-[#F4750E] leading-snug line-clamp-2 cursor-pointer transition-colors"
               >
                 {row.title}
               </button>
@@ -436,7 +436,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
           const custom = isCustomTitle(row);
           return (
             <div className="min-w-0 max-w-[240px] space-y-1">
-              <p className="text-xs font-semibold text-[#202124] line-clamp-2 leading-snug">
+              <p className="text-xs font-semibold text-[#061B38] line-clamp-2 leading-snug">
                 {effective}
               </p>
               <div className="flex flex-wrap items-center gap-2 font-[family-name:var(--font-english)] text-[10px] tabular-nums">
@@ -445,7 +445,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     status === 'optimal'
                       ? 'text-[#15803D]'
                       : status === 'long'
-                        ? 'text-[#C62828]'
+                        ? 'text-[#F4750E]'
                         : 'text-[#B45309]'
                   }`}
                 >
@@ -479,7 +479,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     status === 'optimal'
                       ? 'text-[#15803D]'
                       : status === 'long'
-                        ? 'text-[#C62828]'
+                        ? 'text-[#F4750E]'
                         : 'text-[#B45309]'
                   }`}
                 >
@@ -544,7 +544,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
             );
           }
           return (
-            <span className="inline-flex items-center gap-1 font-[family-name:var(--font-english)] text-[11px] font-semibold text-[#C62828]">
+            <span className="inline-flex items-center gap-1 font-[family-name:var(--font-english)] text-[11px] font-semibold text-[#F4750E]">
               <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Optimize</span>
             </span>
@@ -606,10 +606,10 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
       {/* Section Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-widest text-[#C62828]">
+          <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-widest text-[#F4750E]">
             Per-Article Search &amp; Social Optimization
           </p>
-          <h2 className="mt-0.5 text-lg font-bold text-[#202124]">
+          <h2 className="mt-0.5 text-lg font-bold text-[#061B38]">
             Article SEO Metadata Manager
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-[#555555]">
@@ -624,7 +624,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
           <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-wider text-[#777777]">
             Indexed Articles
           </p>
-          <p className="mt-1.5 font-[family-name:var(--font-english)] text-2xl font-extrabold text-[#202124] tabular-nums">
+          <p className="mt-1.5 font-[family-name:var(--font-english)] text-2xl font-extrabold text-[#061B38] tabular-nums">
             {metrics.publishedCount}
             <span className="text-sm font-normal text-[#777777]">
               {' '}
@@ -638,7 +638,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
           <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-wider text-[#777777]">
             Custom Title Tags
           </p>
-          <p className="mt-1.5 font-[family-name:var(--font-english)] text-2xl font-extrabold text-[#202124] tabular-nums">
+          <p className="mt-1.5 font-[family-name:var(--font-english)] text-2xl font-extrabold text-[#061B38] tabular-nums">
             {metrics.customTitles}
           </p>
           <p className="mt-0.5 text-[11px] text-[#777777]">Overriding headline default</p>
@@ -648,7 +648,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
           <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-wider text-[#777777]">
             Custom OG Images
           </p>
-          <p className="mt-1.5 font-[family-name:var(--font-english)] text-2xl font-extrabold text-[#202124] tabular-nums">
+          <p className="mt-1.5 font-[family-name:var(--font-english)] text-2xl font-extrabold text-[#061B38] tabular-nums">
             {metrics.customOgImages}
           </p>
           <p className="mt-0.5 text-[11px] text-[#777777]">Dedicated social share cards</p>
@@ -754,7 +754,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     <button
                       type="button"
                       onClick={() => openEditor(row)}
-                      className="text-left text-sm font-bold text-[#202124] hover:text-[#C62828] line-clamp-2 cursor-pointer"
+                      className="text-left text-sm font-bold text-[#061B38] hover:text-[#F4750E] line-clamp-2 cursor-pointer"
                     >
                       {row.title}
                     </button>
@@ -771,7 +771,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                   <span className="font-[family-name:var(--font-english)] text-[10px] font-bold uppercase tracking-wider text-[#777777]">
                     Title Tag ({effectiveTitle.length} chars):
                   </span>
-                  <p className="text-[#202124] font-medium line-clamp-1">
+                  <p className="text-[#061B38] font-medium line-clamp-1">
                     {effectiveTitle}
                   </p>
                 </div>
@@ -790,7 +790,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                   <button
                     type="button"
                     onClick={() => openEditor(row)}
-                    className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#C62828] hover:underline cursor-pointer"
+                    className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#F4750E] hover:underline cursor-pointer"
                   >
                     Edit SEO
                   </button>
@@ -826,7 +826,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     ogImageAlt: '',
                   })
                 }
-                className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#CCCCCC] bg-white px-3.5 font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] hover:border-[#202124] hover:text-[#202124] cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#CCCCCC] bg-white px-3.5 font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] hover:border-[#061B38] hover:text-[#061B38] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Restore Article Defaults</span>
@@ -836,14 +836,14 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                 <button
                   type="button"
                   onClick={closeEditor}
-                  className="min-h-[38px] border border-[#CCCCCC] bg-white px-4 font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+                  className="min-h-[38px] border border-[#CCCCCC] bg-white px-4 font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   form="article-seo-form"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#C62828] px-5 font-[family-name:var(--font-english)] text-xs font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#F4750E] px-5 font-[family-name:var(--font-english)] text-xs font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
                 >
                   <Check className="h-4 w-4" aria-hidden="true" />
                   <span>Save SEO Metadata</span>
@@ -864,7 +864,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
               {/* Article Context Banner */}
               <div className="border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
                 <div className="flex items-center justify-between gap-2 text-[11px] text-[#777777]">
-                  <span className="font-semibold text-[#C62828]">
+                  <span className="font-semibold text-[#F4750E]">
                     {categoryMap.get(editingArticle.category) ??
                       editingArticle.category}
                   </span>
@@ -872,7 +872,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     /news/{editingArticle.slug}
                   </span>
                 </div>
-                <p className="mt-1 text-sm font-bold text-[#202124] leading-snug">
+                <p className="mt-1 text-sm font-bold text-[#061B38] leading-snug">
                   {editingArticle.title}
                 </p>
               </div>
@@ -880,7 +880,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
               {formError && (
                 <div
                   role="alert"
-                  className="border border-[#C62828]/40 bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#C62828]"
+                  className="border border-[#F4750E]/40 bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#F4750E]"
                 >
                   {formError}
                 </div>
@@ -903,7 +903,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                         seoTitle: getDefaultTitle(editingArticle),
                       }))
                     }
-                    className="inline-flex items-center gap-1 font-[family-name:var(--font-english)] text-[11px] font-semibold text-[#C62828] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 font-[family-name:var(--font-english)] text-[11px] font-semibold text-[#F4750E] hover:underline cursor-pointer"
                   >
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     <span>Use Headline + Brand</span>
@@ -918,7 +918,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     setFormError('');
                   }}
                   placeholder={getDefaultTitle(editingArticle)}
-                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
                 <LengthMeter
                   length={previewTitle.length}
@@ -944,7 +944,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                         seoDescription: editingArticle.summary.trim(),
                       }))
                     }
-                    className="inline-flex items-center gap-1 font-[family-name:var(--font-english)] text-[11px] font-semibold text-[#C62828] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 font-[family-name:var(--font-english)] text-[11px] font-semibold text-[#F4750E] hover:underline cursor-pointer"
                   >
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     <span>Copy from Summary</span>
@@ -962,7 +962,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     setFormError('');
                   }}
                   placeholder={editingArticle.summary}
-                  className="w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] leading-relaxed focus:border-[#202124] focus:outline-none"
+                  className="w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] leading-relaxed focus:border-[#061B38] focus:outline-none"
                 />
                 <LengthMeter
                   length={previewDescription.length}
@@ -975,7 +975,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
               <div className="border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-[family-name:var(--font-english)] text-xs font-bold uppercase tracking-wider text-[#202124]">
+                    <p className="font-[family-name:var(--font-english)] text-xs font-bold uppercase tracking-wider text-[#061B38]">
                       Open Graph Social Sharing Image (og:image)
                     </p>
                     <p className="text-[11px] text-[#666666] mt-0.5">
@@ -995,7 +995,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                   <button
                     type="button"
                     onClick={() => setMediaPickerOpen(true)}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 bg-[#202124] px-3.5 font-[family-name:var(--font-english)] text-xs font-semibold text-white hover:bg-[#C62828] cursor-pointer transition-colors"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 bg-[#061B38] px-3.5 font-[family-name:var(--font-english)] text-xs font-semibold text-white hover:bg-[#F4750E] cursor-pointer transition-colors"
                   >
                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Choose / Upload Image</span>
@@ -1007,7 +1007,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                         setDraft((prev) => ({ ...prev, ogImage: '' }));
                         setFormError('');
                       }}
-                      className="inline-flex min-h-[36px] items-center gap-1 border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] hover:border-[#202124] hover:text-[#202124] cursor-pointer"
+                      className="inline-flex min-h-[36px] items-center gap-1 border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] hover:border-[#061B38] hover:text-[#061B38] cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Use Featured Image</span>
@@ -1031,7 +1031,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                       setFormError('');
                     }}
                     placeholder="https://example.com/og-cover.jpg (leave empty for featured image)"
-                    className="w-full min-h-[38px] border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[38px] border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
 
@@ -1055,7 +1055,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                     placeholder={
                       editingArticle.imageCaption || editingArticle.title
                     }
-                    className="w-full min-h-[38px] border border-[#CCCCCC] bg-white px-3 text-xs text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[38px] border border-[#CCCCCC] bg-white px-3 text-xs text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1067,7 +1067,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
               <div className="border border-[#E5E5E5] bg-white p-4 space-y-2.5">
                 <div className="flex items-center justify-between border-b border-[#EFEFEF] pb-2">
                   <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-wider text-[#555555]">
-                    <Globe className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+                    <Globe className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
                     <span>Google Search Preview</span>
                   </span>
                   <span className="font-[family-name:var(--font-english)] text-[10px] text-[#888888]">
@@ -1085,7 +1085,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
                       />
                     </span>
                     <div className="min-w-0 leading-tight">
-                      <p className="truncate text-xs font-medium text-[#202124]">
+                      <p className="truncate text-xs font-medium text-[#061B38]">
                         {BRAND.nepaliName}
                       </p>
                       <p className="truncate font-[family-name:var(--font-english)] text-[11px] text-[#4D5156]">
@@ -1106,7 +1106,7 @@ export function ArticleSeoManager({ onNotice }: ArticleSeoManagerProps) {
               <div className="border border-[#E5E5E5] bg-white p-4 space-y-2.5">
                 <div className="flex items-center justify-between border-b border-[#EFEFEF] pb-2">
                   <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-wider text-[#555555]">
-                    <Share2 className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+                    <Share2 className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
                     <span>Social Share Card (OG / X)</span>
                   </span>
                   <span className="font-[family-name:var(--font-english)] text-[10px] text-[#888888]">

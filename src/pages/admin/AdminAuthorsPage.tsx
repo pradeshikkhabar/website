@@ -261,14 +261,14 @@ export function AdminAuthorsPage() {
             <button
               type="button"
               onClick={handleCloseForm}
-              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               form="author-editor-form"
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>{form.id ? "Update Author" : "Save Author"}</span>
@@ -284,7 +284,7 @@ export function AdminAuthorsPage() {
           {formError && (
             <div
               role="alert"
-              className="border border-[#C62828] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#C62828]"
+              className="border border-[#F4750E] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#F4750E]"
             >
               {formError}
             </div>
@@ -304,7 +304,7 @@ export function AdminAuthorsPage() {
                 <button
                   type="button"
                   onClick={() => setMediaOpen(true)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 bg-[#202124] px-3 text-xs font-semibold text-white hover:bg-[#C62828] cursor-pointer"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 bg-[#061B38] px-3 text-xs font-semibold text-white hover:bg-[#F4750E] cursor-pointer"
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Choose Photo</span>
@@ -313,7 +313,7 @@ export function AdminAuthorsPage() {
                   <button
                     type="button"
                     onClick={() => setForm((f) => ({ ...f, profileImage: "" }))}
-                    className="min-h-[34px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#202124] hover:text-[#202124] cursor-pointer"
+                    className="min-h-[34px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#061B38] hover:text-[#061B38] cursor-pointer"
                   >
                     Remove
                   </button>
@@ -340,7 +340,7 @@ export function AdminAuthorsPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="उदा: रमेश अधिकारी वा प्रदेशिक खबर डेस्क"
-                className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -359,7 +359,7 @@ export function AdminAuthorsPage() {
                   setForm((f) => ({ ...f, designation: e.target.value }))
                 }
                 placeholder="उदा: वरिष्ठ संवाददाता / आर्थिक ब्युरो"
-                className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
           </div>
@@ -379,7 +379,7 @@ export function AdminAuthorsPage() {
                 setForm((f) => ({ ...f, biography: e.target.value }))
               }
               placeholder="संवाददाता वा सम्पादकीय डेस्कको संक्षिप्त परिचय..."
-              className="w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+              className="w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
             />
           </div>
 
@@ -400,7 +400,7 @@ export function AdminAuthorsPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="https://facebook.com/..."
-                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -420,7 +420,7 @@ export function AdminAuthorsPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="https://x.com/..."
-                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -440,7 +440,7 @@ export function AdminAuthorsPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="https://instagram.com/..."
-                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -460,7 +460,7 @@ export function AdminAuthorsPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="https://..."
-                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
           </div>
@@ -480,7 +480,7 @@ export function AdminAuthorsPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Author</span>
@@ -510,7 +510,7 @@ export function AdminAuthorsPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Author</span>
@@ -525,7 +525,7 @@ export function AdminAuthorsPage() {
               <div className="flex items-center gap-3 min-w-0">
                 <AuthorAvatar src={author.profileImage} name={author.name} />
                 <div className="min-w-0">
-                  <p className="font-bold text-[#202124] truncate">
+                  <p className="font-bold text-[#061B38] truncate">
                     {author.name}
                   </p>
                   {author.biography && (
@@ -542,7 +542,7 @@ export function AdminAuthorsPage() {
             header: "Designation",
             sortValue: (a) => a.designation,
             cellClassName:
-              "whitespace-nowrap text-xs font-semibold text-[#C62828]",
+              "whitespace-nowrap text-xs font-semibold text-[#F4750E]",
             cell: (author) => author.designation,
           },
           {
@@ -551,7 +551,7 @@ export function AdminAuthorsPage() {
             align: "right",
             sortValue: (a) => articleCounts.get(a.id) ?? 0,
             cellClassName:
-              "font-[family-name:var(--font-english)] text-xs font-bold text-[#202124] tabular-nums whitespace-nowrap",
+              "font-[family-name:var(--font-english)] text-xs font-bold text-[#061B38] tabular-nums whitespace-nowrap",
             cell: (author) => articleCounts.get(author.id) ?? 0,
           },
           {
@@ -589,7 +589,7 @@ export function AdminAuthorsPage() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#C62828] hover:underline"
+                      className="hover:text-[#F4750E] hover:underline"
                     >
                       {item.label}
                     </a>
@@ -618,10 +618,10 @@ export function AdminAuthorsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-base font-bold text-[#202124] leading-snug">
+                      <h3 className="text-base font-bold text-[#061B38] leading-snug">
                         {author.name}
                       </h3>
-                      <p className="text-xs font-semibold text-[#C62828] mt-0.5">
+                      <p className="text-xs font-semibold text-[#F4750E] mt-0.5">
                         {author.designation}
                       </p>
                     </div>
@@ -647,7 +647,7 @@ export function AdminAuthorsPage() {
                           href={author.socialLinks.facebook}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-[#C62828] hover:underline"
+                          className="hover:text-[#F4750E] hover:underline"
                         >
                           Facebook
                         </a>
@@ -657,7 +657,7 @@ export function AdminAuthorsPage() {
                           href={author.socialLinks.twitter}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-[#C62828] hover:underline"
+                          className="hover:text-[#F4750E] hover:underline"
                         >
                           X / Twitter
                         </a>
@@ -667,7 +667,7 @@ export function AdminAuthorsPage() {
                           href={author.socialLinks.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-[#C62828] hover:underline"
+                          className="hover:text-[#F4750E] hover:underline"
                         >
                           Instagram
                         </a>
@@ -677,7 +677,7 @@ export function AdminAuthorsPage() {
                           href={author.socialLinks.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 hover:text-[#C62828] hover:underline"
+                          className="inline-flex items-center gap-1 hover:text-[#F4750E] hover:underline"
                         >
                           <Globe className="h-3 w-3" />
                           <span>Website</span>

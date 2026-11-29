@@ -109,7 +109,7 @@ export function AdminDashboardPage() {
       sublabel: "Cumulative article reads",
       value: stats.totalViews.toLocaleString("en-US"),
       icon: Eye,
-      accent: "text-[#C62828]",
+      accent: "text-[#F4750E]",
       to: "/admin/news",
     },
   ];
@@ -174,7 +174,7 @@ export function AdminDashboardPage() {
               <Link
                 key={card.label}
                 to={card.to}
-                className="group flex flex-col justify-between border border-[#E5E5E5] bg-white p-5 transition-colors hover:border-[#202124]"
+                className="group flex flex-col justify-between border border-[#E5E5E5] bg-white p-5 transition-colors hover:border-[#061B38]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555]">
@@ -187,7 +187,7 @@ export function AdminDashboardPage() {
                 </div>
                 <p
                   className={`mt-3 font-[family-name:var(--font-english)] text-3xl font-bold tabular-nums ${
-                    card.accent ?? "text-[#202124]"
+                    card.accent ?? "text-[#061B38]"
                   }`}
                 >
                   {card.value}
@@ -207,18 +207,18 @@ export function AdminDashboardPage() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="group flex items-center justify-between gap-3 border border-[#E5E5E5] bg-white px-5 py-3.5 transition-colors hover:border-[#202124]"
+                className="group flex items-center justify-between gap-3 border border-[#E5E5E5] bg-white px-5 py-3.5 transition-colors hover:border-[#061B38]"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Icon
-                    className="h-4 w-4 text-[#777777] group-hover:text-[#C62828] shrink-0"
+                    className="h-4 w-4 text-[#777777] group-hover:text-[#F4750E] shrink-0"
                     aria-hidden="true"
                   />
                   <span className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] truncate">
                     {item.label}
                   </span>
                 </div>
-                <span className="font-[family-name:var(--font-english)] text-lg font-bold text-[#202124] tabular-nums shrink-0">
+                <span className="font-[family-name:var(--font-english)] text-lg font-bold text-[#061B38] tabular-nums shrink-0">
                   {item.value}
                 </span>
               </Link>
@@ -238,8 +238,8 @@ export function AdminDashboardPage() {
                 to={action.to}
                 className={`group flex items-center justify-between gap-3 border p-4 transition-colors ${
                   action.primary
-                    ? "border-[#C62828] bg-[#C62828] text-white hover:bg-[#A31F1F]"
-                    : "border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124]"
+                    ? "border-[#F4750E] bg-[#F4750E] text-white hover:bg-[#D45F00]"
+                    : "border-[#E5E5E5] bg-white text-[#061B38] hover:border-[#061B38]"
                 }`}
               >
                 <div className="min-w-0">
@@ -279,7 +279,7 @@ export function AdminDashboardPage() {
             headerAction={
               <Link
                 to="/admin/news"
-                className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#C62828] hover:underline whitespace-nowrap"
+                className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#F4750E] hover:underline whitespace-nowrap"
               >
                 View All →
               </Link>
@@ -307,7 +307,7 @@ export function AdminDashboardPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/admin/news/edit/${article.id}`}
-                        className="block truncate max-w-[260px] text-sm font-semibold text-[#202124] hover:text-[#C62828]"
+                        className="block truncate max-w-[260px] text-sm font-semibold text-[#061B38] hover:text-[#F4750E]"
                       >
                         {article.title}
                       </Link>
@@ -323,7 +323,7 @@ export function AdminDashboardPage() {
                 header: "Category",
                 sortValue: (a) => categoryNameMap.get(a.category) ?? a.category,
                 cellClassName:
-                  "whitespace-nowrap text-xs font-semibold text-[#C62828]",
+                  "whitespace-nowrap text-xs font-semibold text-[#F4750E]",
                 cell: (article) =>
                   categoryNameMap.get(article.category) ?? article.category,
               },
@@ -421,7 +421,7 @@ export function AdminDashboardPage() {
         {/* Popular News */}
         <section className="lg:col-span-4 border border-[#E5E5E5] bg-white">
           <div className="border-b border-[#E5E5E5] px-5 py-4">
-            <h2 className="font-[family-name:var(--font-english)] text-base font-bold text-[#202124]">
+            <h2 className="font-[family-name:var(--font-english)] text-base font-bold text-[#061B38]">
               Popular News
             </h2>
             <p className="text-xs text-[#777777]">
@@ -441,13 +441,13 @@ export function AdminDashboardPage() {
                   className="flex items-start justify-between gap-3 px-5 py-3.5"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <span className="font-[family-name:var(--font-english)] text-base font-bold text-[#C62828] tabular-nums w-5 shrink-0">
+                    <span className="font-[family-name:var(--font-english)] text-base font-bold text-[#F4750E] tabular-nums w-5 shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0">
                       <Link
                         to={`/admin/news/edit/${article.id}`}
-                        className="line-clamp-2 text-sm font-semibold text-[#202124] hover:text-[#C62828] leading-snug"
+                        className="line-clamp-2 text-sm font-semibold text-[#061B38] hover:text-[#F4750E] leading-snug"
                       >
                         {article.title}
                       </Link>
@@ -457,7 +457,7 @@ export function AdminDashboardPage() {
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] tabular-nums">
+                  <span className="shrink-0 font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] tabular-nums">
                     {(article.views || 0).toLocaleString("en-US")}
                   </span>
                 </li>

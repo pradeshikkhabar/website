@@ -77,14 +77,14 @@ function AuthorBioCard({
           className="h-14 w-14 shrink-0 border border-[#E5E5E5] object-cover bg-white"
         />
       ) : (
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#E5E5E5] bg-white text-[#C62828]">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#E5E5E5] bg-white text-[#F4750E]">
           <User className="h-6 w-6" aria-hidden="true" />
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-bold text-[#202124]">{name}</p>
+        <p className="text-sm font-bold text-[#061B38]">{name}</p>
         {designation && (
-          <p className="mt-0.5 text-xs font-semibold text-[#C62828]">
+          <p className="mt-0.5 text-xs font-semibold text-[#F4750E]">
             {designation}
           </p>
         )}
@@ -294,7 +294,7 @@ export function ArticlePage() {
           <div className="mt-6 text-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#C62828] hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#F4750E] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>गृहपृष्ठमा फर्कनुहोस्</span>
@@ -333,20 +333,20 @@ export function ArticlePage() {
               aria-label="ब्रेडक्रम्ब"
               className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[#777777]"
             >
-              <Link to="/" className="hover:text-[#C62828]">
+              <Link to="/" className="hover:text-[#F4750E]">
                 गृहपृष्ठ
               </Link>
               <span aria-hidden="true">/</span>
               <Link
                 to={`/category/${article.category}`}
-                className="font-semibold text-[#C62828] hover:underline"
+                className="font-semibold text-[#F4750E] hover:underline"
               >
                 {category.nepaliName}
               </Link>
             </nav>
 
             {/* Headline */}
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#202124] leading-[1.34] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#061B38] leading-[1.34] tracking-tight">
               {article.title}
             </h1>
 
@@ -359,8 +359,8 @@ export function ArticlePage() {
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[#E5E5E5] py-3.5 text-xs sm:text-sm text-[#555555]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#202124]">
-                    <User className="h-4 w-4 text-[#C62828]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#061B38]">
+                    <User className="h-4 w-4 text-[#F4750E]" aria-hidden="true" />
                     <span>{article.author}</span>
                   </span>
                   <span className="text-[#CCCCCC]" aria-hidden="true">
@@ -411,8 +411,8 @@ export function ArticlePage() {
                     onClick={() => dispatch(setArticleFontScale(option.value))}
                     className={`min-h-[32px] px-2.5 py-1 text-xs font-semibold transition-colors ${
                       fontScale === option.value
-                        ? 'bg-[#202124] text-white'
-                        : 'text-[#555555] hover:text-[#202124]'
+                        ? 'bg-[#061B38] text-white'
+                        : 'text-[#555555] hover:text-[#061B38]'
                     }`}
                   >
                     {option.label}
@@ -458,7 +458,7 @@ export function ArticlePage() {
                         href={videoEmbed.src}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-[#C62828] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#A31F1F]"
+                        className="inline-flex items-center gap-1.5 bg-[#F4750E] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#D45F00]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>भिडियो हेर्नुहोस्</span>
@@ -468,7 +468,7 @@ export function ArticlePage() {
                     article.isVideo && (
                       <div className="mt-3 flex items-start gap-2.5 border border-[#E5E5E5] bg-[#F5F6F7] px-4 py-3 text-xs sm:text-sm text-[#444444]">
                         <Film
-                          className="h-4 w-4 text-[#C62828] shrink-0 mt-0.5"
+                          className="h-4 w-4 text-[#F4750E] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <p>
@@ -491,7 +491,7 @@ export function ArticlePage() {
             {sanitizedHtml ? (
               <div
                 ref={richBodyRef}
-                className={`mt-8 max-w-[68ch] space-y-5 text-[#252525] [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#202124] [&_h2]:mt-7 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-[#202124] [&_h3]:mt-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_a]:text-[#C62828] [&_a]:underline [&_blockquote]:my-6 [&_blockquote]:border-y [&_blockquote]:border-[#E5E5E5] [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:text-[#444444] [&_img]:my-5 [&_img]:w-full [&_img]:border [&_img]:border-[#E5E5E5] ${FONT_SCALE_CLASS[fontScale]}`}
+                className={`mt-8 max-w-[68ch] space-y-5 text-[#252525] [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#061B38] [&_h2]:mt-7 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-[#061B38] [&_h3]:mt-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_a]:text-[#F4750E] [&_a]:underline [&_blockquote]:my-6 [&_blockquote]:border-y [&_blockquote]:border-[#E5E5E5] [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:text-[#444444] [&_img]:my-5 [&_img]:w-full [&_img]:border [&_img]:border-[#E5E5E5] ${FONT_SCALE_CLASS[fontScale]}`}
                 dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
               />
             ) : (
@@ -517,12 +517,12 @@ export function ArticlePage() {
             {/* Tags (Unboxed Inline Links) */}
             {article.tags.length > 0 && (
               <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#E5E5E5] pt-5 text-sm">
-                <span className="font-semibold text-[#202124]">विषयहरू:</span>
+                <span className="font-semibold text-[#061B38]">विषयहरू:</span>
                 {article.tags.map((tag, idx) => (
                   <span key={tag} className="inline-flex items-center gap-3">
                     <Link
                       to={`/search?q=${encodeURIComponent(tag)}`}
-                      className="text-[#555555] hover:text-[#C62828] hover:underline"
+                      className="text-[#555555] hover:text-[#F4750E] hover:underline"
                     >
                       {tag}
                     </Link>
@@ -538,8 +538,8 @@ export function ArticlePage() {
 
             {/* Share Bar */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[#E5E5E5] py-4 no-print">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#202124]">
-                <Share2 className="h-4 w-4 text-[#C62828]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#061B38]">
+                <Share2 className="h-4 w-4 text-[#F4750E]" aria-hidden="true" />
                 <span>समाचार सेयर गर्नुहोस्</span>
               </div>
 
@@ -548,7 +548,7 @@ export function ArticlePage() {
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#202124] hover:border-[#202124] font-[family-name:var(--font-english)]"
+                  className="inline-flex min-h-[40px] items-center border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#061B38] hover:border-[#061B38] font-[family-name:var(--font-english)]"
                 >
                   Facebook
                 </a>
@@ -556,7 +556,7 @@ export function ArticlePage() {
                   href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#202124] hover:border-[#202124] font-[family-name:var(--font-english)]"
+                  className="inline-flex min-h-[40px] items-center border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#061B38] hover:border-[#061B38] font-[family-name:var(--font-english)]"
                 >
                   X
                 </a>
@@ -564,18 +564,18 @@ export function ArticlePage() {
                   href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#202124] hover:border-[#202124] font-[family-name:var(--font-english)]"
+                  className="inline-flex min-h-[40px] items-center border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#061B38] hover:border-[#061B38] font-[family-name:var(--font-english)]"
                 >
                   WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#202124] hover:border-[#C62828] hover:text-[#C62828]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#061B38] hover:border-[#F4750E] hover:text-[#F4750E]"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
                       <span>लिङ्क कपी भयो</span>
                     </>
                   ) : (
@@ -588,7 +588,7 @@ export function ArticlePage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#202124] hover:border-[#202124]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#E5E5E5] px-3.5 text-xs font-semibold text-[#061B38] hover:border-[#061B38]"
                 >
                   <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>प्रिन्ट</span>
@@ -605,13 +605,13 @@ export function ArticlePage() {
                 {previous ? (
                   <Link
                     to={`/news/${previous.slug}`}
-                    className="group border border-[#E5E5E5] p-4 transition-colors hover:border-[#202124]"
+                    className="group border border-[#E5E5E5] p-4 transition-colors hover:border-[#061B38]"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#777777]">
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>अघिल्लो समाचार</span>
                     </span>
-                    <p className="mt-1.5 text-sm font-bold text-[#202124] group-hover:text-[#C62828] leading-snug line-clamp-2">
+                    <p className="mt-1.5 text-sm font-bold text-[#061B38] group-hover:text-[#F4750E] leading-snug line-clamp-2">
                       {previous.title}
                     </p>
                   </Link>
@@ -622,13 +622,13 @@ export function ArticlePage() {
                 {next && (
                   <Link
                     to={`/news/${next.slug}`}
-                    className="group border border-[#E5E5E5] p-4 text-left sm:text-right transition-colors hover:border-[#202124]"
+                    className="group border border-[#E5E5E5] p-4 text-left sm:text-right transition-colors hover:border-[#061B38]"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#777777]">
                       <span>अर्को समाचार</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
-                    <p className="mt-1.5 text-sm font-bold text-[#202124] group-hover:text-[#C62828] leading-snug line-clamp-2">
+                    <p className="mt-1.5 text-sm font-bold text-[#061B38] group-hover:text-[#F4750E] leading-snug line-clamp-2">
                       {next.title}
                     </p>
                   </Link>

@@ -186,7 +186,7 @@ export function HomePage() {
               {/* Secondary Featured Stories */}
               <div className="lg:col-span-5 lg:border-l lg:border-[#E5E5E5] lg:pl-8">
                 <div className="mb-3.5 flex items-baseline justify-between border-b border-[#E5E5E5] pb-2">
-                  <h2 className="text-base font-bold text-[#202124]">
+                  <h2 className="text-base font-bold text-[#061B38]">
                     मुख्य समाचार
                   </h2>
                   <span className="font-[family-name:var(--font-english)] text-[11px] font-medium tracking-wider text-[#777777]">
@@ -266,7 +266,7 @@ export function HomePage() {
                         setLatestLimit((prev) => prev + LOAD_MORE_STEP)
                       }
                       disabled={latestQuery.isFetching}
-                      className="inline-flex min-h-[44px] items-center justify-center border border-[#202124] bg-white px-7 py-2.5 text-sm font-semibold text-[#202124] transition-colors hover:border-[#C62828] hover:bg-[#C62828] hover:text-white disabled:opacity-50"
+                      className="inline-flex min-h-[44px] items-center justify-center border border-[#061B38] bg-white px-7 py-2.5 text-sm font-semibold text-[#061B38] transition-colors hover:border-[#F4750E] hover:bg-[#F4750E] hover:text-white disabled:opacity-50"
                     >
                       {latestQuery.isFetching
                         ? 'लोड हुँदैछ...'
@@ -356,7 +356,7 @@ export function HomePage() {
       {videoItems.length > 0 && (
         <section
           aria-label="भिडियो समाचार"
-          className="bg-[#202124] text-white"
+          className="bg-[#061B38] text-white"
         >
           <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-11 sm:py-12">
             <SectionHeader

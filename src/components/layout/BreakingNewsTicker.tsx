@@ -39,10 +39,10 @@ export function BreakingNewsTicker() {
   return (
     <section
       aria-label="ब्रेकिङ न्युज"
-      className="border-b border-[#E5E5E5] bg-[#202124] text-white"
+      className="border-b border-[#E5E5E5] bg-[#061B38] text-white"
     >
       <div className="mx-auto flex max-w-[1240px] items-center gap-2.5 sm:gap-3 px-4 sm:px-6 py-1.5 sm:py-2">
-        <span className="shrink-0 bg-[#C62828] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-bold tracking-wide text-white whitespace-nowrap">
+        <span className="shrink-0 bg-[#F4750E] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-bold tracking-wide text-white whitespace-nowrap">
           ब्रेकिङ
         </span>
 

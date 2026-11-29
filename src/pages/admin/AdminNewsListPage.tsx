@@ -202,18 +202,18 @@ export function AdminNewsListPage() {
           <div>
             <Link
               to={`/admin/news/edit/${article.id}`}
-              className="line-clamp-2 font-semibold text-[#202124] hover:text-[#C62828] leading-snug"
+              className="line-clamp-2 font-semibold text-[#061B38] hover:text-[#F4750E] leading-snug"
             >
               {article.title}
             </Link>
             <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-[#777777]">
               {article.isFeatured && (
-                <span className="font-[family-name:var(--font-english)] font-semibold text-[#C62828]">
+                <span className="font-[family-name:var(--font-english)] font-semibold text-[#F4750E]">
                   Featured
                 </span>
               )}
               {article.isBreaking && (
-                <span className="font-[family-name:var(--font-english)] font-semibold text-[#202124]">
+                <span className="font-[family-name:var(--font-english)] font-semibold text-[#061B38]">
                   Breaking
                 </span>
               )}
@@ -227,7 +227,7 @@ export function AdminNewsListPage() {
       {
         id: 'category',
         header: 'Category',
-        cellClassName: 'whitespace-nowrap text-xs font-semibold text-[#202124]',
+        cellClassName: 'whitespace-nowrap text-xs font-semibold text-[#061B38]',
         sortValue: (article) => categoryNameMap.get(article.category) ?? article.category,
         cell: (article) => categoryNameMap.get(article.category) ?? article.category,
       },
@@ -276,7 +276,7 @@ export function AdminNewsListPage() {
         header: 'Views',
         align: 'right',
         cellClassName:
-          'font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] tabular-nums whitespace-nowrap',
+          'font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] tabular-nums whitespace-nowrap',
         sortValue: (article) => article.views || 0,
         cell: (article) => (article.views || 0).toLocaleString('en-US'),
       },
@@ -347,7 +347,7 @@ export function AdminNewsListPage() {
         headerAction={
           <Link
             to="/admin/news/create"
-            className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#A31F1F] whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] whitespace-nowrap"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Write New Article</span>
@@ -383,7 +383,7 @@ export function AdminNewsListPage() {
         emptyAction={
           <Link
             to="/admin/news/create"
-            className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Write New Article</span>
@@ -464,7 +464,7 @@ export function AdminNewsListPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 text-[11px]">
-                    <span className="font-semibold text-[#C62828]">
+                    <span className="font-semibold text-[#F4750E]">
                       {categoryNameMap.get(article.category) ?? article.category}
                     </span>
                     <span className="text-[#CCCCCC]" aria-hidden="true">·</span>
@@ -486,7 +486,7 @@ export function AdminNewsListPage() {
                   </div>
                   <Link
                     to={`/admin/news/edit/${article.id}`}
-                    className="mt-1 block line-clamp-2 text-sm font-bold text-[#202124] hover:text-[#C62828]"
+                    className="mt-1 block line-clamp-2 text-sm font-bold text-[#061B38] hover:text-[#F4750E]"
                   >
                     {article.title}
                   </Link>

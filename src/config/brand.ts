@@ -15,8 +15,8 @@ export const BRAND = {
   positioningNepali:
     "सत्य, तथ्य र निष्पक्ष पत्रकारितामा आधारित नेपाली डिजिटल समाचार माध्यम। स्थानीय, प्रादेशिक, राष्ट्रिय तथा अन्तर्राष्ट्रिय सरोकारका सूचना र समाचार प्रवाहमा समर्पित।",
   colors: {
-    primary: "#C8102E",
-    secondary: "#202124",
+    primary: "#F4750E",
+    secondary: "#061B38",
     background: "#FFFFFF",
     neutral: "#F3F4F6",
   },

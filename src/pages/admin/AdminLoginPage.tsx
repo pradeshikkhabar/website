@@ -117,14 +117,14 @@ export function AdminLoginPage() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#F5F6F7] text-[#252525]">
         {/* Crisp Editorial Top Accent Bar */}
-        <div className="h-1 w-full bg-[#C62828]" aria-hidden="true" />
+        <div className="h-1 w-full bg-[#F4750E]" aria-hidden="true" />
 
         {/* Subtle Top Utility Strip */}
         <header className="w-full border-b border-[#E5E5E5] bg-white">
           <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#555555] transition-colors hover:text-[#C62828] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#555555] transition-colors hover:text-[#F4750E] whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span className="font-[family-name:var(--font-english)] font-semibold">
@@ -167,7 +167,7 @@ export function AdminLoginPage() {
                 <div className="flex items-baseline justify-between gap-2">
                   <h1
                     id="admin-login-heading"
-                    className="font-[family-name:var(--font-english)] text-lg sm:text-xl font-bold text-[#202124]"
+                    className="font-[family-name:var(--font-english)] text-lg sm:text-xl font-bold text-[#061B38]"
                   >
                     Admin Portal Sign In
                   </h1>
@@ -181,7 +181,7 @@ export function AdminLoginPage() {
                 {redirectTarget !== "/admin" && (
                   <p className="mt-2 text-xs text-[#555555] font-[family-name:var(--font-english)]">
                     Destination after login:{" "}
-                    <span className="font-mono font-semibold text-[#202124]">
+                    <span className="font-mono font-semibold text-[#061B38]">
                       {redirectTarget}
                     </span>
                   </p>
@@ -204,7 +204,7 @@ export function AdminLoginPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
-                      className="flex items-start gap-2.5 border border-red-200 bg-red-50 px-3.5 py-3 text-xs sm:text-sm text-[#A31F1F]"
+                      className="flex items-start gap-2.5 border border-red-200 bg-red-50 px-3.5 py-3 text-xs sm:text-sm text-[#D45F00]"
                     >
                       <AlertCircle
                         className="h-4 w-4 shrink-0 mt-0.5"
@@ -241,9 +241,9 @@ export function AdminLoginPage() {
                 <div>
                   <label
                     htmlFor="admin-identifier"
-                    className="block font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] mb-1.5"
+                    className="block font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] mb-1.5"
                   >
-                    Username or Email <span className="text-[#C62828]">*</span>
+                    Username or Email <span className="text-[#F4750E]">*</span>
                   </label>
                   <div className="relative">
                     <User
@@ -269,9 +269,9 @@ export function AdminLoginPage() {
                       aria-describedby={
                         identifierError ? "admin-identifier-error" : undefined
                       }
-                      className={`h-11 w-full border bg-white pl-10 pr-3.5 font-[family-name:var(--font-english)] text-sm text-[#202124] placeholder:text-[#888888] transition-colors focus:outline-none focus:border-[#C62828] disabled:bg-[#F5F6F7] disabled:text-[#777777] ${
+                      className={`h-11 w-full border bg-white pl-10 pr-3.5 font-[family-name:var(--font-english)] text-sm text-[#061B38] placeholder:text-[#888888] transition-colors focus:outline-none focus:border-[#F4750E] disabled:bg-[#F5F6F7] disabled:text-[#777777] ${
                         identifierError
-                          ? "border-[#C62828]"
+                          ? "border-[#F4750E]"
                           : "border-[#D4D4D4]"
                       }`}
                     />
@@ -280,7 +280,7 @@ export function AdminLoginPage() {
                     <p
                       id="admin-identifier-error"
                       role="alert"
-                      className="mt-1.5 font-[family-name:var(--font-english)] text-xs font-medium text-[#C62828]"
+                      className="mt-1.5 font-[family-name:var(--font-english)] text-xs font-medium text-[#F4750E]"
                     >
                       {identifierError}
                     </p>
@@ -291,9 +291,9 @@ export function AdminLoginPage() {
                 <div>
                   <label
                     htmlFor="admin-password"
-                    className="block font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] mb-1.5"
+                    className="block font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] mb-1.5"
                   >
-                    Password <span className="text-[#C62828]">*</span>
+                    Password <span className="text-[#F4750E]">*</span>
                   </label>
                   <div className="relative">
                     <Lock
@@ -318,8 +318,8 @@ export function AdminLoginPage() {
                       aria-describedby={
                         passwordError ? "admin-password-error" : undefined
                       }
-                      className={`h-11 w-full border bg-white pl-10 pr-11 font-[family-name:var(--font-english)] text-sm text-[#202124] placeholder:text-[#888888] transition-colors focus:outline-none focus:border-[#C62828] disabled:bg-[#F5F6F7] disabled:text-[#777777] ${
-                        passwordError ? "border-[#C62828]" : "border-[#D4D4D4]"
+                      className={`h-11 w-full border bg-white pl-10 pr-11 font-[family-name:var(--font-english)] text-sm text-[#061B38] placeholder:text-[#888888] transition-colors focus:outline-none focus:border-[#F4750E] disabled:bg-[#F5F6F7] disabled:text-[#777777] ${
+                        passwordError ? "border-[#F4750E]" : "border-[#D4D4D4]"
                       }`}
                     />
                     <button
@@ -330,7 +330,7 @@ export function AdminLoginPage() {
                         showPassword ? "Hide password" : "Show password"
                       }
                       aria-pressed={showPassword}
-                      className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#666666] transition-colors hover:text-[#202124] disabled:opacity-50"
+                      className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[#666666] transition-colors hover:text-[#061B38] disabled:opacity-50"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -343,7 +343,7 @@ export function AdminLoginPage() {
                     <p
                       id="admin-password-error"
                       role="alert"
-                      className="mt-1.5 font-[family-name:var(--font-english)] text-xs font-medium text-[#C62828]"
+                      className="mt-1.5 font-[family-name:var(--font-english)] text-xs font-medium text-[#F4750E]"
                     >
                       {passwordError}
                     </p>
@@ -358,7 +358,7 @@ export function AdminLoginPage() {
                       checked={rememberMe}
                       disabled={isSubmitting || loginSuccess}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-4 w-4 accent-[#C62828] border-[#D4D4D4]"
+                      className="h-4 w-4 accent-[#F4750E] border-[#D4D4D4]"
                     />
                     <span className="font-[family-name:var(--font-english)] font-medium">
                       Remember me
@@ -368,7 +368,7 @@ export function AdminLoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowForgotNotice((prev) => !prev)}
-                    className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#C62828] hover:text-[#A31F1F] hover:underline whitespace-nowrap"
+                    className="font-[family-name:var(--font-english)] text-xs font-semibold text-[#F4750E] hover:text-[#D45F00] hover:underline whitespace-nowrap"
                   >
                     Forgot Password?
                   </button>
@@ -386,17 +386,17 @@ export function AdminLoginPage() {
                       className="flex items-start gap-2.5 border border-[#E5E5E5] bg-[#F5F6F7] px-3.5 py-3 text-xs text-[#444444] font-[family-name:var(--font-english)] leading-relaxed"
                     >
                       <Info
-                        className="h-4 w-4 shrink-0 text-[#C62828] mt-0.5"
+                        className="h-4 w-4 shrink-0 text-[#F4750E] mt-0.5"
                         aria-hidden="true"
                       />
                       <div>
-                        <p className="font-semibold text-[#202124]">
+                        <p className="font-semibold text-[#061B38]">
                           Need help resetting your password?
                         </p>
                         <p className="mt-0.5">
                           Please contact the Pradeshik Khabar system
                           administrator at{" "}
-                          <span className="font-semibold text-[#202124]">
+                          <span className="font-semibold text-[#061B38]">
                             {BRAND.email}
                           </span>{" "}
                           to reset your editorial credentials.
@@ -410,7 +410,7 @@ export function AdminLoginPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || loginSuccess}
-                  className="flex h-11 w-full items-center justify-center gap-2 bg-[#C62828] px-4 font-[family-name:var(--font-english)] text-sm font-semibold text-white transition-colors hover:bg-[#A31F1F] disabled:opacity-75 whitespace-nowrap"
+                  className="flex h-11 w-full items-center justify-center gap-2 bg-[#F4750E] px-4 font-[family-name:var(--font-english)] text-sm font-semibold text-white transition-colors hover:bg-[#D45F00] disabled:opacity-75 whitespace-nowrap"
                 >
                   {isSubmitting ? (
                     <>

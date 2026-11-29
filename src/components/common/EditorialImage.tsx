@@ -54,8 +54,8 @@ export function EditorialImage({
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F5F6F7] p-6 text-center text-[#777777]">
-          <Newspaper className="h-7 w-7 text-[#C62828]/70" strokeWidth={1.5} />
-          <span className="text-xs font-medium text-[#202124]">
+          <Newspaper className="h-7 w-7 text-[#F4750E]/70" strokeWidth={1.5} />
+          <span className="text-xs font-medium text-[#061B38]">
             {BRAND.nepaliName}
           </span>
         </div>

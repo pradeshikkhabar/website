@@ -31,8 +31,8 @@ export function ToastMessage({
     notice?.type === 'success'
       ? 'border-[#16A34A]/40 bg-[#F0FDF4] text-[#14532D]'
       : notice?.type === 'error'
-        ? 'border-[#C62828]/40 bg-[#FEF2F2] text-[#7F1D1D]'
-        : 'border-[#E5E5E5] bg-white text-[#202124]';
+        ? 'border-[#F4750E]/40 bg-[#FEF2F2] text-[#7F1D1D]'
+        : 'border-[#E5E5E5] bg-white text-[#061B38]';
 
   return (
     <AnimatePresence>
@@ -55,7 +55,7 @@ export function ToastMessage({
               />
             ) : notice.type === 'error' ? (
               <AlertCircle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#C62828]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#F4750E]"
                 aria-hidden="true"
               />
             ) : (

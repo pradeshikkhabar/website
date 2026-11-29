@@ -15,7 +15,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="mt-16 border-t-4 border-[#C62828] bg-[#202124] text-neutral-300">
+    <footer className="mt-16 border-t-4 border-[#F4750E] bg-[#061B38] text-neutral-300">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Column 1: Brand Identity & Company Intro */}
@@ -30,14 +30,14 @@ export function Footer() {
 
             <div className="mt-5 space-y-2 text-sm text-neutral-300">
               <p className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-[#C62828] shrink-0" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#F4750E] shrink-0" aria-hidden="true" />
                 <span>
                   {settings.general.location || BRAND.location} (
                   {settings.general.locationNepali || BRAND.locationNepali})
                 </span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[#C62828] shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#F4750E] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${settings.general.contactEmail || BRAND.email}`}
                   className="font-[family-name:var(--font-english)] hover:text-white hover:underline"
@@ -139,7 +139,7 @@ export function Footer() {
                   to="/admin"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-300 transition-colors hover:text-white"
                 >
-                  <LayoutDashboard className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+                  <LayoutDashboard className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
                   <span>Admin Dashboard</span>
                 </Link>
               </li>

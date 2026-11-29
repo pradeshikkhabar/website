@@ -69,7 +69,7 @@ export function NewsCard({
           <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
             {article.isBreaking && (
               <>
-                <span className="font-bold text-[#C62828] tracking-wide">
+                <span className="font-bold text-[#F4750E] tracking-wide">
                   ताजा
                 </span>
                 <span className="text-[#777777]" aria-hidden="true">
@@ -81,7 +81,7 @@ export function NewsCard({
               <>
                 <Link
                   to={categoryHref}
-                  className="font-semibold text-[#C62828] transition-colors duration-150 hover:underline"
+                  className="font-semibold text-[#F4750E] transition-colors duration-150 hover:underline"
                 >
                   {categoryConfig.nepaliName}
                 </Link>
@@ -107,10 +107,10 @@ export function NewsCard({
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-[1.75rem] lg:text-[2rem] font-extrabold text-[#202124] leading-[1.32] tracking-tight">
+          <h2 className="text-2xl sm:text-[1.75rem] lg:text-[2rem] font-extrabold text-[#061B38] leading-[1.32] tracking-tight">
             <Link
               to={articleHref}
-              className="transition-colors duration-200 group-hover:text-[#C62828]"
+              className="transition-colors duration-200 group-hover:text-[#F4750E]"
             >
               {article.title}
             </Link>
@@ -135,7 +135,7 @@ export function NewsCard({
               <>
                 <Link
                   to={categoryHref}
-                  className="font-semibold text-[#C62828] transition-colors duration-150 hover:underline"
+                  className="font-semibold text-[#F4750E] transition-colors duration-150 hover:underline"
                 >
                   {categoryConfig.nepaliName}
                 </Link>
@@ -151,10 +151,10 @@ export function NewsCard({
               {dateText}
             </time>
           </div>
-          <h3 className="text-base sm:text-[1.0625rem] font-bold text-[#202124] leading-[1.42]">
+          <h3 className="text-base sm:text-[1.0625rem] font-bold text-[#061B38] leading-[1.42]">
             <Link
               to={articleHref}
-              className="transition-colors duration-200 group-hover:text-[#C62828]"
+              className="transition-colors duration-200 group-hover:text-[#F4750E]"
             >
               {article.title}
             </Link>
@@ -192,7 +192,7 @@ export function NewsCard({
               <>
                 <Link
                   to={categoryHref}
-                  className="font-semibold text-[#C62828] transition-colors duration-150 hover:underline"
+                  className="font-semibold text-[#F4750E] transition-colors duration-150 hover:underline"
                 >
                   {categoryConfig.nepaliName}
                 </Link>
@@ -216,10 +216,10 @@ export function NewsCard({
               </>
             )}
           </div>
-          <h3 className="text-lg sm:text-xl font-bold text-[#202124] leading-[1.4]">
+          <h3 className="text-lg sm:text-xl font-bold text-[#061B38] leading-[1.4]">
             <Link
               to={articleHref}
-              className="transition-colors duration-200 group-hover:text-[#C62828]"
+              className="transition-colors duration-200 group-hover:text-[#F4750E]"
             >
               {article.title}
             </Link>
@@ -242,7 +242,7 @@ export function NewsCard({
             <>
               <Link
                 to={categoryHref}
-                className="font-semibold text-[#C62828] hover:underline"
+                className="font-semibold text-[#F4750E] hover:underline"
               >
                 {categoryConfig.nepaliName}
               </Link>
@@ -253,10 +253,10 @@ export function NewsCard({
             {dateText}
           </time>
         </div>
-        <h3 className="text-[15px] font-semibold text-[#202124] leading-[1.48]">
+        <h3 className="text-[15px] font-semibold text-[#061B38] leading-[1.48]">
           <Link
             to={articleHref}
-            className="transition-colors duration-200 group-hover:text-[#C62828]"
+            className="transition-colors duration-200 group-hover:text-[#F4750E]"
           >
             {article.title}
           </Link>
@@ -276,7 +276,7 @@ export function NewsCard({
             aspectClass="aspect-[16/10]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end justify-between p-4">
-            <span className="inline-flex h-11 w-11 items-center justify-center bg-[#C62828] text-white transform-gpu transition-transform duration-200 ease-out group-hover:scale-105">
+            <span className="inline-flex h-11 w-11 items-center justify-center bg-[#F4750E] text-white transform-gpu transition-transform duration-200 ease-out group-hover:scale-105">
               <Play
                 className="h-5 w-5 fill-current ml-0.5"
                 aria-hidden="true"
@@ -299,7 +299,7 @@ export function NewsCard({
             <Link
               to={categoryHref}
               className={`font-semibold transition-colors duration-150 hover:underline ${
-                dark ? "text-red-400" : "text-[#C62828]"
+                dark ? "text-red-400" : "text-[#F4750E]"
               }`}
             >
               {categoryConfig.nepaliName}
@@ -311,13 +311,13 @@ export function NewsCard({
           </div>
           <h3
             className={`text-base sm:text-[1.0625rem] font-bold leading-[1.42] ${
-              dark ? "text-white" : "text-[#202124]"
+              dark ? "text-white" : "text-[#061B38]"
             }`}
           >
             <Link
               to={articleHref}
               className={`transition-colors duration-200 ${
-                dark ? "group-hover:text-red-300" : "group-hover:text-[#C62828]"
+                dark ? "group-hover:text-red-300" : "group-hover:text-[#F4750E]"
               }`}
             >
               {article.title}
@@ -345,7 +345,7 @@ export function NewsCard({
             <>
               <Link
                 to={categoryHref}
-                className="font-semibold text-[#C62828] transition-colors duration-150 hover:underline"
+                className="font-semibold text-[#F4750E] transition-colors duration-150 hover:underline"
               >
                 {categoryConfig.nepaliName}
               </Link>
@@ -362,10 +362,10 @@ export function NewsCard({
           </time>
         </div>
 
-        <h3 className="text-base sm:text-[1.0625rem] font-bold text-[#202124] leading-[1.42]">
+        <h3 className="text-base sm:text-[1.0625rem] font-bold text-[#061B38] leading-[1.42]">
           <Link
             to={articleHref}
-            className="transition-colors duration-200 group-hover:text-[#C62828]"
+            className="transition-colors duration-200 group-hover:text-[#F4750E]"
           >
             {article.title}
           </Link>

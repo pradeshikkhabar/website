@@ -44,7 +44,7 @@ export function ScrollToTopButton() {
             duration: reducedMotion ? 0 : MOTION_TIMING.micro,
             ease: EDITORIAL_EASE,
           }}
-          className="no-print fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex h-11 w-11 items-center justify-center border border-[#202124] bg-[#202124] text-white shadow-sm transition-colors duration-150 hover:border-[#C62828] hover:bg-[#C62828] cursor-pointer"
+          className="no-print fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex h-11 w-11 items-center justify-center border border-[#061B38] bg-[#061B38] text-white shadow-sm transition-colors duration-150 hover:border-[#F4750E] hover:bg-[#F4750E] cursor-pointer"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </motion.button>

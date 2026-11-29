@@ -247,7 +247,7 @@ export function AdminCategoriesPage() {
           <button
             type="button"
             onClick={openCreateDialog}
-            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Category</span>
@@ -273,7 +273,7 @@ export function AdminCategoriesPage() {
           <button
             type="button"
             onClick={openCreateDialog}
-            className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Category</span>
@@ -286,7 +286,7 @@ export function AdminCategoriesPage() {
             sortValue: (cat) => cat.englishName,
             cell: (cat) => (
               <div>
-                <p className="font-bold text-[#202124]">{cat.nepaliName}</p>
+                <p className="font-bold text-[#061B38]">{cat.nepaliName}</p>
                 <p className="font-[family-name:var(--font-english)] text-xs text-[#777777]">
                   {cat.englishName}
                 </p>
@@ -320,7 +320,7 @@ export function AdminCategoriesPage() {
             align: "right",
             sortValue: (cat) => articleCounts.get(cat.slug) ?? 0,
             cellClassName:
-              "font-[family-name:var(--font-english)] text-xs font-bold text-[#202124] tabular-nums whitespace-nowrap",
+              "font-[family-name:var(--font-english)] text-xs font-bold text-[#061B38] tabular-nums whitespace-nowrap",
             cell: (cat) => articleCounts.get(cat.slug) ?? 0,
           },
           {
@@ -397,14 +397,14 @@ export function AdminCategoriesPage() {
             <button
               type="button"
               onClick={closeFormDialog}
-              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               form="category-editor-form"
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>{editing ? "Save Category Changes" : "Add Category"}</span>
@@ -420,7 +420,7 @@ export function AdminCategoriesPage() {
           {formError && (
             <div
               role="alert"
-              className="border border-[#C62828] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#C62828]"
+              className="border border-[#F4750E] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#F4750E]"
             >
               {formError}
             </div>
@@ -432,7 +432,7 @@ export function AdminCategoriesPage() {
                 htmlFor="cat-nepali"
                 className="block text-xs font-semibold text-[#555555]"
               >
-                Nepali Name <span className="text-[#C62828]">*</span>
+                Nepali Name <span className="text-[#F4750E]">*</span>
               </label>
               <input
                 id="cat-nepali"
@@ -443,7 +443,7 @@ export function AdminCategoriesPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="जस्तै: प्रविधि"
-                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -452,7 +452,7 @@ export function AdminCategoriesPage() {
                 htmlFor="cat-english"
                 className="block text-xs font-semibold text-[#555555]"
               >
-                English Name <span className="text-[#C62828]">*</span>
+                English Name <span className="text-[#F4750E]">*</span>
               </label>
               <input
                 id="cat-english"
@@ -468,7 +468,7 @@ export function AdminCategoriesPage() {
                   if (formError) setFormError("");
                 }}
                 placeholder="e.g. Technology"
-                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
           </div>
@@ -479,7 +479,7 @@ export function AdminCategoriesPage() {
               className="block text-xs font-semibold text-[#555555]"
             >
               URL Slug (/category/:type){" "}
-              <span className="text-[#C62828]">*</span>
+              <span className="text-[#F4750E]">*</span>
             </label>
             <input
               id="cat-slug"
@@ -490,7 +490,7 @@ export function AdminCategoriesPage() {
                 if (formError) setFormError("");
               }}
               placeholder="technology"
-              className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#202124] focus:border-[#C62828] focus:outline-none"
+              className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm font-[family-name:var(--font-english)] text-[#061B38] focus:border-[#F4750E] focus:outline-none"
             />
           </div>
 
@@ -509,7 +509,7 @@ export function AdminCategoriesPage() {
                 setForm((p) => ({ ...p, description: e.target.value }))
               }
               placeholder="वर्गको संक्षिप्त परिचय..."
-              className="mt-1 w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+              className="mt-1 w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
             />
           </div>
 
@@ -529,7 +529,7 @@ export function AdminCategoriesPage() {
                   setForm((p) => ({ ...p, seoTitle: e.target.value }))
                 }
                 placeholder="Auto-generated if left blank"
-                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
@@ -548,12 +548,12 @@ export function AdminCategoriesPage() {
                   setForm((p) => ({ ...p, seoDescription: e.target.value }))
                 }
                 placeholder="Defaults to category description"
-                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
           </div>
 
-          <label className="flex items-center justify-between border-t border-[#E5E5E5] pt-3.5 text-sm font-medium text-[#202124] cursor-pointer">
+          <label className="flex items-center justify-between border-t border-[#E5E5E5] pt-3.5 text-sm font-medium text-[#061B38] cursor-pointer">
             <span>Active in Public Navigation</span>
             <input
               type="checkbox"
@@ -561,7 +561,7 @@ export function AdminCategoriesPage() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, isActive: e.target.checked }))
               }
-              className="h-4 w-4 accent-[#C62828]"
+              className="h-4 w-4 accent-[#F4750E]"
             />
           </label>
         </form>
@@ -578,14 +578,14 @@ export function AdminCategoriesPage() {
             <button
               type="button"
               onClick={() => setDeleteTarget(null)}
-              className="min-h-[38px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+              className="min-h-[38px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={confirmDelete}
-              className="min-h-[38px] bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+              className="min-h-[38px] bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
             >
               {deleteTargetAssignedCount > 0
                 ? "Reassign & Delete"
@@ -599,7 +599,7 @@ export function AdminCategoriesPage() {
             <div className="space-y-3 text-sm text-[#444444]">
               <p>
                 This category currently has{" "}
-                <strong className="text-[#C62828] tabular-nums">
+                <strong className="text-[#F4750E] tabular-nums">
                   {deleteTargetAssignedCount}
                 </strong>{" "}
                 assigned article(s). You must reassign those articles to another
@@ -608,7 +608,7 @@ export function AdminCategoriesPage() {
               <div>
                 <label
                   htmlFor="reassign-category"
-                  className="block text-xs font-semibold text-[#202124]"
+                  className="block text-xs font-semibold text-[#061B38]"
                 >
                   Reassign articles to:
                 </label>

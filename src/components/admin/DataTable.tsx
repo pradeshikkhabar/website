@@ -466,7 +466,7 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] px-4 sm:px-5 py-4">
           <div className="min-w-0">
             {title && (
-              <h2 className="font-[family-name:var(--font-english)] text-base font-bold text-[#202124] leading-snug">
+              <h2 className="font-[family-name:var(--font-english)] text-base font-bold text-[#061B38] leading-snug">
                 {title}{' '}
                 <span className="font-normal text-[#777777] tabular-nums">
                   ({totalItems})
@@ -497,8 +497,8 @@ export function DataTable<T>({
                 onClick={() => updateTab(tab.id)}
                 className={`inline-flex min-h-[34px] items-center gap-1.5 px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#202124] text-white'
-                    : 'text-[#555555] hover:bg-[#F5F6F7] hover:text-[#202124]'
+                    ? 'bg-[#061B38] text-white'
+                    : 'text-[#555555] hover:bg-[#F5F6F7] hover:text-[#061B38]'
                 }`}
               >
                 <span className="font-[family-name:var(--font-english)]">{tab.label}</span>
@@ -531,14 +531,14 @@ export function DataTable<T>({
                   onChange={(e) => updateSearch(e.target.value)}
                   placeholder={searchPlaceholder}
                   aria-label={searchPlaceholder}
-                  className="h-9 w-full border border-[#CCCCCC] bg-white pl-9 pr-8 text-sm text-[#202124] placeholder:text-[#777777] focus:border-[#C62828] focus:outline-none"
+                  className="h-9 w-full border border-[#CCCCCC] bg-white pl-9 pr-8 text-sm text-[#061B38] placeholder:text-[#777777] focus:border-[#F4750E] focus:outline-none"
                 />
                 {resolvedSearch && (
                   <button
                     type="button"
                     onClick={() => updateSearch('')}
                     aria-label="Clear search"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#202124]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#061B38]"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -599,7 +599,7 @@ export function DataTable<T>({
               <button
                 type="button"
                 onClick={handleResetAll}
-                className="inline-flex h-9 items-center gap-1.5 border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] transition-colors hover:border-[#202124] hover:text-[#202124] whitespace-nowrap shrink-0"
+                className="inline-flex h-9 items-center gap-1.5 border border-[#CCCCCC] bg-white px-3 font-[family-name:var(--font-english)] text-xs font-semibold text-[#555555] transition-colors hover:border-[#061B38] hover:text-[#061B38] whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset</span>
@@ -623,8 +623,8 @@ export function DataTable<T>({
                   title="Table view"
                   className={`inline-flex h-9 w-9 items-center justify-center transition-colors ${
                     viewMode === 'table'
-                      ? 'bg-[#202124] text-white'
-                      : 'text-[#555555] hover:bg-[#F5F6F7] hover:text-[#202124]'
+                      ? 'bg-[#061B38] text-white'
+                      : 'text-[#555555] hover:bg-[#F5F6F7] hover:text-[#061B38]'
                   }`}
                 >
                   <List className="h-4 w-4" aria-hidden="true" />
@@ -636,8 +636,8 @@ export function DataTable<T>({
                   title="Grid view"
                   className={`inline-flex h-9 w-9 items-center justify-center border-l border-[#CCCCCC] transition-colors ${
                     viewMode === 'grid'
-                      ? 'bg-[#202124] text-white'
-                      : 'text-[#555555] hover:bg-[#F5F6F7] hover:text-[#202124]'
+                      ? 'bg-[#061B38] text-white'
+                      : 'text-[#555555] hover:bg-[#F5F6F7] hover:text-[#061B38]'
                   }`}
                 >
                   <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -650,7 +650,7 @@ export function DataTable<T>({
 
       {/* Bulk Action Selection Bar */}
       {selectable && selectedRows.length > 0 && bulkActions && bulkActions.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] bg-[#202124] px-4 py-2.5 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] bg-[#061B38] px-4 py-2.5 text-white">
           <div className="flex items-center gap-3 text-xs font-[family-name:var(--font-english)]">
             <span className="font-semibold tabular-nums">
               {selectedRows.length} {selectedRows.length === 1 ? 'item' : 'items'} selected
@@ -669,7 +669,7 @@ export function DataTable<T>({
             align="right"
             size="sm"
             minWidth={204}
-            triggerClassName="border-white/25 bg-white text-[#202124] hover:border-white"
+            triggerClassName="border-white/25 bg-white text-[#061B38] hover:border-white"
             items={bulkActions.map((action) => ({
               id: action.id,
               label: action.label,
@@ -692,7 +692,7 @@ export function DataTable<T>({
       {visibleRows.length === 0 ? (
         <div className="p-10 sm:p-12 text-center">
           {emptyIcon && <div className="mb-3 flex justify-center">{emptyIcon}</div>}
-          <p className="text-base font-bold text-[#202124]">{emptyTitle}</p>
+          <p className="text-base font-bold text-[#061B38]">{emptyTitle}</p>
           <p className="mt-1.5 text-sm text-[#777777] max-w-md mx-auto">
             {emptyDescription}
           </p>
@@ -701,7 +701,7 @@ export function DataTable<T>({
               <button
                 type="button"
                 onClick={handleResetAll}
-                className="inline-flex min-h-[40px] items-center gap-2 border border-[#202124] bg-white px-4 text-sm font-semibold text-[#202124] hover:bg-[#F5F6F7]"
+                className="inline-flex min-h-[40px] items-center gap-2 border border-[#061B38] bg-white px-4 text-sm font-semibold text-[#061B38] hover:bg-[#F5F6F7]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>Reset Filters</span>
@@ -750,7 +750,7 @@ export function DataTable<T>({
                             type="checkbox"
                             checked={selectedIds.has(id)}
                             onChange={() => toggleRowSelection(id)}
-                            className="h-4 w-4 accent-[#C62828]"
+                            className="h-4 w-4 accent-[#F4750E]"
                           />
                           <span>Select</span>
                         </label>
@@ -770,7 +770,7 @@ export function DataTable<T>({
                         type="checkbox"
                         checked={selectedIds.has(id)}
                         onChange={() => toggleRowSelection(id)}
-                        className="h-4 w-4 accent-[#C62828]"
+                        className="h-4 w-4 accent-[#F4750E]"
                       />
                       <span>Select row</span>
                     </label>
@@ -815,7 +815,7 @@ export function DataTable<T>({
                         }}
                         onChange={toggleSelectAllVisible}
                         aria-label="Select all rows on this page"
-                        className="h-4 w-4 accent-[#C62828]"
+                        className="h-4 w-4 accent-[#F4750E]"
                       />
                     </th>
                   )}
@@ -852,16 +852,16 @@ export function DataTable<T>({
                           <button
                             type="button"
                             onClick={() => handleToggleSort(col)}
-                            className={`inline-flex items-center gap-1.5 uppercase hover:text-[#202124] transition-colors ${
-                              isSorted ? 'text-[#202124]' : 'text-[#555555]'
+                            className={`inline-flex items-center gap-1.5 uppercase hover:text-[#061B38] transition-colors ${
+                              isSorted ? 'text-[#061B38]' : 'text-[#555555]'
                             }`}
                           >
                             <span>{col.header}</span>
                             {isSorted ? (
                               sortState.direction === 'asc' ? (
-                                <ArrowUp className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+                                <ArrowUp className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
                               ) : (
-                                <ArrowDown className="h-3.5 w-3.5 text-[#C62828]" aria-hidden="true" />
+                                <ArrowDown className="h-3.5 w-3.5 text-[#F4750E]" aria-hidden="true" />
                               )
                             ) : (
                               <ArrowUpDown className="h-3 w-3 opacity-55" aria-hidden="true" />
@@ -903,7 +903,7 @@ export function DataTable<T>({
                             checked={isSelected}
                             onChange={() => toggleRowSelection(id)}
                             aria-label={`Select row ${id}`}
-                            className="h-4 w-4 accent-[#C62828]"
+                            className="h-4 w-4 accent-[#F4750E]"
                           />
                         </td>
                       )}
@@ -964,9 +964,9 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3 text-xs text-[#555555]">
           <div className="flex flex-wrap items-center gap-3 font-[family-name:var(--font-english)] tabular-nums">
             <span>
-              Showing <strong className="font-semibold text-[#202124]">{rangeStart}</strong>–
-              <strong className="font-semibold text-[#202124]">{rangeEnd}</strong> of{' '}
-              <strong className="font-semibold text-[#202124]">{totalItems}</strong>
+              Showing <strong className="font-semibold text-[#061B38]">{rangeStart}</strong>–
+              <strong className="font-semibold text-[#061B38]">{rangeEnd}</strong> of{' '}
+              <strong className="font-semibold text-[#061B38]">{totalItems}</strong>
             </span>
 
             {pageSizeOptions.length > 1 && (
@@ -1001,7 +1001,7 @@ export function DataTable<T>({
                 disabled={safePage <= 1}
                 onClick={() => setPage(1)}
                 aria-label="First page"
-                className="inline-flex h-8 w-8 items-center justify-center border border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124] disabled:opacity-40"
+                className="inline-flex h-8 w-8 items-center justify-center border border-[#E5E5E5] bg-white text-[#061B38] hover:border-[#061B38] disabled:opacity-40"
               >
                 <ChevronsLeft className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -1010,7 +1010,7 @@ export function DataTable<T>({
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 aria-label="Previous page"
-                className="inline-flex h-8 items-center gap-1 border border-[#E5E5E5] bg-white px-2.5 font-[family-name:var(--font-english)] font-semibold text-[#202124] hover:border-[#202124] disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 border border-[#E5E5E5] bg-white px-2.5 font-[family-name:var(--font-english)] font-semibold text-[#061B38] hover:border-[#061B38] disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Prev</span>
@@ -1033,8 +1033,8 @@ export function DataTable<T>({
                       aria-current={entry === safePage ? 'page' : undefined}
                       className={`inline-flex h-8 min-w-[32px] items-center justify-center border px-2 font-[family-name:var(--font-english)] font-semibold tabular-nums transition-colors ${
                         entry === safePage
-                          ? 'border-[#C62828] bg-[#C62828] text-white'
-                          : 'border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124]'
+                          ? 'border-[#F4750E] bg-[#F4750E] text-white'
+                          : 'border-[#E5E5E5] bg-white text-[#061B38] hover:border-[#061B38]'
                       }`}
                     >
                       {entry}
@@ -1043,7 +1043,7 @@ export function DataTable<T>({
                 )}
               </div>
 
-              <span className="sm:hidden px-2 font-[family-name:var(--font-english)] font-semibold text-[#202124] tabular-nums">
+              <span className="sm:hidden px-2 font-[family-name:var(--font-english)] font-semibold text-[#061B38] tabular-nums">
                 {safePage} / {totalPages}
               </span>
 
@@ -1052,7 +1052,7 @@ export function DataTable<T>({
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 aria-label="Next page"
-                className="inline-flex h-8 items-center gap-1 border border-[#E5E5E5] bg-white px-2.5 font-[family-name:var(--font-english)] font-semibold text-[#202124] hover:border-[#202124] disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 border border-[#E5E5E5] bg-white px-2.5 font-[family-name:var(--font-english)] font-semibold text-[#061B38] hover:border-[#061B38] disabled:opacity-40"
               >
                 <span className="hidden sm:inline">Next</span>
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1062,7 +1062,7 @@ export function DataTable<T>({
                 disabled={safePage >= totalPages}
                 onClick={() => setPage(totalPages)}
                 aria-label="Last page"
-                className="inline-flex h-8 w-8 items-center justify-center border border-[#E5E5E5] bg-white text-[#202124] hover:border-[#202124] disabled:opacity-40"
+                className="inline-flex h-8 w-8 items-center justify-center border border-[#E5E5E5] bg-white text-[#061B38] hover:border-[#061B38] disabled:opacity-40"
               >
                 <ChevronsRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

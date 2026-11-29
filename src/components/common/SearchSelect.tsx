@@ -422,22 +422,22 @@ export function SearchSelect({
             SIZE_CLASSES[size]
           } ${
             invalid
-              ? "border-[#C62828] text-[#202124]"
+              ? "border-[#F4750E] text-[#061B38]"
               : open
-                ? "border-[#C62828] text-[#202124]"
-                : "border-[#CCCCCC] text-[#202124] hover:border-[#888888] focus-visible:border-[#C62828]"
+                ? "border-[#F4750E] text-[#061B38]"
+                : "border-[#CCCCCC] text-[#061B38] hover:border-[#888888] focus-visible:border-[#F4750E]"
           } ${showClearButton ? "pr-12" : ""} ${triggerClassName}`}
         >
           <span
             className={`truncate ${
-              selectedOption ? "text-[#202124]" : "text-[#777777]"
+              selectedOption ? "text-[#061B38]" : "text-[#777777]"
             }`}
           >
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <ChevronDown
             className={`h-4 w-4 shrink-0 text-[#666666] transition-transform duration-150 ${
-              open ? "rotate-180 text-[#C62828]" : ""
+              open ? "rotate-180 text-[#F4750E]" : ""
             }`}
             aria-hidden="true"
           />
@@ -448,7 +448,7 @@ export function SearchSelect({
             type="button"
             onClick={handleClear}
             aria-label="Clear selection"
-            className="absolute right-7 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#202124] cursor-pointer"
+            className="absolute right-7 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#061B38] cursor-pointer"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -491,7 +491,7 @@ export function SearchSelect({
                     aria-label={searchPlaceholder}
                     aria-controls={listboxId}
                     aria-activedescendant={activeDescendantId}
-                    className="h-8 w-full border border-[#CCCCCC] bg-white pl-8 pr-7 text-xs sm:text-sm text-[#202124] placeholder:text-[#777777] focus:border-[#C62828] focus:outline-none"
+                    className="h-8 w-full border border-[#CCCCCC] bg-white pl-8 pr-7 text-xs sm:text-sm text-[#061B38] placeholder:text-[#777777] focus:border-[#F4750E] focus:outline-none"
                   />
                   {query && (
                     <button
@@ -501,7 +501,7 @@ export function SearchSelect({
                         searchInputRef.current?.focus();
                       }}
                       aria-label="Clear search"
-                      className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#202124] cursor-pointer"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-[#777777] hover:text-[#061B38] cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -556,17 +556,17 @@ export function SearchSelect({
                       onClick={() => selectOption(option)}
                       className={`flex w-full items-center justify-between gap-2.5 px-3 py-2 text-left text-xs sm:text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer ${
                         isSelected
-                          ? "bg-[#FEF2F2] text-[#202124]"
+                          ? "bg-[#FEF2F2] text-[#061B38]"
                           : isHighlighted
-                            ? "bg-[#F5F6F7] text-[#202124]"
-                            : "bg-white text-[#202124] hover:bg-[#F5F6F7]"
+                            ? "bg-[#F5F6F7] text-[#061B38]"
+                            : "bg-white text-[#061B38] hover:bg-[#F5F6F7]"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div
                           className={`truncate ${
                             isSelected
-                              ? "font-semibold text-[#C62828]"
+                              ? "font-semibold text-[#F4750E]"
                               : "font-medium"
                           }`}
                         >
@@ -587,7 +587,7 @@ export function SearchSelect({
                         )}
                         {isSelected && (
                           <Check
-                            className="h-3.5 w-3.5 shrink-0 text-[#C62828]"
+                            className="h-3.5 w-3.5 shrink-0 text-[#F4750E]"
                             aria-hidden="true"
                           />
                         )}

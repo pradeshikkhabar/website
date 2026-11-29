@@ -71,7 +71,7 @@ export function MostReadWidget({ limit = 5 }: { limit?: number }) {
       className="bg-[#F5F6F7] border border-[#E5E5E5] p-5"
     >
       {/* Editorial Tabbed Header */}
-      <div className="mb-4 border-t-2 border-t-[#C62828] border-b border-b-[#E5E5E5] pt-2.5 pb-2.5">
+      <div className="mb-4 border-t-2 border-t-[#F4750E] border-b border-b-[#E5E5E5] pt-2.5 pb-2.5">
         <div
           role="tablist"
           aria-label="लोकप्रिय समाचार छनोट"
@@ -84,8 +84,8 @@ export function MostReadWidget({ limit = 5 }: { limit?: number }) {
             onClick={() => setActiveTab('most-read')}
             className={`text-base font-bold transition-colors whitespace-nowrap pb-0.5 border-b-2 ${
               activeTab === 'most-read'
-                ? 'border-[#C62828] text-[#202124]'
-                : 'border-transparent text-[#777777] hover:text-[#202124]'
+                ? 'border-[#F4750E] text-[#061B38]'
+                : 'border-transparent text-[#777777] hover:text-[#061B38]'
             }`}
           >
             सर्वाधिक पढिएका
@@ -100,8 +100,8 @@ export function MostReadWidget({ limit = 5 }: { limit?: number }) {
             onClick={() => setActiveTab('trending')}
             className={`text-base font-bold transition-colors whitespace-nowrap pb-0.5 border-b-2 ${
               activeTab === 'trending'
-                ? 'border-[#C62828] text-[#202124]'
-                : 'border-transparent text-[#777777] hover:text-[#202124]'
+                ? 'border-[#F4750E] text-[#061B38]'
+                : 'border-transparent text-[#777777] hover:text-[#061B38]'
             }`}
           >
             चर्चित समाचार
@@ -137,14 +137,14 @@ export function MostReadWidget({ limit = 5 }: { limit?: number }) {
           {items.map((article, index) => (
             <li key={article.id} className="group py-3.5 first:pt-1 last:pb-0">
               <div className="flex items-start gap-3.5">
-                <span className="font-bold text-2xl leading-none text-[#C62828]/85 tabular-nums w-7 shrink-0 pt-0.5">
+                <span className="font-bold text-2xl leading-none text-[#F4750E]/85 tabular-nums w-7 shrink-0 pt-0.5">
                   {toNepaliDigits(String(index + 1).padStart(2, '0'))}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[15px] font-semibold text-[#202124] leading-[1.48]">
+                  <h3 className="text-[15px] font-semibold text-[#061B38] leading-[1.48]">
                     <Link
                       to={`/news/${article.slug}`}
-                      className="transition-colors duration-150 hover:text-[#C62828]"
+                      className="transition-colors duration-150 hover:text-[#F4750E]"
                     >
                       {article.title}
                     </Link>
@@ -168,13 +168,13 @@ export function MostReadWidget({ limit = 5 }: { limit?: number }) {
       {/* Trending Topics Inline Index (Unboxed Typography) */}
       {trendingTopics.length > 0 && (
         <div className="mt-5 border-t border-[#E5E5E5] pt-4">
-          <p className="text-xs font-bold text-[#202124] mb-2">चर्चित विषयहरू</p>
+          <p className="text-xs font-bold text-[#061B38] mb-2">चर्चित विषयहरू</p>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
             {trendingTopics.map((topic, idx) => (
               <span key={topic} className="inline-flex items-center gap-2.5">
                 <Link
                   to={`/search?q=${encodeURIComponent(topic)}`}
-                  className="font-medium text-[#555555] hover:text-[#C62828] hover:underline"
+                  className="font-medium text-[#555555] hover:text-[#F4750E] hover:underline"
                 >
                   #{topic}
                 </Link>

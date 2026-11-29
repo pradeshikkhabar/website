@@ -109,7 +109,7 @@ function MediaLibraryCard({
   return (
     <article
       className={`flex h-full flex-col border bg-white ${
-        selected ? "border-[#C62828]" : "border-[#E5E5E5]"
+        selected ? "border-[#F4750E]" : "border-[#E5E5E5]"
       }`}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5F6F7] border-b border-[#E5E5E5]">
@@ -130,7 +130,7 @@ function MediaLibraryCard({
             checked={selected}
             onChange={onToggleSelect}
             aria-label={`Select ${item.name}`}
-            className="h-3.5 w-3.5 accent-[#C62828]"
+            className="h-3.5 w-3.5 accent-[#F4750E]"
           />
         </label>
       </div>
@@ -138,7 +138,7 @@ function MediaLibraryCard({
       <div className="flex flex-1 flex-col p-3.5 space-y-2">
         <div>
           <p
-            className="truncate text-xs font-bold text-[#202124]"
+            className="truncate text-xs font-bold text-[#061B38]"
             title={item.name}
           >
             {item.name}
@@ -159,7 +159,7 @@ function MediaLibraryCard({
           <button
             type="button"
             onClick={() => onEdit(item)}
-            className="inline-flex flex-1 min-h-[32px] items-center justify-center gap-1.5 border border-[#E5E5E5] px-2.5 text-xs font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+            className="inline-flex flex-1 min-h-[32px] items-center justify-center gap-1.5 border border-[#E5E5E5] px-2.5 text-xs font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Details</span>
@@ -360,7 +360,7 @@ export function AdminMediaPage() {
               type="button"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-4 text-sm font-semibold text-white hover:bg-[#A31F1F] disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-4 text-sm font-semibold text-white hover:bg-[#D45F00] disabled:opacity-50 cursor-pointer"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>{uploading ? "Uploading..." : "Upload Images"}</span>
@@ -436,7 +436,7 @@ export function AdminMediaPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#202124] px-4 text-xs font-semibold text-white hover:bg-[#C62828] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#061B38] px-4 text-xs font-semibold text-white hover:bg-[#F4750E] cursor-pointer"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Select Images from Computer</span>
@@ -453,7 +453,7 @@ export function AdminMediaPage() {
                 <MediaThumbnail item={item} />
                 <div className="min-w-0">
                   <p
-                    className="truncate max-w-[200px] text-xs font-bold text-[#202124]"
+                    className="truncate max-w-[200px] text-xs font-bold text-[#061B38]"
                     title={item.name}
                   >
                     {item.name}
@@ -496,7 +496,7 @@ export function AdminMediaPage() {
             align: "right",
             sortValue: (m) => m.size || 0,
             cellClassName:
-              "font-[family-name:var(--font-english)] text-xs font-semibold text-[#202124] tabular-nums whitespace-nowrap",
+              "font-[family-name:var(--font-english)] text-xs font-semibold text-[#061B38] tabular-nums whitespace-nowrap",
             cell: (item) => formatBytes(item.size),
           },
           {
@@ -573,14 +573,14 @@ export function AdminMediaPage() {
             <button
               type="button"
               onClick={() => setEditTarget(null)}
-              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#202124] hover:border-[#202124] cursor-pointer"
+              className="min-h-[40px] border border-[#CCCCCC] bg-white px-4 text-sm font-semibold text-[#061B38] hover:border-[#061B38] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               form="media-details-form"
-              className="inline-flex min-h-[40px] items-center gap-2 bg-[#C62828] px-5 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 bg-[#F4750E] px-5 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>Save Changes</span>
@@ -603,7 +603,7 @@ export function AdminMediaPage() {
               <button
                 type="button"
                 onClick={() => handleCopyRef(editTarget)}
-                className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#202124] hover:text-[#C62828] cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#061B38] hover:text-[#F4750E] cursor-pointer"
               >
                 {copiedId === editTarget.id ? (
                   <>
@@ -635,26 +635,26 @@ export function AdminMediaPage() {
                 value={editAltDraft}
                 onChange={(e) => setEditAltDraft(e.target.value)}
                 placeholder="Describe this image for accessibility and captions..."
-                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#C62828] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-3 gap-3 border-t border-[#E5E5E5] pt-3 text-xs text-[#555555] tabular-nums">
               <div>
                 <p className="text-[11px] text-[#777777]">Format</p>
-                <p className="font-semibold text-[#202124]">
+                <p className="font-semibold text-[#061B38]">
                   {editTarget.mimeType.replace("image/", "").toUpperCase()}
                 </p>
               </div>
               <div>
                 <p className="text-[11px] text-[#777777]">Size</p>
-                <p className="font-semibold text-[#202124]">
+                <p className="font-semibold text-[#061B38]">
                   {formatBytes(editTarget.size)}
                 </p>
               </div>
               <div>
                 <p className="text-[11px] text-[#777777]">Uploaded</p>
-                <p className="font-semibold text-[#202124]">
+                <p className="font-semibold text-[#061B38]">
                   {formatDate(editTarget.createdAt)}
                 </p>
               </div>

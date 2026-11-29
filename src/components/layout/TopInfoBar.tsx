@@ -19,8 +19,8 @@ export function TopInfoBar() {
     <div className="border-b border-[#E5E5E5] bg-[#F5F6F7] text-xs text-[#555555]">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 sm:px-6 py-2">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <Calendar className="h-3.5 w-3.5 text-[#C62828] shrink-0" aria-hidden="true" />
-          <span className="font-medium text-[#202124] tabular-nums">{nepaliDate}</span>
+          <Calendar className="h-3.5 w-3.5 text-[#F4750E] shrink-0" aria-hidden="true" />
+          <span className="font-medium text-[#061B38] tabular-nums">{nepaliDate}</span>
           <span className="text-[#CCCCCC]" aria-hidden="true">
             |
           </span>
@@ -38,13 +38,13 @@ export function TopInfoBar() {
         {topBreaking && (
           <Link
             to={`/news/${topBreaking.slug}`}
-            className="hidden lg:inline-flex items-center gap-2 max-w-md truncate text-[#202124] hover:text-[#C62828] transition-colors"
+            className="hidden lg:inline-flex items-center gap-2 max-w-md truncate text-[#061B38] hover:text-[#F4750E] transition-colors"
           >
-            <span className="shrink-0 font-bold text-[#C62828] tracking-wide">
+            <span className="shrink-0 font-bold text-[#F4750E] tracking-wide">
               ताजा अपडेट:
             </span>
             <span className="truncate font-medium">{topBreaking.title}</span>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#C62828]" aria-hidden="true" />
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#F4750E]" aria-hidden="true" />
           </Link>
         )}
       </div>

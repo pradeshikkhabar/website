@@ -21,9 +21,9 @@ export function GlobalErrorToast() {
     <div
       role="alert"
       aria-live="assertive"
-      className="fixed bottom-4 right-4 z-[9999] flex max-w-md items-start gap-3 border border-[#C62828]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B] shadow-lg"
+      className="fixed bottom-4 right-4 z-[9999] flex max-w-md items-start gap-3 border border-[#F4750E]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B] shadow-lg"
     >
-      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C62828]" aria-hidden="true" />
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F4750E]" aria-hidden="true" />
       <p className="flex-1 leading-snug">{globalError}</p>
       <button
         type="button"

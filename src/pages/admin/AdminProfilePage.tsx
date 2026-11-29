@@ -45,7 +45,7 @@ export function AdminProfilePage() {
     <div className="space-y-6 max-w-3xl">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#202124]">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#061B38]">
             Profile &amp; Dashboard Preferences
           </h1>
           <p className="mt-1 text-sm text-[#555555]">
@@ -77,14 +77,14 @@ export function AdminProfilePage() {
             </div>
           )}
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#202124]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#061B38]">
               Profile Image
             </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMediaOpen(true)}
-                className="inline-flex min-h-[34px] items-center gap-1.5 bg-[#202124] px-3 text-xs font-semibold text-white hover:bg-[#C62828]"
+                className="inline-flex min-h-[34px] items-center gap-1.5 bg-[#061B38] px-3 text-xs font-semibold text-white hover:bg-[#F4750E]"
               >
                 <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Choose Image</span>
@@ -93,7 +93,7 @@ export function AdminProfilePage() {
                 <button
                   type="button"
                   onClick={() => setDraft((d) => ({ ...d, profileImage: '' }))}
-                  className="min-h-[34px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#202124]"
+                  className="min-h-[34px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#061B38]"
                 >
                   Remove
                 </button>
@@ -119,7 +119,7 @@ export function AdminProfilePage() {
               onChange={(e) =>
                 setDraft((d) => ({ ...d, displayName: e.target.value }))
               }
-              className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+              className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
             />
           </div>
 
@@ -137,7 +137,7 @@ export function AdminProfilePage() {
               onChange={(e) =>
                 setDraft((d) => ({ ...d, contactEmail: e.target.value }))
               }
-              className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+              className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
             />
           </div>
         </div>
@@ -150,7 +150,7 @@ export function AdminProfilePage() {
 
           <label className="flex items-center justify-between gap-4 border border-[#E5E5E5] p-3.5">
             <div>
-              <p className="text-sm font-semibold text-[#202124]">
+              <p className="text-sm font-semibold text-[#061B38]">
                 Collapse Sidebar by Default (Desktop)
               </p>
               <p className="text-xs text-[#777777]">
@@ -166,13 +166,13 @@ export function AdminProfilePage() {
                   appearance: { ...d.appearance, sidebarCollapsed: e.target.checked },
                 }))
               }
-              className="h-4 w-4 accent-[#C62828]"
+              className="h-4 w-4 accent-[#F4750E]"
             />
           </label>
 
           <label className="flex items-center justify-between gap-4 border border-[#E5E5E5] p-3.5">
             <div>
-              <p className="text-sm font-semibold text-[#202124]">
+              <p className="text-sm font-semibold text-[#061B38]">
                 Compact Table Density
               </p>
               <p className="text-xs text-[#777777]">
@@ -188,13 +188,13 @@ export function AdminProfilePage() {
                   appearance: { ...d.appearance, compactTables: e.target.checked },
                 }))
               }
-              className="h-4 w-4 accent-[#C62828]"
+              className="h-4 w-4 accent-[#F4750E]"
             />
           </label>
 
           <label className="flex items-center justify-between gap-4 border border-[#E5E5E5] p-3.5">
             <div>
-              <p className="text-sm font-semibold text-[#202124]">
+              <p className="text-sm font-semibold text-[#061B38]">
                 Show Nepali Calendar Dates
               </p>
               <p className="text-xs text-[#777777]">
@@ -210,7 +210,7 @@ export function AdminProfilePage() {
                   appearance: { ...d.appearance, showNepaliDates: e.target.checked },
                 }))
               }
-              className="h-4 w-4 accent-[#C62828]"
+              className="h-4 w-4 accent-[#F4750E]"
             />
           </label>
         </div>
@@ -218,7 +218,7 @@ export function AdminProfilePage() {
         <div className="flex items-center justify-end border-t border-[#E5E5E5] pt-4">
           <button
             type="submit"
-            className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-6 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+            className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white hover:bg-[#D45F00]"
           >
             <Check className="h-4 w-4" aria-hidden="true" />
             <span>Save Profile Preferences</span>

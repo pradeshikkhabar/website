@@ -241,7 +241,7 @@ export function AdminSettingsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#202124]">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#061B38]">
             Website Settings
           </h1>
           <p className="mt-1 text-sm text-[#555555]">
@@ -263,8 +263,8 @@ export function AdminSettingsPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[40px] border-b-2 px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
                 isActive
-                  ? 'border-[#C62828] text-[#C62828]'
-                  : 'border-transparent text-[#555555] hover:text-[#202124]'
+                  ? 'border-[#F4750E] text-[#F4750E]'
+                  : 'border-transparent text-[#555555] hover:text-[#061B38]'
               }`}
             >
               {tab.label}
@@ -281,10 +281,10 @@ export function AdminSettingsPage() {
             className="border border-[#E5E5E5] bg-white p-5 sm:p-6 space-y-5"
           >
             <div className="border-b border-[#EFEFEF] pb-3.5">
-              <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-widest text-[#C62828]">
+              <p className="font-[family-name:var(--font-english)] text-[11px] font-bold uppercase tracking-widest text-[#F4750E]">
                 Portal-Wide Fallback Metadata
               </p>
-              <h2 className="mt-0.5 text-base font-bold text-[#202124]">
+              <h2 className="mt-0.5 text-base font-bold text-[#061B38]">
                 Default SEO &amp; Open Graph Settings
               </h2>
               <p className="mt-0.5 text-xs text-[#666666]">
@@ -314,7 +314,7 @@ export function AdminSettingsPage() {
                     seo: { ...d.seo, defaultSeoTitle: e.target.value },
                   }))
                 }
-                className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
               />
             </div>
 
@@ -340,7 +340,7 @@ export function AdminSettingsPage() {
                     seo: { ...d.seo, defaultSeoDescription: e.target.value },
                   }))
                 }
-                className="w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                className="w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
               />
             </div>
 
@@ -351,7 +351,7 @@ export function AdminSettingsPage() {
                   label="Social Sharing Image"
                 />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#202124]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#061B38]">
                     Default Social Sharing Image (OG Image)
                   </p>
                   <p className="text-xs text-[#777777] mt-0.5">
@@ -363,7 +363,7 @@ export function AdminSettingsPage() {
                 <button
                   type="button"
                   onClick={() => setMediaTarget('ogImage')}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 bg-[#202124] px-3 text-xs font-semibold text-white hover:bg-[#C62828] cursor-pointer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 bg-[#061B38] px-3 text-xs font-semibold text-white hover:bg-[#F4750E] cursor-pointer"
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Select Image</span>
@@ -377,7 +377,7 @@ export function AdminSettingsPage() {
                         seo: { ...d.seo, socialSharingImage: '' },
                       }))
                     }
-                    className="min-h-[36px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#202124] cursor-pointer"
+                    className="min-h-[36px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#061B38] cursor-pointer"
                   >
                     Clear
                   </button>
@@ -391,7 +391,7 @@ export function AdminSettingsPage() {
               </span>
               <button
                 type="submit"
-                className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-6 text-sm font-semibold text-white hover:bg-[#A31F1F] cursor-pointer"
+                className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white hover:bg-[#D45F00] cursor-pointer"
               >
                 <Check className="h-4 w-4" aria-hidden="true" />
                 <span>Save Portal Defaults</span>
@@ -421,7 +421,7 @@ export function AdminSettingsPage() {
                         general: { ...d.general, siteName: e.target.value },
                       }))
                     }
-                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -437,7 +437,7 @@ export function AdminSettingsPage() {
                         general: { ...d.general, nepaliBrandName: e.target.value },
                       }))
                     }
-                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
               </div>
@@ -456,7 +456,7 @@ export function AdminSettingsPage() {
                         general: { ...d.general, tagline: e.target.value },
                       }))
                     }
-                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -472,7 +472,7 @@ export function AdminSettingsPage() {
                         general: { ...d.general, descriptor: e.target.value },
                       }))
                     }
-                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
               </div>
@@ -491,7 +491,7 @@ export function AdminSettingsPage() {
                         general: { ...d.general, contactEmail: e.target.value },
                       }))
                     }
-                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -507,7 +507,7 @@ export function AdminSettingsPage() {
                         general: { ...d.general, location: e.target.value },
                       }))
                     }
-                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                    className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                   />
                 </div>
               </div>
@@ -516,7 +516,7 @@ export function AdminSettingsPage() {
                 <div className="flex items-center gap-4">
                   <SmallImagePreview src={draft.general.logoUrl} label="Website Logo" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#202124]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#061B38]">
                       Optional Custom Logo Image
                     </p>
                     <p className="text-xs text-[#777777] mt-0.5">
@@ -528,7 +528,7 @@ export function AdminSettingsPage() {
                   <button
                     type="button"
                     onClick={() => setMediaTarget('logo')}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 bg-[#202124] px-3 text-xs font-semibold text-white hover:bg-[#C62828]"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 bg-[#061B38] px-3 text-xs font-semibold text-white hover:bg-[#F4750E]"
                   >
                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Select Logo</span>
@@ -542,7 +542,7 @@ export function AdminSettingsPage() {
                           general: { ...d.general, logoUrl: '' },
                         }))
                       }
-                      className="min-h-[36px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#202124]"
+                      className="min-h-[36px] border border-[#CCCCCC] bg-white px-3 text-xs font-semibold text-[#555555] hover:border-[#061B38]"
                     >
                       Reset Default
                     </button>
@@ -554,7 +554,7 @@ export function AdminSettingsPage() {
               <div className="border-t border-[#E5E5E5] pt-6 space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-bold text-[#202124]">
+                    <h2 className="text-sm font-bold text-[#061B38]">
                       Official Brand Identity &amp; Logo Variations
                     </h2>
                     <p className="text-xs text-[#666666] mt-0.5">
@@ -586,7 +586,7 @@ export function AdminSettingsPage() {
                     </div>
                   </div>
 
-                  <div className="border border-[#202124] bg-[#202124] p-5 flex flex-col justify-between gap-4">
+                  <div className="border border-[#061B38] bg-[#061B38] p-5 flex flex-col justify-between gap-4">
                     <span className="font-[family-name:var(--font-english)] text-[10px] font-bold uppercase tracking-widest text-neutral-400">
                       White Version (Dark / Footer)
                     </span>
@@ -622,8 +622,8 @@ export function AdminSettingsPage() {
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 text-xs">
                       {[
-                        { name: 'Deep News Red', hex: BRAND.colors.primary },
-                        { name: 'Charcoal Black', hex: BRAND.colors.secondary },
+                        { name: 'Pradeshik Orange', hex: BRAND.colors.primary },
+                        { name: 'Deep Navy', hex: BRAND.colors.secondary },
                         { name: 'Pure White', hex: BRAND.colors.background },
                         { name: 'Light Neutral', hex: BRAND.colors.neutral },
                       ].map((swatch) => (
@@ -637,7 +637,7 @@ export function AdminSettingsPage() {
                             aria-hidden="true"
                           />
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-[#202124] text-[11px]">
+                            <p className="truncate font-semibold text-[#061B38] text-[11px]">
                               {swatch.name}
                             </p>
                             <p className="font-mono text-[10px] text-[#666666]">{swatch.hex}</p>
@@ -661,11 +661,11 @@ export function AdminSettingsPage() {
                           key={asset.label}
                           href={asset.href}
                           download={asset.label}
-                          className="group flex flex-col justify-between border border-[#E5E5E5] bg-white p-2 text-center transition-colors hover:border-[#C8102E]"
+                          className="group flex flex-col justify-between border border-[#E5E5E5] bg-white p-2 text-center transition-colors hover:border-[#F4750E]"
                         >
                           <div
                             className={`flex h-11 items-center justify-center p-1.5 ${
-                              asset.dark ? 'bg-[#202124]' : 'bg-[#F8F9FA]'
+                              asset.dark ? 'bg-[#061B38]' : 'bg-[#F8F9FA]'
                             }`}
                           >
                             <img
@@ -674,7 +674,7 @@ export function AdminSettingsPage() {
                               className="max-h-full max-w-full object-contain"
                             />
                           </div>
-                          <span className="mt-1.5 truncate font-mono text-[10px] font-semibold text-[#444444] group-hover:text-[#C8102E]">
+                          <span className="mt-1.5 truncate font-mono text-[10px] font-semibold text-[#444444] group-hover:text-[#F4750E]">
                             {asset.label}
                           </span>
                         </a>
@@ -691,14 +691,14 @@ export function AdminSettingsPage() {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5E5E5] bg-[#F5F6F7] p-4">
                 <div>
-                  <p className="text-sm font-bold text-[#202124]">
+                  <p className="text-sm font-bold text-[#061B38]">
                     Breaking News Ticker Bar
                   </p>
                   <p className="text-xs text-[#555555]">
                     Toggle whether breaking headlines appear below the public navigation bar.
                   </p>
                 </div>
-                <label className="inline-flex items-center gap-2 text-sm font-semibold text-[#202124]">
+                <label className="inline-flex items-center gap-2 text-sm font-semibold text-[#061B38]">
                   <input
                     type="checkbox"
                     checked={draft.homepage.showBreakingNews}
@@ -708,7 +708,7 @@ export function AdminSettingsPage() {
                         homepage: { ...d.homepage, showBreakingNews: e.target.checked },
                       }))
                     }
-                    className="h-4 w-4 accent-[#C62828]"
+                    className="h-4 w-4 accent-[#F4750E]"
                   />
                   <span>{draft.homepage.showBreakingNews ? 'Visible' : 'Hidden'}</span>
                 </label>
@@ -739,7 +739,7 @@ export function AdminSettingsPage() {
                       },
                     }))
                   }
-                  className="w-28 min-h-[40px] border border-[#CCCCCC] px-3 text-sm text-[#202124] tabular-nums focus:border-[#202124] focus:outline-none"
+                  className="w-28 min-h-[40px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] tabular-nums focus:border-[#061B38] focus:outline-none"
                 />
               </div>
 
@@ -755,7 +755,7 @@ export function AdminSettingsPage() {
                         key={cat.id}
                         className={`flex items-center gap-2 border p-3 text-xs font-semibold ${
                           checked
-                            ? 'border-[#202124] bg-[#FAFAFA] text-[#202124]'
+                            ? 'border-[#061B38] bg-[#FAFAFA] text-[#061B38]'
                             : 'border-[#E5E5E5] bg-white text-[#777777]'
                         }`}
                       >
@@ -763,7 +763,7 @@ export function AdminSettingsPage() {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleVisibleCategory(cat.slug)}
-                          className="h-4 w-4 accent-[#C62828]"
+                          className="h-4 w-4 accent-[#F4750E]"
                         />
                         <span className="truncate">{cat.nepaliName}</span>
                       </label>
@@ -788,9 +788,9 @@ export function AdminSettingsPage() {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleFeaturedArticle(article.id)}
-                          className="h-4 w-4 accent-[#C62828] shrink-0"
+                          className="h-4 w-4 accent-[#F4750E] shrink-0"
                         />
-                        <span className="flex-1 truncate text-[#202124] font-medium">
+                        <span className="flex-1 truncate text-[#061B38] font-medium">
                           {article.title}
                         </span>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#777777] shrink-0">
@@ -821,7 +821,7 @@ export function AdminSettingsPage() {
                     }))
                   }
                   placeholder="https://facebook.com/pradeshikkhabar"
-                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>
               <div>
@@ -838,7 +838,7 @@ export function AdminSettingsPage() {
                     }))
                   }
                   placeholder="https://youtube.com/@pradeshikkhabar"
-                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>
               <div>
@@ -855,7 +855,7 @@ export function AdminSettingsPage() {
                     }))
                   }
                   placeholder="https://instagram.com/pradeshikkhabar"
-                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>
             </div>
@@ -877,7 +877,7 @@ export function AdminSettingsPage() {
                       footer: { ...d.footer, companyDescription: e.target.value },
                     }))
                   }
-                  className="w-full border border-[#CCCCCC] p-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full border border-[#CCCCCC] p-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>
               <div>
@@ -893,7 +893,7 @@ export function AdminSettingsPage() {
                       footer: { ...d.footer, contactInfo: e.target.value },
                     }))
                   }
-                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>
               <div>
@@ -909,7 +909,7 @@ export function AdminSettingsPage() {
                       footer: { ...d.footer, copyrightText: e.target.value },
                     }))
                   }
-                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#202124] focus:border-[#202124] focus:outline-none"
+                  className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#061B38] focus:outline-none"
                 />
               </div>
             </div>
@@ -921,7 +921,7 @@ export function AdminSettingsPage() {
             </span>
             <button
               type="submit"
-              className="inline-flex min-h-[42px] items-center gap-2 bg-[#C62828] px-6 text-sm font-semibold text-white hover:bg-[#A31F1F]"
+              className="inline-flex min-h-[42px] items-center gap-2 bg-[#F4750E] px-6 text-sm font-semibold text-white hover:bg-[#D45F00]"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>Save Settings</span>
@@ -933,7 +933,7 @@ export function AdminSettingsPage() {
         <section id="data-management" className="space-y-4">
           <div className="border border-[#E5E5E5] bg-white p-6 space-y-4">
             <div>
-              <h2 className="text-base font-bold text-[#202124]">
+              <h2 className="text-base font-bold text-[#061B38]">
                 Export Portal Data (JSON)
               </h2>
               <p className="mt-1 text-sm text-[#555555]">
@@ -943,7 +943,7 @@ export function AdminSettingsPage() {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex min-h-[42px] items-center gap-2 bg-[#202124] px-5 text-sm font-semibold text-white hover:bg-[#C62828]"
+              className="inline-flex min-h-[42px] items-center gap-2 bg-[#061B38] px-5 text-sm font-semibold text-white hover:bg-[#F4750E]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Export Data (JSON)</span>
@@ -952,7 +952,7 @@ export function AdminSettingsPage() {
 
           <div className="border border-[#E5E5E5] bg-white p-6 space-y-4">
             <div>
-              <h2 className="text-base font-bold text-[#202124]">
+              <h2 className="text-base font-bold text-[#061B38]">
                 Import Portal Backup (JSON)
               </h2>
               <p className="mt-1 text-sm text-[#555555]">
@@ -969,7 +969,7 @@ export function AdminSettingsPage() {
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              className="inline-flex min-h-[42px] items-center gap-2 border border-[#202124] bg-white px-5 text-sm font-semibold text-[#202124] hover:bg-[#202124] hover:text-white"
+              className="inline-flex min-h-[42px] items-center gap-2 border border-[#061B38] bg-white px-5 text-sm font-semibold text-[#061B38] hover:bg-[#061B38] hover:text-white"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>Select Backup JSON File</span>

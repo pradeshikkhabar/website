@@ -267,9 +267,10 @@ export function NewsCard({
 
   if (variant === "video") {
     const hasPlayableSource = Boolean(article.videoUrl?.trim());
+    const videoHref = `/videos/${article.slug}`;
     return (
       <article className="group flex flex-col transform-gpu transition-transform duration-200 ease-out hover:-translate-y-0.5">
-        <Link to={articleHref} className="relative block overflow-hidden">
+        <Link to={videoHref} className="relative block overflow-hidden">
           <EditorialImage
             src={article.featuredImage}
             alt={article.title}
@@ -299,7 +300,7 @@ export function NewsCard({
             <Link
               to={categoryHref}
               className={`font-semibold transition-colors duration-150 hover:underline ${
-                dark ? "text-red-400" : "text-[#F4750E]"
+                dark ? "text-[#F4750E]" : "text-[#F4750E]"
               }`}
             >
               {categoryConfig.nepaliName}
@@ -315,10 +316,8 @@ export function NewsCard({
             }`}
           >
             <Link
-              to={articleHref}
-              className={`transition-colors duration-200 ${
-                dark ? "group-hover:text-red-300" : "group-hover:text-[#F4750E]"
-              }`}
+              to={videoHref}
+              className="transition-colors duration-200 group-hover:text-[#F4750E]"
             >
               {article.title}
             </Link>

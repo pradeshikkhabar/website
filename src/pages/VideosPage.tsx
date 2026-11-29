@@ -72,7 +72,7 @@ export function VideosPage() {
               ...(thumb ? { thumbnailUrl: [thumb] } : {}),
               uploadDate: video.publishedAt,
               ...(video.videoUrl ? { contentUrl: video.videoUrl } : {}),
-              url: buildAbsoluteRouteUrl(`/news/${video.slug}`),
+              url: buildAbsoluteRouteUrl(`/videos/${video.slug}`),
               publisher: buildOrganizationSchema(),
             },
           };
@@ -154,7 +154,7 @@ export function VideosPage() {
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               भिडियो समाचार
             </h1>
-            <span className="font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-red-400">
+            <span className="font-[family-name:var(--font-english)] text-sm font-semibold tracking-wider text-[#F4750E]">
               Videos
             </span>
           </div>

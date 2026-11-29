@@ -3,6 +3,7 @@ import { API_CACHE_SECONDS } from "../config/constants";
 import type {
   ArticleDetailResponse,
   CategoryNewsQueryArgs,
+  NewsArticle,
   PaginatedNewsResponse,
   PaginationArgs,
   SearchNewsQueryArgs,
@@ -85,6 +86,14 @@ export const newsApi = createApi({
       providesTags: ["Videos"],
     }),
 
+    getVideoBySlug: builder.query<
+      { video: NewsArticle; related: NewsArticle[] },
+      string
+    >({
+      query: (slug) => `/api/news/video/${encodeURIComponent(slug)}`,
+      providesTags: (_result, _error, slug) => [{ type: "Videos", id: slug }],
+    }),
+
     recordArticleView: builder.mutation<{ views: number }, string>({
       query: (slug) => ({
         url: `/api/news/article/${encodeURIComponent(slug)}/view`,
@@ -103,5 +112,6 @@ export const {
   useGetArticleBySlugQuery,
   useSearchNewsQuery,
   useGetVideoNewsQuery,
+  useGetVideoBySlugQuery,
   useRecordArticleViewMutation,
 } = newsApi;

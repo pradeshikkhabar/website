@@ -20,6 +20,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { SearchPage } from "./pages/SearchPage";
 import { TermsPage } from "./pages/TermsPage";
+import { VideoDetailPage } from "./pages/VideoDetailPage";
 import { VideosPage } from "./pages/VideosPage";
 import { publicApi } from "./services/apiClient";
 import { hydratePublicCmsData } from "./store/cmsSlice";
@@ -167,6 +168,7 @@ export default function App() {
                   <Route path="/news/:slug" element={<ArticlePage />} />
                   <Route path="/search" element={<SearchPage />} />
                   <Route path="/videos" element={<VideosPage />} />
+                  <Route path="/videos/:slug" element={<VideoDetailPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route

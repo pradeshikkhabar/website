@@ -310,45 +310,47 @@ export function AdminLayout() {
   const renderNavLinks = (compact: boolean) => (
     <nav
       aria-label="Admin sidebar navigation"
-      className="flex-1 px-3 py-4 space-y-1 overflow-y-auto"
+      className="flex flex-1 flex-col px-3 py-4 overflow-y-auto"
     >
-      {ADMIN_NAV_ITEMS.map((item) => {
-        const Icon = item.icon;
-        return (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.end}
-            title={compact ? `${item.label} (${item.nepaliLabel})` : undefined}
-            className={({ isActive }) =>
-              `flex min-h-[42px] items-center gap-3 px-3 text-sm font-medium transition-colors duration-150 ${
-                isActive
-                  ? "bg-[#F4750E] text-white"
-                  : "text-[#252525] hover:bg-[#F5F6F7] hover:text-[#F4750E]"
-              } ${compact ? "justify-center px-0" : ""}`
-            }
-          >
-            <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-            {!compact && (
-              <span className="flex flex-1 items-baseline justify-between gap-2 truncate">
-                <span className="font-[family-name:var(--font-english)] font-semibold">
-                  {item.label}
+      <div className="space-y-1">
+        {ADMIN_NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.end}
+              title={compact ? `${item.label} (${item.nepaliLabel})` : undefined}
+              className={({ isActive }) =>
+                `flex min-h-[42px] items-center gap-3 px-3 text-sm font-medium transition-colors duration-150 ${
+                  isActive
+                    ? "bg-[#F4750E] text-white"
+                    : "text-[#252525] hover:bg-[#F5F6F7] hover:text-[#F4750E]"
+                } ${compact ? "justify-center px-0" : ""}`
+              }
+            >
+              <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+              {!compact && (
+                <span className="flex flex-1 items-baseline justify-between gap-2 truncate">
+                  <span className="font-[family-name:var(--font-english)] font-semibold">
+                    {item.label}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] opacity-80 tabular-nums">
+                    <span>{item.nepaliLabel}</span>
+                    {item.path in counts && (
+                      <span className="font-[family-name:var(--font-english)] font-semibold">
+                        ({counts[item.path as keyof typeof counts]})
+                      </span>
+                    )}
+                  </span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] opacity-80 tabular-nums">
-                  <span>{item.nepaliLabel}</span>
-                  {item.path in counts && (
-                    <span className="font-[family-name:var(--font-english)] font-semibold">
-                      ({counts[item.path as keyof typeof counts]})
-                    </span>
-                  )}
-                </span>
-              </span>
-            )}
-          </NavLink>
-        );
-      })}
+              )}
+            </NavLink>
+          );
+        })}
+      </div>
 
-      <div className="pt-4 mt-4 border-t border-[#E5E5E5] space-y-2">
+      <div className="mt-auto pt-4 border-t border-[#E5E5E5] space-y-2">
         <Link
           to="/"
           title={compact ? "View Website" : undefined}
@@ -443,17 +445,6 @@ export function AdminLayout() {
           )}
 
           {renderNavLinks(sidebarCollapsed)}
-
-          {!sidebarCollapsed && (
-            <div className="border-t border-[#E5E5E5] bg-[#F5F6F7] px-4 py-3 text-[11px] text-[#777777]">
-              <p className="font-[family-name:var(--font-english)] font-semibold text-[#061B38]">
-                Pradeshik Khabar CMS
-              </p>
-              <p className="mt-0.5 leading-snug">
-                Editorial Publishing Console
-              </p>
-            </div>
-          )}
         </aside>
 
         {/* Mobile Drawer */}

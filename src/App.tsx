@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/admin/ProtectedRoute";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { GlobalErrorToast } from "./components/common/GlobalErrorToast";
+import { PageRouteSkeleton } from "./components/common/StateFeedback";
 import { Layout } from "./components/layout/Layout";
 import { AuthProvider } from "./context/AuthContext";
 import { AboutPage } from "./pages/AboutPage";
@@ -113,17 +114,7 @@ function ApiBootstrapListener() {
 }
 
 function RouteLoadingFallback() {
-  return (
-    <div className="flex min-h-[50vh] items-center justify-center bg-white px-4">
-      <div className="flex items-center gap-3 text-sm font-medium text-[#555555]">
-        <span
-          className="h-4 w-4 animate-spin rounded-full border-2 border-[#E5E5E5] border-t-[#C8102E]"
-          aria-hidden="true"
-        />
-        <span>लोड हुँदैछ...</span>
-      </div>
-    </div>
-  );
+  return <PageRouteSkeleton />;
 }
 
 const rawBaseUrl = import.meta.env.BASE_URL || "/";

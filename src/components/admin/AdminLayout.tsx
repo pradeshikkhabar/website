@@ -32,6 +32,7 @@ import { adminApi } from "../../services/apiClient";
 import { hydrateAdminCmsData, updateProfile } from "../../store/cmsSlice";
 import { useResolvedMediaUrl } from "../../config/assets";
 import { EDITORIAL_EASE, MOTION_TIMING } from "../../utils/motionConfig";
+import { AdminWorkspaceSkeleton } from "../common/StateFeedback";
 import {
   formatEnglishFullDate,
   formatNepaliFullDate,
@@ -192,6 +193,7 @@ export function AdminLayout() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchInput, setSearchInput] = useState("");
+  const [isHydrating, setIsHydrating] = useState(true);
 
   const sidebarCollapsed = profile.appearance.sidebarCollapsed;
   const meta = resolveAdminRouteMeta(location.pathname);
@@ -241,6 +243,9 @@ export function AdminLayout() {
       )
       .catch((err) => {
         console.error("[Admin CMS] Failed to hydrate data from backend:", err);
+      })
+      .finally(() => {
+        if (!cancelled) setIsHydrating(false);
       });
     return () => {
       cancelled = true;
@@ -690,7 +695,7 @@ export function AdminLayout() {
                 ease: EDITORIAL_EASE,
               }}
             >
-              <Outlet />
+              {isHydrating ? <AdminWorkspaceSkeleton /> : <Outlet />}
             </motion.div>
           </main>
         </div>

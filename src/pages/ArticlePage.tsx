@@ -38,7 +38,10 @@ import {
 import { EditorialImage } from '../components/common/EditorialImage';
 import { NewsCard } from '../components/common/NewsCard';
 import { SectionHeader } from '../components/common/SectionHeader';
-import { ErrorNotice } from '../components/common/StateFeedback';
+import {
+  ArticleDetailSkeleton,
+  ErrorNotice,
+} from '../components/common/StateFeedback';
 import { MostReadWidget } from '../components/home/MostReadWidget';
 import { ContentReveal } from '../components/motion/ContentReveal';
 import { ReadingProgressBar } from '../components/motion/ReadingProgressBar';
@@ -277,17 +280,7 @@ export function ArticlePage() {
   };
 
   if (isLoading) {
-    return (
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-10 animate-pulse">
-        <div className="max-w-3xl space-y-4">
-          <div className="h-4 w-40 bg-[#E5E5E5]" />
-          <div className="h-10 w-full bg-[#E5E5E5]" />
-          <div className="h-10 w-4/5 bg-[#E5E5E5]" />
-          <div className="h-5 w-full bg-[#F5F6F7]" />
-          <div className="aspect-[16/10] w-full bg-[#F5F6F7]" />
-        </div>
-      </div>
-    );
+    return <ArticleDetailSkeleton />;
   }
 
   if (isError || !article || !category) {

@@ -2,12 +2,17 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useGetBreakingNewsQuery } from '../../services/newsApi';
+import { BreakingTickerSkeleton } from '../common/StateFeedback';
 
 export function BreakingNewsTicker() {
-  const { data } = useGetBreakingNewsQuery();
+  const { data, isLoading } = useGetBreakingNewsQuery();
   const breakingItems = data?.items ?? [];
   const [isPaused, setIsPaused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  if (isLoading) {
+    return <BreakingTickerSkeleton />;
+  }
 
   // Strictly render only when at least one article is marked as breaking
   if (breakingItems.length === 0) {

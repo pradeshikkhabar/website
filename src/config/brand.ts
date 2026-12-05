@@ -37,6 +37,7 @@ interface NavItem {
 
 export const INFO_NAV_ITEMS: NavItem[] = [
   { label: "हाम्रो बारेमा", englishLabel: "About Us", path: "/about" },
+  { label: "हाम्रो टिम", englishLabel: "Team", path: "/team" },
   { label: "सम्पर्क", englishLabel: "Contact", path: "/contact" },
   {
     label: "गोपनीयता नीति",

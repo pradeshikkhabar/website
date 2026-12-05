@@ -139,6 +139,9 @@ export const publicApi = {
   getCategories() {
     return apiFetch<{ items: CategoryRecord[] }>("/api/categories");
   },
+  getTeam() {
+    return apiFetch<{ items: AuthorRecord[] }>("/api/team");
+  },
   submitEnquiry(payload: {
     name: string;
     email: string;

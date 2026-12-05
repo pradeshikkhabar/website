@@ -32,6 +32,8 @@ export interface AuthorRecord {
     twitter: string;
     instagram: string;
     website: string;
+    email?: string;
+    phone?: string;
   };
   createdAt: string;
 }

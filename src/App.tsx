@@ -19,6 +19,7 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { SearchPage } from "./pages/SearchPage";
+import { TeamPage } from "./pages/TeamPage";
 import { TermsPage } from "./pages/TermsPage";
 import { VideoDetailPage } from "./pages/VideoDetailPage";
 import { VideosPage } from "./pages/VideosPage";
@@ -180,6 +181,7 @@ export default function App() {
                   <Route path="/videos" element={<VideosPage />} />
                   <Route path="/videos/:slug" element={<VideoDetailPage />} />
                   <Route path="/about" element={<AboutPage />} />
+                  <Route path="/team" element={<TeamPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route
                     path="/privacy-policy"

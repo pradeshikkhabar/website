@@ -37,6 +37,8 @@ interface AuthorFormState {
   twitter: string;
   instagram: string;
   website: string;
+  email: string;
+  phone: string;
 }
 
 const EMPTY_FORM: AuthorFormState = {
@@ -49,6 +51,8 @@ const EMPTY_FORM: AuthorFormState = {
   twitter: "",
   instagram: "",
   website: "",
+  email: "",
+  phone: "",
 };
 
 function AuthorAvatar({
@@ -122,6 +126,8 @@ export function AdminAuthorsPage() {
       twitter: author.socialLinks.twitter,
       instagram: author.socialLinks.instagram,
       website: author.socialLinks.website,
+      email: author.socialLinks.email ?? "",
+      phone: author.socialLinks.phone ?? "",
     });
     setFormError("");
     setShowForm(true);
@@ -169,6 +175,8 @@ export function AdminAuthorsPage() {
           twitter: form.twitter.trim(),
           instagram: form.instagram.trim(),
           website: form.website.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
         },
         createdAt: existing?.createdAt ?? new Date().toISOString(),
       };
@@ -189,6 +197,8 @@ export function AdminAuthorsPage() {
           twitter: form.twitter.trim(),
           instagram: form.instagram.trim(),
           website: form.website.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
         },
         createdAt: new Date().toISOString(),
       };
@@ -384,6 +394,46 @@ export function AdminAuthorsPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="author-email"
+                className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1.5"
+              >
+                Contact Email
+              </label>
+              <input
+                id="author-email"
+                type="email"
+                value={form.email}
+                onChange={(e) => {
+                  setForm((f) => ({ ...f, email: e.target.value }));
+                  if (formError) setFormError("");
+                }}
+                placeholder="name@pradeshikkhabar.com"
+                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="author-phone"
+                className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1.5"
+              >
+                Contact Phone
+              </label>
+              <input
+                id="author-phone"
+                type="text"
+                value={form.phone}
+                onChange={(e) => {
+                  setForm((f) => ({ ...f, phone: e.target.value }));
+                  if (formError) setFormError("");
+                }}
+                placeholder="+977-98..."
+                className="w-full min-h-[40px] border border-[#CCCCCC] px-3 text-xs text-[#061B38] focus:border-[#F4750E] focus:outline-none"
+              />
+            </div>
+
             <div>
               <label
                 htmlFor="author-fb"

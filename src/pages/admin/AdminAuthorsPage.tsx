@@ -41,6 +41,17 @@ interface AuthorFormState {
   phone: string;
 }
 
+const TEAM_ROLE_PRESETS = [
+  "प्रधान सम्पादक",
+  "सम्पादक",
+  "सह-सम्पादक",
+  "कानुनी सल्लाहकार",
+  "बजार व्यवस्थापक",
+  "विशेष संवाददाता",
+  "संवाददाता",
+  "समाचार डेस्क",
+] as const;
+
 const EMPTY_FORM: AuthorFormState = {
   id: null,
   name: "",
@@ -359,7 +370,7 @@ export function AdminAuthorsPage() {
                 htmlFor="author-designation"
                 className="block text-xs font-bold uppercase tracking-wider text-[#555555] mb-1.5"
               >
-                Designation / Beat
+                Position / Designation (पद)
               </label>
               <input
                 id="author-designation"
@@ -368,9 +379,30 @@ export function AdminAuthorsPage() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, designation: e.target.value }))
                 }
-                placeholder="उदा: वरिष्ठ संवाददाता / आर्थिक ब्युरो"
+                placeholder="उदा: प्रधान सम्पादक, सम्पादक, संवाददाता"
                 className="w-full min-h-[42px] border border-[#CCCCCC] px-3 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
               />
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {TEAM_ROLE_PRESETS.map((preset) => {
+                  const selected = form.designation.trim() === preset;
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() =>
+                        setForm((f) => ({ ...f, designation: preset }))
+                      }
+                      className={`border px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                        selected
+                          ? "border-[#F4750E] bg-[#FFF7ED] text-[#D45F00]"
+                          : "border-[#E5E5E5] bg-[#F5F6F7] text-[#555555] hover:border-[#061B38] hover:text-[#061B38]"
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

@@ -69,8 +69,8 @@ const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   },
   { label: "Videos", nepaliLabel: "भिडियो", path: "/admin/videos", icon: Film },
   {
-    label: "Authors",
-    nepaliLabel: "लेखकहरू",
+    label: "Authors & Team",
+    nepaliLabel: "टिम / लेखक",
     path: "/admin/authors",
     icon: Users,
   },
@@ -449,7 +449,6 @@ export function AdminLayout() {
                 variant="compact"
                 size="small"
                 to="/admin"
-                subtitleOverride="ADMIN CONSOLE"
                 className="min-w-0 overflow-hidden"
               />
             )}
@@ -514,7 +513,6 @@ export function AdminLayout() {
                     variant="compact"
                     size="small"
                     to="/admin"
-                    subtitleOverride="ADMIN CONSOLE"
                     onClick={() => setMobileOpen(false)}
                     className="min-w-0 overflow-hidden"
                   />

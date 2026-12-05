@@ -15,6 +15,24 @@ import {
 import { EmptyNotice, ErrorNotice } from '../components/common/StateFeedback';
 import { ContentReveal } from '../components/motion/ContentReveal';
 
+const ROLE_PRIORITY: Array<{ match: RegExp; rank: number }> = [
+  { match: /प्रधान\s*सम्पादक|editor[- ]in[- ]chief/i, rank: 1 },
+  { match: /सह[- ]?सम्पादक|associate\s*editor|sub[- ]?editor/i, rank: 3 },
+  { match: /सम्पादक|editor/i, rank: 2 },
+  { match: /कानुनी\s*सल्लाहकार|legal\s*advisor/i, rank: 4 },
+  { match: /बजार\s*व्यवस्थापक|marketing\s*manager|business/i, rank: 5 },
+  { match: /विशेष\s*संवाददाता|correspondent/i, rank: 6 },
+  { match: /संवाददाता|reporter/i, rank: 7 },
+];
+
+function getRoleRank(designation: string): number {
+  const text = designation.trim();
+  for (const rule of ROLE_PRIORITY) {
+    if (rule.match.test(text)) return rule.rank;
+  }
+  return 99;
+}
+
 function TeamMemberCard({
   member,
   fallbackEmail,
@@ -154,6 +172,14 @@ export function TeamPage() {
     void loadTeam();
   }, [loadTeam]);
 
+  const sortedMembers = useMemo(
+    () =>
+      [...members].sort(
+        (a, b) => getRoleRank(a.designation) - getRoleRank(b.designation),
+      ),
+    [members],
+  );
+
   const fallbackEmail = settings.general.contactEmail || BRAND.email;
 
   const teamStructuredData = useMemo(
@@ -242,7 +268,7 @@ export function TeamPage() {
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {members.map((member) => (
+            {sortedMembers.map((member) => (
               <TeamMemberCard
                 key={member.id}
                 member={member}

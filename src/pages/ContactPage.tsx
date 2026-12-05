@@ -10,45 +10,10 @@ import {
   buildOrganizationSchema,
   useDocumentSeo,
 } from '../utils/seo';
-import { SearchSelect, type SearchSelectOption } from '../components/common/SearchSelect';
-
-const CONTACT_DEPARTMENTS: SearchSelectOption[] = [
-  {
-    value: 'editorial',
-    label: 'सम्पादकीय डेस्क',
-    description: 'Editorial Desk & Corrections',
-    keywords: 'editorial desk newsroom correction सम्पादकीय',
-  },
-  {
-    value: 'news-tip',
-    label: 'समाचार सुझाव तथा प्रेस विज्ञप्ति',
-    description: 'News Tips & Press Releases',
-    keywords: 'news tip press release समाचार सुझाव प्रेस विज्ञप्ति',
-  },
-  {
-    value: 'advertising',
-    label: 'विज्ञापन तथा व्यावसायिक साझेदारी',
-    description: 'Advertising & Sponsorship',
-    keywords: 'advertising business partnership विज्ञापन साझेदारी',
-  },
-  {
-    value: 'technical',
-    label: 'प्राविधिक सहयोग',
-    description: 'Website & Technical Support',
-    keywords: 'technical support bug website प्राविधिक सहयोग',
-  },
-  {
-    value: 'general',
-    label: 'सामान्य सोधपुछ',
-    description: 'General Inquiry',
-    keywords: 'general inquiry contact सामान्य सोधपुछ',
-  },
-];
 
 interface ContactFormState {
   name: string;
   email: string;
-  department: string;
   subject: string;
   message: string;
 }
@@ -64,7 +29,6 @@ export function ContactPage() {
   const [form, setForm] = useState<ContactFormState>({
     name: '',
     email: '',
-    department: 'editorial',
     subject: '',
     message: '',
   });
@@ -142,7 +106,7 @@ export function ContactPage() {
       await publicApi.submitEnquiry({
         name: form.name.trim(),
         email: form.email.trim(),
-        department: form.department,
+        department: 'general',
         subject: form.subject.trim(),
         message: form.message.trim(),
       });
@@ -150,7 +114,6 @@ export function ContactPage() {
       setForm({
         name: '',
         email: '',
-        department: 'editorial',
         subject: '',
         message: '',
       });
@@ -164,13 +127,10 @@ export function ContactPage() {
     }
   };
 
-  const selectedDepartmentLabel =
-    CONTACT_DEPARTMENTS.find((d) => d.value === form.department)?.label ?? 'सम्पादकीय डेस्क';
-
   const mailtoHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(
-    `[${selectedDepartmentLabel}] ${form.subject || 'Pradeshik Khabar Inquiry'}`
+    form.subject || 'Pradeshik Khabar Inquiry'
   )}&body=${encodeURIComponent(
-    `Name: ${form.name}\nEmail: ${form.email}\nDepartment: ${selectedDepartmentLabel}\n\n${form.message}`
+    `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
   )}`;
 
   return (
@@ -310,55 +270,30 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="contact-department"
-                    className="block text-sm font-semibold text-[#061B38]"
-                  >
-                    सम्पर्क विभाग
-                  </label>
-                  <SearchSelect
-                    id="contact-department"
-                    ariaLabel="सम्पर्क विभाग छान्नुहोस्"
-                    value={form.department}
-                    onChange={(val) =>
-                      setForm((prev) => ({ ...prev, department: val }))
-                    }
-                    options={CONTACT_DEPARTMENTS}
-                    searchPlaceholder="विभाग खोज्नुहोस्..."
-                    emptyText="कुनै विभाग फेला परेन"
-                    size="md"
-                    className="mt-1.5 w-full"
-                    triggerClassName="h-11"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="block text-sm font-semibold text-[#061B38]"
-                  >
-                    विषय <span className="text-[#F4750E]">*</span>
-                  </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    value={form.subject}
-                    onChange={(e) => {
-                      setForm((prev) => ({ ...prev, subject: e.target.value }));
-                      setErrors((prev) => ({ ...prev, subject: undefined }));
-                    }}
-                    aria-invalid={Boolean(errors.subject)}
-                    className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
-                    placeholder="सन्देशको विषय"
-                  />
-                  {errors.subject && (
-                    <p className="mt-1 text-xs font-medium text-[#F4750E]">
-                      {errors.subject}
-                    </p>
-                  )}
-                </div>
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="block text-sm font-semibold text-[#061B38]"
+                >
+                  विषय <span className="text-[#F4750E]">*</span>
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  value={form.subject}
+                  onChange={(e) => {
+                    setForm((prev) => ({ ...prev, subject: e.target.value }));
+                    setErrors((prev) => ({ ...prev, subject: undefined }));
+                  }}
+                  aria-invalid={Boolean(errors.subject)}
+                  className="mt-1.5 h-11 w-full border border-[#CCCCCC] px-3.5 text-sm text-[#061B38] focus:border-[#F4750E] focus:outline-none"
+                  placeholder="सन्देशको विषय"
+                />
+                {errors.subject && (
+                  <p className="mt-1 text-xs font-medium text-[#F4750E]">
+                    {errors.subject}
+                  </p>
+                )}
               </div>
 
               <div>

@@ -1,4 +1,5 @@
 const KNOWN_PUBLIC_FILES = new Set([
+  "favicon.ico",
   "favicon.png",
   "logo.jpg",
   "logo-icon.png",
@@ -56,7 +57,7 @@ export function resolveAssetUrl(src: string | undefined): string {
     return withBasePath("logo-icon.png");
   }
   if (withoutLeadingSlash === "favicon.svg") {
-    return withBasePath("favicon.png");
+    return withBasePath("favicon.ico");
   }
   if (KNOWN_PUBLIC_FILES.has(withoutLeadingSlash)) {
     return withBasePath(withoutLeadingSlash);

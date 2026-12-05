@@ -656,7 +656,7 @@ export function AdminSettingsPage() {
                       {[
                         { label: 'logo.jpg', href: BRAND.logos.primary, dark: false },
                         { label: 'logo-icon.png', href: BRAND.logos.icon, dark: false },
-                        { label: 'favicon.png', href: BRAND.logos.favicon, dark: false },
+                        { label: 'favicon.ico', href: BRAND.logos.favicon, dark: false },
                       ].map((asset) => (
                         <a
                           key={asset.label}

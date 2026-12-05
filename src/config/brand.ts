@@ -25,7 +25,7 @@ export const BRAND = {
     horizontal: withBasePath("logo.jpg"),
     icon: withBasePath("logo-icon.png"),
     white: withBasePath("logo.jpg"),
-    favicon: withBasePath("favicon.png"),
+    favicon: withBasePath("favicon.ico"),
   },
 } as const;
 
